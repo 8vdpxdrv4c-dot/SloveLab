@@ -84,7 +84,7 @@
             },
             {
               "say": "P 的垂足是 O，A 本身就在底面上，所以母线 P A 在底面上的正投影是 A O。",
-              "write": "$PA\\text{ 在底面上的正投影是 }AO$",
+              "write": "$PA$ 在底面上的正投影是 $AO$",
               "show": "rightO",
               "target": { "edge": ["A", "O"] }
             },
@@ -162,13 +162,13 @@
             },
             {
               "say": "连 O D。O C 和 O D 都是半径，三角形 O C D 是等腰三角形，其中一个底角是六十度，所以三边都等于一。",
-              "write": ["$OC=OD=1$", "$\\triangle OCD\\text{ 为等边三角形}\\quad CD=1$"],
+              "write": ["$OC=OD=1$", "等边三角形 $OCD$", "$CD=1$"],
               "show": "od",
               "target": { "face": ["O", "C", "D"] }
             },
             {
               "say": "连 B D。四边形 O B D C 的一组对边 O B 和 C D 平行且等长，它是平行四边形。因此另一组对边 O C 和 B D 也平行。",
-              "write": ["$OB\\parallel CD,\\quad OB=CD=1$", "$OBDC\\text{ 为平行四边形}\\implies OC\\parallel BD$"],
+              "write": ["$OB\\parallel CD$，$OB=CD=1$", "平行四边形 $OBDC$", "所以 $OC\\parallel BD$"],
               "show": "bd",
               "target": { "edge": ["B", "D"] }
             }
@@ -189,7 +189,7 @@
             },
             {
               "say": "连接 Q O。它是三角形 P A B 的中位线，所以 Q O 平行于第三边 P B。",
-              "write": "$QO\\text{ 为 }\\triangle PAB\\text{ 的中位线}\\implies QO\\parallel PB$",
+              "write": ["$QO$ 是 $\\triangle PAB$ 的中位线", "所以 $QO\\parallel PB$"],
               "show": "qo",
               "target": { "edge": ["Q", "O"] }
             }
