@@ -1,0 +1,24 @@
+{
+  "name": "solvelab",
+  "version": "1.0.0",
+  "description": "K12 解题 3D 试卷演示引擎与 skill",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "selftest": "node scripts/selftest.mjs",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

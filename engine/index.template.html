@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect fill=%22%23f0c14b%22 width=%2232%22 height=%2232%22 rx=%226%22/></svg>" />
+  <title>SolveLab · 3D 演示</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/catalog.css" />
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script defer src="./vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <nav class="app-toolbar" aria-label="页面导航">
+      <a class="brand-link" id="app-brand" href="https://3dfans.site/" target="_blank" rel="noopener noreferrer"><strong>SolveLab</strong></a>
+      <a class="paper-library-link" href="?"><span aria-hidden="true">‹</span> 题库</a>
+    </nav>
+    <section id="view-catalog" class="view catalog-page" inert>
+      <!-- offline-catalog -->
+    </section>
+    <!-- 试卷与讲解共用同一个 3D 场景 -->
+    <section id="view-demo" class="view view-demo paper-preview" tabindex="-1" aria-label="SolveLab 试卷与 3D 讲解" inert>
+      <label id="voice-picker" class="voice-picker">
+        <svg class="voice-wave" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M2 8v4m4-7v10m4-13v16m4-12v8m4-6v4"/>
+        </svg>
+        <span class="voice-label">音色</span>
+        <span id="voice-current" aria-hidden="true">自动</span>
+        <svg class="voice-arrow" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m2 4 4 4 4-4"/>
+        </svg>
+        <select id="voice-select" aria-label="切换朗读音色"><option value="">自动选择</option></select>
+      </label>
+      <button type="button" id="btn-sheet" class="sheet-toggle">看全卷</button>
+      <div class="paper-lens" id="paper-lens" aria-hidden="true" inert hidden>
+        <div class="paper-lens-handle"></div>
+        <div class="paper-lens-glass"><canvas class="paper-lens-sample"></canvas></div>
+      </div>
+      <div class="demo-layout">
+        <div class="demo-left">
+          <canvas id="c3d"></canvas>
+          <a id="eraser-download" href="./index.html" download="SolveLab-可视化解题题库.html"
+             title="下载题库（离线 HTML）" aria-label="下载题库" draggable="false" hidden></a>
+          <div class="status-bar" id="status-bar" hidden></div>
+          <div class="subtitle-bar" id="subtitle-bar">
+            <div class="sub-teacher-controls">
+              <button type="button" class="sub-narrate" id="btn-narrate" aria-label="语音朗读"
+                      aria-pressed="true" title="关闭朗读">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+                     stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                  <path class="nar-waves" d="M16 9a4 4 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6"/>
+                  <path class="nar-mute" d="m16 9 6 6m0-6-6 6"/>
+                </svg>
+              </button>
+              <button type="button" class="sub-teacher" id="btn-connector" aria-label="激光连线"
+                      aria-pressed="true" aria-controls="step-connector" title="点击老师关闭激光连线">
+                <svg viewBox="20 0 300 342" focusable="false" aria-hidden="true">
+                  <defs>
+                    <!-- Reuse one portrait for the torso, elbow and fingers. -->
+                    <image id="teacher-photo" href="./assets/teacher.png" width="340" height="342"/>
+                    <clipPath id="teacher-portrait">
+                      <path d="M63 342 69 326 66 325 71 311 Q13 297 34 254 Q44 226 76 179
+                        Q10 179 35 120 Q46 100 50 69 Q56 16 109 13 Q159 9 169 65
+                        Q179 83 174 97 Q208 167 152 164 L197 190 Q226 183 241 211
+                        Q246 232 226 253 Q207 265 187 252 L202 320 196 322 201 342Z"/>
+                    </clipPath>
+                    <clipPath id="teacher-sleeve">
+                      <path d="M198 192 219 186 Q244 145 257 147 L265 136 280 146 275 153
+                        Q292 176 250 237 Q233 262 207 257 Q181 252 182 226 Q183 204 198 192Z"/>
+                    </clipPath>
+                    <clipPath id="teacher-fingers">
+                      <path d="M265 145 273 132 275 111 291 87 296 92
+                        Q309 87 305 102 L302 106 Q315 124 290 133 L276 151Z"/>
+                    </clipPath>
+                    <linearGradient id="laser-metal" x2="0" y2="1">
+                      <stop stop-color="#1c2631"/><stop offset=".28" stop-color="#79899b"/>
+                      <stop offset=".53" stop-color="#38485a"/><stop offset="1" stop-color="#0f1520"/>
+                    </linearGradient>
+                  </defs>
+                  <use href="#teacher-photo" clip-path="url(#teacher-portrait)"/>
+                  <g transform="translate(137 106) rotate(-6)">
+                    <g id="teacher-mouth">
+                      <path fill="#7e302a" stroke="#592721" stroke-width="1.6"
+                            d="M-10 0Q0 2 10 0C9 17 -9 17 -10 0Z"/>
+                      <path fill="#ed8580" d="M-6 8Q0 4 6 8Q0 15 -6 8Z"/>
+                      <path fill="#fff5e5" d="M-8 1Q0 3 8 1L6 3Q0 5 -6 3Z"/>
+                    </g>
+                  </g>
+                  <g id="teacher-arm">
+                    <g id="teacher-hand">
+                      <g id="teacher-grip" transform="translate(296 91)">
+                        <g id="teacher-pointer" transform="rotate(-68)">
+                          <rect x="-18" y="-9" width="81" height="18" rx="6" fill="url(#laser-metal)" stroke="#ffefd0" stroke-width="1.8"/>
+                          <rect x="13" y="-11" width="15" height="5" rx="2.5" fill="#e43f36"/>
+                          <path d="M42 -8V8" stroke="#aab9c3" stroke-width="4"/>
+                          <path d="M54 -8V8" stroke="currentColor" stroke-width="6"/>
+                          <circle id="teacher-tip" cx="63" cy="0" r="5" fill="currentColor"/>
+                        </g>
+                      </g>
+                      <use href="#teacher-photo" clip-path="url(#teacher-fingers)"/>
+                    </g>
+                    <use href="#teacher-photo" clip-path="url(#teacher-sleeve)"/>
+                  </g>
+                </svg>
+              </button>
+            </div>
+            <span class="sub-badge" id="sub-badge">1</span>
+            <div class="sub-text" id="sub-text" tabindex="0" role="region" aria-label="当前步骤字幕"><span class="sub-spoken"></span><span class="sub-active"></span><span>准备开始</span></div>
+            <span class="sub-cc" title="字幕">CC</span>
+            <div class="sub-transport">
+              <button type="button" id="btn-playback" class="sub-playback" aria-label="播放讲解" title="播放讲解">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+                  <path class="play-icon" d="M8 5v14l11-7z"/>
+                  <path class="pause-icon" d="M7 5h4v14H7zM14 5h4v14h-4z"/>
+                </svg>
+              </button>
+              <div class="sub-progress" id="sub-progress" role="progressbar" aria-label="当前步骤讲解进度"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="sub-progress-fill"></span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-bar" id="timeline-bar" role="group" aria-label="步骤与演示控件">
+            <div class="tl-steps" id="tl-steps"></div>
+            <button type="button" class="tl-icon" id="btn-replay" title="重播" aria-label="重播当前小问">↻ 重播</button>
+            <div class="tl-toggles" id="tl-toggles"></div>
+          </div>
+        </div>
+        <aside class="demo-right" id="board-panel">
+          <div class="board-resizer" id="board-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整黑板宽度" title="拖动调整黑板宽度（双击恢复默认）"><span class="board-resizer-grip" aria-hidden="true"></span></div>
+          <div class="board" id="board">
+            <header class="board-header">
+              <div class="board-heading" id="board-heading">
+                <h2 class="board-title" id="board-title">解题步骤</h2>
+              </div>
+              <nav class="part-nav" id="part-nav" aria-label="小问导航" hidden>
+                <button type="button" id="btn-prev-part">‹ 上一小问</button>
+                <select id="part-select" aria-label="选择小问"></select>
+                <button type="button" id="btn-next-part">下一小问 ›</button>
+              </nav>
+            </header>
+            <div class="board-body" id="board-body" role="region" aria-labelledby="board-title" tabindex="0"></div>
+          </div>
+          <div class="demo-actions">
+            <button type="button" id="btn-prev-step" title="上一步（可跨小问，快捷键 ←）"><span class="step-chevron" aria-hidden="true">‹ </span>上一步</button>
+            <button type="button" id="btn-next-step" title="下一步（可跨小问，快捷键 →）">下一步<span class="step-chevron" aria-hidden="true"> ›</span></button>
+            <button type="button" id="btn-reset" title="回到本小问第一步并重置场景；右键或长按可重置视角">重置</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="view-error" class="view catalog-page" inert>
+      <main class="catalog-sheet">
+        <h1>这道题暂时无法打开</h1>
+        <a class="catalog-return" href="?">返回题库</a>
+      </main>
+    </section>
+  </div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

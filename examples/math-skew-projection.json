@@ -1,0 +1,515 @@
+{
+  "id": "math-skew-projection",
+  "subject": "math",
+  "theme": "gold",
+  "exam": {
+    "tag": "高中数学 · 立体几何",
+    "number": "1.",
+    "title": "公垂线段 · 投影法",
+    "stem": "正方体 $ABCD-A_1B_1C_1D_1$ 的棱长为 $1$。求异面直线 $AC_1$ 与 $BB_1$ 之间的距离，并指出公垂线段的两个垂足分别在哪里。",
+    "parts": []
+  },
+  "paper": {
+    "org": "高中数学 · 立体几何",
+    "title": "公垂线段 · 投影法",
+    "bodyHtml": "<p><span class=\"q-no\">1.</span> 正方体 $ABCD-A_1B_1C_1D_1$ 的棱长为 $1$。求异面直线 $AC_1$ 与 $BB_1$ 之间的距离，并指出公垂线段的两个垂足分别在哪里。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 252\">\n<g fill=\"none\" stroke=\"#292927\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.1\">\n<path d=\"M55 218H195L263 163V30L195 85H55V218M55 85L123 30H263\"/>\n<path d=\"M55 218L123 163V30M123 163H263\" stroke-dasharray=\"6 5\" stroke-width=\"1.7\"/>\n<path d=\"M55 218L263 30\" stroke=\"#14679b\" stroke-width=\"2.6\" stroke-dasharray=\"7 5\"/>\n<path d=\"M195 218V85\" stroke=\"#03746f\" stroke-width=\"3.1\"/>\n</g><g fill=\"#1f2327\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-size=\"22\">\n<text x=\"34\" y=\"234\">A</text><text x=\"194\" y=\"241\">B</text><text x=\"270\" y=\"171\">C</text><text x=\"106\" y=\"155\">D</text>\n<text x=\"26\" y=\"88\">A₁</text><text x=\"180\" y=\"74\">B₁</text><text x=\"270\" y=\"32\">C₁</text><text x=\"102\" y=\"23\">D₁</text>\n<text x=\"121\" y=\"241\" font-style=\"normal\" font-size=\"19\">1</text></g></svg></div>"
+  },
+  "scene": {
+    "type": "solid-geometry",
+    "camera": {
+      "position": [
+        0,
+        3.55,
+        3.55
+      ],
+      "target": [
+        0,
+        0.42,
+        0
+      ]
+    },
+    "params": {
+      "edge": 1,
+      "tubeRadius": 0.012,
+      "points": {
+        "P": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "Q": [
+          1,
+          0,
+          0.5
+        ],
+        "O": [
+          0.5,
+          0.5,
+          0
+        ]
+      },
+      "highlightPoints": [],
+      "constructions": {
+        "ac1": {
+          "path": [
+            "A",
+            "C1"
+          ],
+          "color": "#096fbd",
+          "radius": 0.011,
+          "drawMs": 1280
+        },
+        "bb": {
+          "path": [
+            "B",
+            "B1"
+          ],
+          "color": "#00837e",
+          "radius": 0.016,
+          "drawMs": 920
+        },
+        "ac": {
+          "path": [
+            "A",
+            "C"
+          ],
+          "color": "#157ea6",
+          "radius": 0.009,
+          "drawMs": 1130,
+          "dashed": true
+        },
+        "bd": {
+          "path": [
+            "D",
+            "B"
+          ],
+          "color": "#6849aa",
+          "radius": 0.008,
+          "drawMs": 1180,
+          "dashed": true
+        },
+        "centre": {
+          "point": "O",
+          "offset": [
+            -0.085,
+            -0.076,
+            0.008
+          ],
+          "radius": 0.03,
+          "labelScale": 0.208,
+          "drawMs": 460,
+          "color": "#c13910"
+        },
+        "baseRight": {
+          "rightAngle": {
+            "at": "O",
+            "from": "B",
+            "to": "C",
+            "size": 0.09
+          },
+          "color": "#d23c12",
+          "radius": 0.006,
+          "drawMs": 570
+        },
+        "ob": {
+          "path": [
+            "O",
+            "B"
+          ],
+          "color": "#db6514",
+          "radius": 0.011,
+          "drawMs": 790,
+          "dashed": false
+        },
+        "lift": {
+          "path": [
+            "O",
+            "P"
+          ],
+          "color": "#8756ac",
+          "radius": 0.009,
+          "drawMs": 920,
+          "dashed": true
+        },
+        "p": {
+          "point": "P",
+          "offset": [
+            -0.12,
+            0.022,
+            0.062
+          ],
+          "radius": 0.03,
+          "labelScale": 0.208,
+          "drawMs": 460,
+          "color": "#c13910"
+        },
+        "pq": {
+          "slide": [
+            "O",
+            "B",
+            "P",
+            "Q"
+          ],
+          "radius": 0.016,
+          "color": "#df4318",
+          "drawMs": 1560
+        },
+        "q": {
+          "point": "Q",
+          "offset": [
+            0.105,
+            -0.048,
+            0.04
+          ],
+          "radius": 0.03,
+          "labelScale": 0.208,
+          "drawMs": 460,
+          "color": "#c13910"
+        },
+        "rightQ": {
+          "rightAngle": {
+            "at": "Q",
+            "from": "P",
+            "to": "B1",
+            "size": 0.09
+          },
+          "color": "#d23c12",
+          "radius": 0.006,
+          "drawMs": 570
+        },
+        "riseRight": {
+          "rightAngle": {
+            "at": "O",
+            "from": "B",
+            "to": "P",
+            "size": 0.09
+          },
+          "color": "#d23c12",
+          "radius": 0.006,
+          "drawMs": 570
+        },
+        "top": {
+          "path": [
+            "C1",
+            "A1"
+          ],
+          "color": "#157ea6",
+          "radius": 0.009,
+          "drawMs": 1050,
+          "dashed": false
+        },
+        "section": {
+          "face": [
+            "A",
+            "C",
+            "C1",
+            "A1"
+          ],
+          "color": "#148abc",
+          "opacity": 0.21,
+          "drawMs": 1080
+        },
+        "rightP": {
+          "rightAngle": {
+            "at": "P",
+            "from": "Q",
+            "to": "C1",
+            "size": 0.09
+          },
+          "color": "#d23c12",
+          "radius": 0.006,
+          "drawMs": 570
+        }
+      },
+      "labelScale": 0.215,
+      "paper": {
+        "h": 940
+      }
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "proof",
+      "label": "投影与平移",
+      "steps": [
+        {
+          "id": "projection",
+          "label": "先看投影",
+          "subtitle": "公垂线段要垂直于竖棱，所以从水平方向入手。",
+          "target": {
+            "edge": [
+              "A",
+              "C1"
+            ]
+          },
+          "keep": [],
+          "beats": [
+            {
+              "say": "沿着蓝线看，从 A 到 C 一，这条体对角线斜穿正方体。",
+              "write": "蓝线为体对角线 $AC_1$。",
+              "show": "ac1"
+            },
+            {
+              "say": "再看绿色的竖棱，垂直于它的线段一定是水平的。",
+              "write": "$BB_1$ 竖直，公垂线段水平。",
+              "show": "bb",
+              "target": {
+                "edge": [
+                  "B",
+                  "B1"
+                ]
+              }
+            },
+            {
+              "say": "把体对角线投到底面，顶点 C 一落在 C，得到底面对角线 A C。",
+              "write": "把 $AC_1$ 投影为 $AC$。",
+              "show": "ac",
+              "target": {
+                "edge": [
+                  "A",
+                  "C"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "base",
+          "label": "找出底面上的垂线",
+          "subtitle": "正方形的两条对角线互相垂直平分。",
+          "target": "O",
+          "keep": [
+            "ac1",
+            "bb",
+            "ac"
+          ],
+          "beats": [
+            {
+              "say": "从 D 连到 B，画出底面的另一条对角线。",
+              "write": "连接 $BD$。",
+              "show": "bd",
+              "target": {
+                "edge": [
+                  "B",
+                  "D"
+                ]
+              }
+            },
+            {
+              "say": "两条对角线交于 O。正方形的对角线互相平分，所以 O 是两条线的中点。",
+              "write": [
+                "$O=AC\\cap BD$",
+                "$AO=OC,\\quad BO=OD$"
+              ],
+              "show": "centre"
+            },
+            {
+              "say": "正方形的对角线还互相垂直。这个直角给出了我们要找的方向。",
+              "write": "$OB\\perp AC$",
+              "show": "baseRight"
+            },
+            {
+              "say": "把从 O 到 B 的这一半描出来。接下来让它保持水平，向上移动。",
+              "write": "$OB=\\dfrac12 BD$",
+              "show": "ob",
+              "target": {
+                "edge": [
+                  "O",
+                  "B"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "translate",
+          "label": "把垂线平移到空间",
+          "subtitle": "过 O 向上作平行于 CC₁ 的直线，确定 P，再把 OB 平移成 PQ。",
+          "target": "P",
+          "keep": [
+            "ac1",
+            "bb",
+            "ac",
+            "bd",
+            "centre",
+            "baseRight",
+            "ob"
+          ],
+          "beats": [
+            {
+              "say": "从 O 竖直向上画，碰到蓝色的体对角线就停下来。",
+              "write": "过 $O$ 作 $OP\\parallel CC_1$。",
+              "show": "lift",
+              "target": {
+                "edge": [
+                  "O",
+                  "P"
+                ]
+              }
+            },
+            {
+              "say": "把交点叫作 P。在三角形 A C C 一中，O 是底边中点，所以 P 也是斜边中点。",
+              "write": [
+                "$P\\in AC_1,\\quad AP=PC_1$",
+                "$OP=\\dfrac12 CC_1=\\dfrac12$"
+              ],
+              "show": "p"
+            },
+            {
+              "say": "将橙色线段整体向上平移，左端从 O 移到 P，右端就沿着绿棱上升相同的高度。",
+              "write": [
+                "把 $OB$ 向上平移至 $PQ$。",
+                "$PQ\\parallel OB,\\quad PQ=OB$"
+              ],
+              "show": "pq",
+              "target": {
+                "object": "pq"
+              }
+            },
+            {
+              "say": "把右端记为 Q。它也升高了半个单位，正好是竖棱的中点。",
+              "write": "$BQ=QB_1=\\dfrac12$",
+              "show": "q",
+              "target": "Q"
+            }
+          ]
+        },
+        {
+          "id": "proof",
+          "label": "验证两个直角",
+          "subtitle": "用线面垂直证明 PQ 垂直于体对角线。",
+          "target": {
+            "edge": [
+              "P",
+              "Q"
+            ]
+          },
+          "keep": [
+            "ac1",
+            "bb",
+            "ac",
+            "bd",
+            "centre",
+            "baseRight",
+            "ob",
+            "lift",
+            "p",
+            "pq",
+            "q"
+          ],
+          "beats": [
+            {
+              "say": "先看 Q 点。橙线水平，绿色的棱竖直，第一个直角成立。",
+              "write": "$PQ\\perp BB_1$",
+              "show": "rightQ",
+              "target": "Q"
+            },
+            {
+              "say": "再看 O 点。底面内的 O B，既垂直于 A C，也垂直于竖直的 O P。",
+              "write": "$OB\\perp AC,\\quad OB\\perp OP$",
+              "show": "riseRight",
+              "target": "O"
+            },
+            {
+              "say": "沿顶面补上这条对角线，把竖直的对角面围起来。",
+              "write": "连接 $A_1C_1$。",
+              "show": "top",
+              "target": {
+                "edge": [
+                  "A1",
+                  "C1"
+                ]
+              }
+            },
+            {
+              "say": "底面对角线和竖线在 O 点相交，所以 O B 垂直于整个蓝色平面。",
+              "write": "$OB\\perp$ 平面 $ACC_1A_1$。",
+              "show": "section",
+              "target": {
+                "face": [
+                  "A",
+                  "C",
+                  "C1",
+                  "A1"
+                ]
+              }
+            },
+            {
+              "say": "平移保持方向。橙线也垂直于这个平面，当然就垂直于面内的体对角线。",
+              "write": [
+                "$PQ\\parallel OB$，故 $PQ\\perp AC_1$。",
+                "$PQ$ 是公垂线段。"
+              ],
+              "show": "rightP",
+              "target": "P"
+            }
+          ]
+        },
+        {
+          "id": "length",
+          "label": "算距离，指出垂足",
+          "subtitle": "公垂线段等于半条底面对角线。",
+          "target": {
+            "edge": [
+              "P",
+              "Q"
+            ]
+          },
+          "keep": [
+            "ac1",
+            "bb",
+            "bd",
+            "ob",
+            "centre",
+            "pq",
+            "p",
+            "q",
+            "rightP",
+            "rightQ"
+          ],
+          "beats": [
+            {
+              "say": "回到底面。边长为一的正方形，对角线长是根号二。",
+              "write": "$BD=\\sqrt{1^2+1^2}=\\sqrt2$",
+              "target": {
+                "edge": [
+                  "B",
+                  "D"
+                ]
+              }
+            },
+            {
+              "say": "平移没有改变长度，公垂线段就是这条对角线的一半。",
+              "write": {
+                "content": "$d=PQ=\\dfrac{\\sqrt2}{2}$",
+                "mark": "yellow"
+              },
+              "target": {
+                "edge": [
+                  "P",
+                  "Q"
+                ]
+              },
+              "hide": [
+                "centre",
+                "bd",
+                "ob"
+              ]
+            },
+            {
+              "say": "蓝线上的垂足 P 在正方体中心。",
+              "write": "$P$ 为 $AC_1$ 的中点，即体心。",
+              "target": "P"
+            },
+            {
+              "say": "绿棱上的垂足 Q，正好在这条竖棱的中点。",
+              "write": "$Q$ 为 $BB_1$ 的中点。",
+              "target": "Q"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

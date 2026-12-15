@@ -1,0 +1,291 @@
+{
+  "id": "physics-vertical-loop",
+  "subject": "physics",
+  "theme": "teal",
+  "exam": {
+    "title": "竖直圆轨道的临界高度",
+    "number": "1.",
+    "tag": "高中物理 · 圆周运动",
+    "stem": "质量为 $m$ 的小球从光滑斜面上高 $h$ 处由静止滑下，进入竖直放置的光滑圆轨道内侧，圆轨道半径为 $R$。求小球不脱离圆轨道的最小高度 $h$。",
+    "parts": []
+  },
+  "paper": {
+    "org": "高中物理 · 圆周运动",
+    "title": "竖直圆轨道的临界高度",
+    "bodyHtml": "<p><span class=\"q-no\">1.</span> 质量为 $m$ 的小球从光滑斜面上高 $h$ 处由静止滑下，进入竖直放置的光滑圆轨道内侧，圆轨道半径为 $R$。求小球不脱离圆轨道的最小高度 $h$。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 218\">\n<defs><linearGradient id=\"ball\"><stop stop-color=\"#ffd677\"/><stop offset=\"1\" stop-color=\"#da591d\"/></linearGradient></defs>\n<path d=\"M53 181V31L136 181Z\" fill=\"#d9c9ad\" opacity=\".5\"/>\n<g stroke=\"#344e58\" fill=\"none\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M53 31L122 157Q135 182 164 182H254\"/><circle cx=\"254\" cy=\"115\" r=\"67\"/></g>\n<path d=\"M24 182H361M26 31H53M254 115H321\" stroke=\"#475357\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/>\n<path d=\"M26 31V182M20 37L26 31L32 37M20 176L26 182L32 176\" fill=\"none\" stroke=\"#344e58\" stroke-width=\"2.2\"/>\n<circle cx=\"56\" cy=\"27\" r=\"10\" fill=\"url(#ball)\" stroke=\"#77391c\" stroke-width=\"2\"/>\n<circle cx=\"254\" cy=\"115\" r=\"3\" fill=\"#344e58\"/>\n<g fill=\"#29383c\" font-family=\"Times New Roman,serif\" font-size=\"25\" font-style=\"italic\"><text x=\"5\" y=\"113\">h</text><text x=\"255\" y=\"140\">O</text><text x=\"278\" y=\"108\">R</text></g>\n<text x=\"254\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" font-family=\"SimSun,serif\" fill=\"#29383c\">最高点</text>\n<text x=\"254\" y=\"208\" text-anchor=\"middle\" font-size=\"20\" font-family=\"SimSun,serif\" fill=\"#29383c\">最低点</text></svg></div>"
+  },
+  "scene": {
+    "type": "vertical-loop",
+    "camera": {
+      "position": [
+        0,
+        7.7,
+        7.5
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "params": {}
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "minimum",
+      "label": "最小高度",
+      "steps": [
+        {
+          "id": "climb",
+          "label": "找最容易脱轨的位置",
+          "subtitle": "用能量变化判断速度最小的位置。",
+          "frame": {},
+          "target": "ball",
+          "beats": [
+            {
+              "say": "把小球看成质点。以圆轨道最低点为零高度，量出释放高度 h。",
+              "write": [
+                "小球视为质点，不计转动。",
+                "从最低点量起，初高度为 $h$。"
+              ],
+              "to": {
+                "height": 1
+              },
+              "target": "height",
+              "drawMs": 880
+            },
+            {
+              "say": "先选一个足够高的起点。小球从静止释放，开始时只有重力势能。",
+              "write": "$E=mgh$",
+              "to": {
+                "energy": 1
+              },
+              "target": "energy",
+              "drawMs": 900
+            },
+            {
+              "say": "沿斜面滑下时，绿色的势能不断转成橙色的动能。最低点速度最大。",
+              "write": "下滑时，势能转为动能。",
+              "to": {
+                "travel": 1
+              },
+              "target": "ball",
+              "drawMs": 2060
+            },
+            {
+              "say": "再看它沿圆轨道上升。高度越高，速度越小。",
+              "write": "上升时，动能又转为势能。",
+              "to": {
+                "travel": 2
+              },
+              "target": "ball",
+              "drawMs": 2400
+            },
+            {
+              "say": "最高点比最低点高两个半径。这里速度最小，重力向圆心的分量却最大，所以需要的支持力最小。",
+              "write": [
+                "最高点的高度为 $2R$。",
+                "此处速度最小，支持力也最小。"
+              ],
+              "to": {
+                "diameter": 1
+              },
+              "target": "diameter",
+              "drawMs": 840
+            }
+          ]
+        },
+        {
+          "id": "forces",
+          "label": "最高点需要哪些力",
+          "subtitle": "最高点速度水平，向心加速度竖直向下。",
+          "frame": {
+            "height": 1,
+            "energy": 1,
+            "travel": 2,
+            "diameter": 1
+          },
+          "target": "top",
+          "beats": [
+            {
+              "say": "在最高点把画面定住。蓝箭头沿切线向左，表示小球的速度。",
+              "write": "设最高点的速度大小为 $v$。",
+              "to": {
+                "speed": 1
+              },
+              "target": "top",
+              "drawMs": 720
+            },
+            {
+              "say": "圆心就在小球正下方。重力竖直向下，指向圆心。",
+              "write": "向下取正，重力为 $mg$。",
+              "to": {
+                "weight": 1
+              },
+              "target": "force",
+              "drawMs": 650
+            },
+            {
+              "say": "小球在轨道内侧。轨道给它的支持力也指向圆心。",
+              "write": "支持力 $N$ 也向下。",
+              "to": {
+                "normal": 1
+              },
+              "target": "force",
+              "drawMs": 680
+            },
+            {
+              "say": "这两个力的合力提供向心力。写在等号右边的，是圆周运动需要的合力大小。",
+              "write": {
+                "content": "$mg+N=\\dfrac{mv^2}{R}$",
+                "mark": "yellow"
+              },
+              "target": "centre"
+            }
+          ]
+        },
+        {
+          "id": "threshold",
+          "label": "把支持力降到零",
+          "subtitle": "轨道只能推小球，不能拉住它。临界状态为 N 等于零。",
+          "frame": {
+            "height": 1,
+            "energy": 1,
+            "travel": 2,
+            "diameter": 1,
+            "speed": 1,
+            "weight": 1,
+            "normal": 1
+          },
+          "target": "force",
+          "beats": [
+            {
+              "say": "比较不同的释放高度。把起点逐渐降低，最高点的速度变小，绿色的支持力箭头也越来越短。",
+              "write": "$N=\\dfrac{mv^2}{R}-mg$",
+              "to": {
+                "lower": 1
+              },
+              "target": "force",
+              "drawMs": 2500
+            },
+            {
+              "say": "轨道只能推小球。恰好还能贴住时，支持力为零，重力独自提供向心力。",
+              "write": [
+                "贴轨要求 $N\\geqslant0$。",
+                "临界时 $N=0$。",
+                " $mg=\\dfrac{mv^2}{R}$"
+              ],
+              "target": "top"
+            },
+            {
+              "say": "约去质量，得到临界速度的平方等于重力加速度乘以半径。再慢就无法沿圆周通过最高点。",
+              "write": {
+                "content": "$v_{\\min}^2=gR$",
+                "mark": "yellow"
+              },
+              "target": "top"
+            }
+          ]
+        },
+        {
+          "id": "energy",
+          "label": "保留过顶的动能",
+          "subtitle": "最低释放高度要同时供给势能和过顶所需的动能。",
+          "frame": {
+            "height": 1,
+            "energy": 1,
+            "travel": 2,
+            "diameter": 1,
+            "speed": 1,
+            "weight": 1,
+            "normal": 1,
+            "lower": 1
+          },
+          "target": "energy",
+          "beats": [
+            {
+              "say": "斜面和轨道都光滑，支持力始终跟运动方向垂直，所以机械能守恒。",
+              "write": "支持力不做功，机械能守恒。",
+              "target": "ball"
+            },
+            {
+              "say": "看能量条。绿色部分对应升高两个半径，橙色部分是过顶时必须保留的动能。",
+              "write": "$mgh=2mgR+\\dfrac12mv^2$",
+              "to": {
+                "split": 1
+              },
+              "target": "energy",
+              "drawMs": 750
+            },
+            {
+              "say": "代入临界速度，剩余动能相当于再多给半个半径的释放高度。",
+              "write": [
+                "$mgh_{\\min}=2mgR+\\dfrac12mgR$",
+                "约去 $mg$，得 $2R+\\dfrac R2$。"
+              ],
+              "to": {
+                "excess": 1
+              },
+              "target": "reserve",
+              "drawMs": 1100
+            },
+            {
+              "say": "所以最小高度是半径的二点五倍。只到两倍半径，过顶时就没有足够的速度。",
+              "write": {
+                "content": "$h_{\\min}=\\dfrac52 R$",
+                "mark": "yellow"
+              },
+              "target": "height"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "label": "看看临界的一周",
+          "subtitle": "从临界高度重新释放，最高点仍有速度，过顶后速度回升。",
+          "frame": {
+            "height": 1,
+            "energy": 1,
+            "diameter": 1,
+            "lower": 1,
+            "excess": 1
+          },
+          "target": "ball",
+          "beats": [
+            {
+              "say": "从刚求出的高度重新释放小球。它滑到底部，速度达到最大。",
+              "write": "$v_{\\text{底}}^2=2gh_{\\min}=5gR$",
+              "to": {
+                "travel": 1
+              },
+              "target": "ball",
+              "drawMs": 1900
+            },
+            {
+              "say": "爬到最高点时，橙色的动能仍有剩余，支持力刚好降到零。",
+              "write": "顶点 $v=\\sqrt{gR}$，$N=0$。",
+              "to": {
+                "travel": 2
+              },
+              "target": "ball",
+              "drawMs": 2600
+            },
+            {
+              "say": "越过最高点，小球重新加速，轨道又能提供支持力。它贴着轨道完成了一整周。",
+              "write": {
+                "content": "全程贴轨需 $h\\geqslant\\dfrac52 R$。",
+                "mark": "yellow"
+              },
+              "to": {
+                "travel": 3
+              },
+              "target": "ball",
+              "drawMs": 2670
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

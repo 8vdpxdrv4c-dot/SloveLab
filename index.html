@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SolveLab · 题库</title>
+
+<style>.catalog-page, .catalog-page * { box-sizing: border-box; }
+.catalog-page {
+  --catalog-ink: #29261f;
+  --catalog-muted: #685c4b;
+  --catalog-rule: #baaa90;
+  --catalog-accent: #264638;
+  --catalog-serif: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(22px, 5vw, 70px) clamp(12px, 5vw, 72px) clamp(40px, 7vw, 100px);
+  overflow-y: auto;
+  color: var(--catalog-ink);
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(ellipse at 48% 4%, #d9a56445, transparent 65%),
+    repeating-linear-gradient(4deg, #290f0c20 0 1px, transparent 2px 10px),
+    linear-gradient(121deg, #563522, #825637 48%, #4c2d1d);
+}
+.view.catalog-page { overflow-x: hidden; }
+.catalog-sheet {
+  position: relative;
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 60px) clamp(20px, 6vw, 74px) clamp(36px, 6vw, 76px);
+  background: linear-gradient(90deg, #8b624015, transparent 30px), linear-gradient(160deg, #fffaf0, #f5ead5);
+  border: 1px solid #d8c9ae;
+  border-radius: 2px;
+  box-shadow: 0 2px 0 #cbbc9f, 0 6px 0 -2px #e9dbc1, 0 10px 0 -4px #c1ab8c, 0 24px 58px #23140da6;
+}
+.catalog-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 clamp(7px, 2vw, 26px);
+  width: 1px;
+  background: #a04c462e;
+  pointer-events: none;
+}
+.catalog-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--catalog-accent);
+}
+.catalog-brand {
+  color: var(--catalog-accent);
+  font: 700 clamp(22px, 3vw, 30px)/1 Georgia, serif;
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+.catalog-summary { color: var(--catalog-muted); font-size: .875rem; }
+.catalog-heading { padding: clamp(24px, 3.5vw, 44px) 0 24px; }
+.catalog-sheet h1 { margin: 0; color: var(--catalog-ink); font: 700 clamp(32px, 5.1vw, 66px)/1.15 var(--catalog-serif); }
+.catalog-heading p { margin: 13px 0 0; color: var(--catalog-muted); font-size: clamp(.9rem, 1.5vw, 1rem); line-height: 1.6; }
+.catalog-index { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(28px, 4vw, 44px); }
+.catalog-index a, .catalog-return {
+  display: inline-block;
+  padding: 7px clamp(10px, 2vw, 18px);
+  border: 1px solid #9aa596;
+  border-radius: 2px;
+  color: var(--catalog-accent);
+  background: #304d3510;
+  font-weight: 650;
+  text-decoration: none;
+}
+.catalog-index a:hover, .catalog-return:hover { color: #fff7e9; background: var(--catalog-accent); }
+.catalog-return { margin-top: 20px; }
+.catalog-page a:focus-visible { outline: 2px solid var(--catalog-accent); outline-offset: 3px; }
+.catalog-group { scroll-margin-top: 24px; }
+.catalog-group + .catalog-group { margin-top: clamp(28px, 4vw, 44px); }
+.catalog-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 6px;
+  color: var(--catalog-accent);
+  font: 700 clamp(22px, 2.6vw, 30px)/1.35 var(--catalog-serif);
+}
+.catalog-group h2::after { content: ""; flex: 1; height: 1px; background: var(--catalog-rule); }
+.catalog-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.catalog-list > li { min-width: 0; }
+.catalog-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 9px 13px;
+  border-bottom: 1px solid #baaa9073;
+  color: var(--catalog-ink);
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+.catalog-item:hover { background: #35563b14; }
+.catalog-item-title {
+  display: block;
+  font: 700 clamp(16px, 1.8vw, 20px)/1.4 var(--catalog-serif);
+  overflow-wrap: anywhere;
+}
+.catalog-item-meta { display: block; margin-top: 5px; color: var(--catalog-muted); font-size: .8125rem; line-height: 1.4; }
+.catalog-item-arrow { flex: none; color: var(--catalog-accent); font-size: 1.4rem; line-height: 1; }
+
+@media (max-width: 680px) {
+  .catalog-list { grid-template-columns: minmax(0, 1fr); }
+  .catalog-item { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-item { transition: none; }
+}
+</style>
+</head>
+<body class="catalog-page">
+<main class="catalog-sheet" aria-labelledby="catalog-title">
+  <div class="catalog-masthead">
+    <a class="catalog-brand" href="https://3dfans.site/" target="_blank" rel="noopener noreferrer">SolveLab</a>
+    <span class="catalog-summary">18 道试题</span>
+  </div>
+  <header class="catalog-heading">
+    <h1 id="catalog-title">可视化解题题库</h1>
+    <p>选择题目，点击试卷，跟着动画分步解题。</p>
+  </header>
+  <nav class="catalog-index" aria-label="按学科浏览"><a href="#catalog-math">数学</a>
+<a href="#catalog-physics">物理</a>
+<a href="#catalog-chemistry">化学</a>
+<a href="#catalog-biology">生物</a>
+<a href="#catalog-computer_science">编程与算法</a></nav>
+  <section class="catalog-group" id="catalog-math" aria-labelledby="catalog-math-title">
+  <h2 id="catalog-math-title">数学</h2>
+  <ul class="catalog-list"><li><a class="catalog-item" href="engine/index.html?data=math-gaokao-2024-ii-17"><span><strong class="catalog-item-title">平面图形翻折与二面角</strong><span class="catalog-item-meta">2024 · 新课标Ⅱ卷 · 第17题</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-laptop-successive-discounts"><span><strong class="catalog-item-title">笔记本电脑连续打折</strong><span class="catalog-item-meta">数学 · 百分数应用题</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-road-pursuit-equation"><span><strong class="catalog-item-title">弯道追及 · 方程法</strong><span class="catalog-item-meta">初中数学 · 一元一次方程</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-road-pursuit"><span><strong class="catalog-item-title">弯道上的追及问题</strong><span class="catalog-item-meta">初中数学 · 行程问题</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-rod-depth-equation"><span><strong class="catalog-item-title">木桶里的水有多深？（方程法）</strong><span class="catalog-item-meta">小学数学 · 列方程解应用题</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-rod-depth"><span><strong class="catalog-item-title">木桶里的水有多深？</strong><span class="catalog-item-meta">小学数学 · 分数应用题</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-shanghai-2025-cone"><span><strong class="catalog-item-title">圆锥侧面积与线面平行</strong><span class="catalog-item-meta">2025 · 上海高考真题</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-skew-lines"><span><strong class="catalog-item-title">异面直线的距离</strong><span class="catalog-item-meta">高中数学 · 立体几何</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-skew-projection"><span><strong class="catalog-item-title">公垂线段 · 投影法</strong><span class="catalog-item-meta">高中数学 · 立体几何</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=math-soymilk-parts"><span><strong class="catalog-item-title">豆浆机零件的生产安排</strong><span class="catalog-item-meta">初中数学 · 一元一次方程</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li></ul>
+</section>
+<section class="catalog-group" id="catalog-physics" aria-labelledby="catalog-physics-title">
+  <h2 id="catalog-physics-title">物理</h2>
+  <ul class="catalog-list"><li><a class="catalog-item" href="engine/index.html?data=physics-induction-rail"><span><strong class="catalog-item-title">磁场中的滑动导体棒</strong><span class="catalog-item-meta">高中物理 · 电磁感应</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=physics-vertical-loop"><span><strong class="catalog-item-title">竖直圆轨道的临界高度</strong><span class="catalog-item-meta">高中物理 · 圆周运动</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li></ul>
+</section>
+<section class="catalog-group" id="catalog-chemistry" aria-labelledby="catalog-chemistry-title">
+  <h2 id="catalog-chemistry-title">化学</h2>
+  <ul class="catalog-list"><li><a class="catalog-item" href="engine/index.html?data=chemistry-alloy-hydrogen"><span><strong class="catalog-item-title">镁铝合金与盐酸</strong><span class="catalog-item-meta">高中化学 · 限量反应物</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=chemistry-ammonia-equilibrium"><span><strong class="catalog-item-title">合成氨的平衡常数</strong><span class="catalog-item-meta">高中化学 · 化学平衡</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=chemistry-sebs-paraffin-toy"><span><strong class="catalog-item-title">弹性玩具的成分与检验</strong><span class="catalog-item-meta">高中化学 · 有机材料</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li></ul>
+</section>
+<section class="catalog-group" id="catalog-biology" aria-labelledby="catalog-biology-title">
+  <h2 id="catalog-biology-title">生物</h2>
+  <ul class="catalog-list"><li><a class="catalog-item" href="engine/index.html?data=biology-flower-cross"><span><strong class="catalog-item-title">两对等位基因控制花色</strong><span class="catalog-item-meta">高中生物 · 自由组合定律</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li>
+<li><a class="catalog-item" href="engine/index.html?data=biology-leaf-glucose"><span><strong class="catalog-item-title">叶片每小时净积累多少葡萄糖</strong><span class="catalog-item-meta">高中生物 · 光合作用与呼吸作用</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li></ul>
+</section>
+<section class="catalog-group" id="catalog-computer_science" aria-labelledby="catalog-computer_science-title">
+  <h2 id="catalog-computer_science-title">编程与算法</h2>
+  <ul class="catalog-list"><li><a class="catalog-item" href="engine/index.html?data=cs-binary-search-first"><span><strong class="catalog-item-title">二分找首个匹配</strong><span class="catalog-item-meta">编程与算法 · 二分查找</span></span><span class="catalog-item-arrow" aria-hidden="true">›</span></a></li></ul>
+</section>
+</main>
+
+</body>
+</html>

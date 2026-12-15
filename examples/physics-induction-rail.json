@@ -1,0 +1,320 @@
+{
+  "id": "physics-induction-rail",
+  "subject": "physics",
+  "theme": "teal",
+  "exam": {
+    "title": "磁场中的滑动导体棒",
+    "number": "2.",
+    "tag": "高中物理 · 电磁感应",
+    "stem": "光滑水平导轨间距为 $L$，电阻为 $R$，匀强磁场 $B$ 垂直导轨平面。质量为 $m$ 的导体棒以初速度 $v_0$ 开始运动，导轨和棒的电阻不计。求下列各量。",
+    "parts": [
+      {
+        "label": "（1）",
+        "text": "导体棒最终滑行的总位移。"
+      },
+      {
+        "label": "（2）",
+        "text": "整个过程中电阻产生的焦耳热。"
+      }
+    ]
+  },
+  "paper": {
+    "org": "高中物理 · 电磁感应",
+    "title": "磁场中的滑动导体棒",
+    "bodyHtml": "<p><span class=\"q-no\">2.</span> 光滑水平导轨间距为 $L$，电阻为 $R$，匀强磁场 $B$ 垂直导轨平面。质量为 $m$ 的导体棒以初速度 $v_0$ 开始运动，导轨和棒的电阻不计。求下列各量。</p><div class=\"part\">（1） 导体棒最终滑行的总位移。</div><div class=\"part\">（2） 整个过程中电阻产生的焦耳热。</div><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 416 218\">\n<defs><pattern id=\"field\" width=\"36\" height=\"34\" patternUnits=\"userSpaceOnUse\"><path d=\"M9 9l10 10M19 9L9 19\" fill=\"none\" stroke=\"#51707d\" stroke-width=\"1.6\"/></pattern></defs>\n<path d=\"M112 48H395V183H112Z\" fill=\"url(#field)\"/>\n<g fill=\"none\" stroke=\"#284456\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M395 46H70V77L59 82L81 92L59 102L81 112L59 122L81 132L59 142L70 148V183H395\"/></g>\n<path d=\"M229 35V195\" stroke=\"#52331e\" stroke-width=\"16\"/><path d=\"M229 35V195\" stroke=\"#e69038\" stroke-width=\"10\"/>\n<g stroke=\"#1a6061\" stroke-width=\"3.5\" fill=\"none\"><path d=\"M231 21H322L311 13M322 21L311 29\"/><path d=\"M25 46V183M17 55L25 46L33 55M17 174L25 183L33 174\" stroke-width=\"2\"/></g>\n<g fill=\"#1c3340\" font-family=\"Times New Roman,serif\" font-size=\"27\" font-style=\"italic\"><text x=\"2\" y=\"120\">L</text><text x=\"86\" y=\"122\">R</text><text x=\"332\" y=\"28\">v₀</text><text x=\"362\" y=\"28\">B</text></g>\n<path d=\"M388 10l15 15m0 -15l-15 15\" stroke=\"#284456\" stroke-width=\"2.4\"/></svg></div>"
+  },
+  "scene": {
+    "type": "induction-rail",
+    "camera": {
+      "position": [
+        0,
+        7.7,
+        7.5
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "params": {}
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "limit",
+      "label": "（1）总位移",
+      "steps": [
+        {
+          "id": "emf",
+          "label": "先判断感应电流",
+          "subtitle": "俯视导轨，取初速度向右，磁场垂直纸面向里。",
+          "frame": {},
+          "target": "rod",
+          "beats": [
+            {
+              "say": "从上往下看，叉号表示磁场指向纸内。取棒向右运动，电阻放在左端。",
+              "write": [
+                "设导轨足够长，回路闭合。",
+                "忽略自感，向右为正。"
+              ],
+              "target": "field"
+            },
+            {
+              "say": "棒向右切割磁感线。速度为 v 时，感应电动势等于磁感应强度、棒长和速度的乘积。",
+              "write": "$\\mathcal E=BLv$",
+              "to": {
+                "speed": 1
+              },
+              "target": "speed",
+              "drawMs": 760
+            },
+            {
+              "say": "看棒扫过的浅绿色区域。回路面积增大，穿过回路向里的磁通量随之增大。",
+              "write": "$\\Delta\\Phi=BL\\,\\Delta x$",
+              "to": {
+                "flux": 1,
+                "u": 0.35
+              },
+              "target": "rod",
+              "drawMs": 1780
+            },
+            {
+              "say": "根据楞次定律，感应磁场指向纸外，所以电流逆时针绕行，在棒中从下往上。",
+              "write": [
+                "棒中电流向上。",
+                "$I=\\dfrac{BLv}{R}$"
+              ],
+              "to": {
+                "current": 1
+              },
+              "target": "current",
+              "drawMs": 1740
+            }
+          ]
+        },
+        {
+          "id": "brake",
+          "label": "为什么越滑越慢",
+          "subtitle": "安培力阻碍运动，大小与瞬时速度成正比。",
+          "frame": {
+            "speed": 1,
+            "flux": 1,
+            "u": 0.35,
+            "current": 1
+          },
+          "target": "force",
+          "beats": [
+            {
+              "say": "棒中电流向上，磁场向里，所以安培力指向左边，跟速度方向相反。",
+              "write": "安培力向左，大小为 $F=BIL$。",
+              "to": {
+                "force": 1
+              },
+              "target": "force",
+              "drawMs": 890
+            },
+            {
+              "say": "代入电流，就能看出安培力的大小和速度成正比。",
+              "write": {
+                "content": "$F=\\dfrac{B^2L^2}{R}v$",
+                "mark": "yellow"
+              }
+            },
+            {
+              "say": "两个箭头一起缩短。速度越小，电流越小，安培力也越小。",
+              "write": "棒做加速度大小逐渐减小的减速运动。",
+              "to": {
+                "u": 0.95,
+                "displacement": 1
+              },
+              "target": "rod",
+              "drawMs": 2140
+            }
+          ]
+        },
+        {
+          "id": "impulse",
+          "label": "用冲量联系位移",
+          "subtitle": "对每一小段时间累加安培力的冲量，就能把变力问题转成位移问题。",
+          "frame": {
+            "speed": 1,
+            "flux": 1,
+            "current": 1,
+            "force": 1,
+            "u": 0.95,
+            "displacement": 1
+          },
+          "target": "distance",
+          "beats": [
+            {
+              "say": "把运动分成很短的时间段。在每个微小时间段里，速度乘以时间就是这一小段的位移。",
+              "write": "$v\\,\\mathrm dt=\\mathrm dx$",
+              "to": {
+                "graph": 1
+              },
+              "target": "graph",
+              "drawMs": 970
+            },
+            {
+              "say": "安培力的大小正比于速度。所以阻力冲量的大小，正比于棒在这一小段里走过的距离。",
+              "write": "$F\\,\\mathrm dt=\\dfrac{B^2L^2}{R}\\,\\mathrm dx$",
+              "target": "force"
+            },
+            {
+              "say": "把这些小段加起来。向左的总冲量大小，等于向右的动量减少量。",
+              "write": [
+                "设棒向右滑过 $x$，",
+                "$m(v_0-v)=\\dfrac{B^2L^2}{R}x$"
+              ],
+              "to": {
+                "u": 1.84
+              },
+              "target": "graph",
+              "drawMs": 2130
+            },
+            {
+              "say": "看下方的图，横轴是位移，纵轴是速度。这条直线表示速度随位移均匀减小。",
+              "write": "图中横轴表示位移 $x$。",
+              "target": "graph"
+            }
+          ]
+        },
+        {
+          "id": "distance",
+          "label": "取速度趋零的极限",
+          "subtitle": "速度逐渐趋近于零，位移趋向有限的上限。",
+          "frame": {
+            "speed": 1,
+            "flux": 1,
+            "current": 1,
+            "force": 1,
+            "u": 1.84,
+            "displacement": 1,
+            "graph": 1
+          },
+          "target": "graph",
+          "beats": [
+            {
+              "say": "继续看导体棒。速度越小，安培力越弱，棒滑过相同距离所需的时间就越长。",
+              "write": "理想模型下，时间趋于无穷时，",
+              "to": {
+                "u": 5.5
+              },
+              "target": "rod",
+              "drawMs": 3300
+            },
+            {
+              "say": "速度趋近于零，位移趋近图上的空心端点。这个端点代表极限位置。",
+              "write": [
+                "$v\\to0,\\quad x\\to x_\\infty$",
+                "$mv_0=\\dfrac{B^2L^2}{R}x_\\infty$"
+              ],
+              "to": {
+                "limit": 1
+              },
+              "target": "end",
+              "drawMs": 650
+            },
+            {
+              "say": "解出总位移，得到质量、电阻和初速度的乘积，除以磁感应强度的平方与棒长平方的乘积。",
+              "write": {
+                "content": "$x_\\infty=\\dfrac{mRv_0}{B^2L^2}$",
+                "mark": "yellow"
+              },
+              "target": "distance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "label": "（2）焦耳热",
+      "steps": [
+        {
+          "id": "energy",
+          "label": "跟踪能量去哪儿了",
+          "subtitle": "导轨光滑，电阻是唯一发热处。",
+          "frame": {
+            "speed": 1,
+            "flux": 1,
+            "current": 1,
+            "force": 1
+          },
+          "target": "energy",
+          "beats": [
+            {
+              "say": "第二问从刚出发时看起。蓝绿色表示棒的动能，橙色表示电阻已经产生的热量。",
+              "write": "初动能 $E_0=\\dfrac12mv_0^2$。",
+              "to": {
+                "energy": 1
+              },
+              "target": "energy",
+              "drawMs": 850
+            },
+            {
+              "say": "棒向右运动，安培力向左做负功。看左边的电阻和下方的热量，减少的动能转化为焦耳热。",
+              "write": "导轨光滑，只有电阻 $R$ 发热。",
+              "to": {
+                "u": 0.55,
+                "heat": 1,
+                "displacement": 1
+              },
+              "target": "resistor",
+              "drawMs": 2240
+            },
+            {
+              "say": "验证一下转化速率。安培力大小乘以速度，等于感应电动势乘以电流，也就等于电阻的发热功率。",
+              "write": "$Fv=BLvI=I^2R$",
+              "to": {
+                "u": 1.14
+              },
+              "target": "energy",
+              "drawMs": 1790
+            }
+          ]
+        },
+        {
+          "id": "total",
+          "label": "用能量守恒求热量",
+          "subtitle": "全部初动能最终转化为电阻的焦耳热。",
+          "frame": {
+            "speed": 1,
+            "flux": 1,
+            "current": 1,
+            "force": 1,
+            "u": 1.14,
+            "displacement": 1,
+            "energy": 1,
+            "heat": 1
+          },
+          "target": "energy",
+          "beats": [
+            {
+              "say": "任意时刻，电阻产生的热量就等于初动能减去剩余动能。",
+              "write": "$Q=\\dfrac12m(v_0^2-v^2)$"
+            },
+            {
+              "say": "当速度趋近于零，剩余动能趋近于零。能量条的总长度保持不变，橙色逐渐占满整条。",
+              "write": "$v\\to0,\\quad E_k\\to0$",
+              "to": {
+                "u": 5.5
+              },
+              "target": "energy",
+              "drawMs": 2850
+            },
+            {
+              "say": "所以电阻得到的总热量就是棒的全部初动能。电阻的大小会改变减速的快慢，却不改变这个总量。",
+              "write": {
+                "content": "$Q_{\\text{总}}=\\dfrac12mv_0^2$",
+                "mark": "yellow"
+              },
+              "target": "resistor"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

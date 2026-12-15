@@ -1,0 +1,439 @@
+{
+  "id": "math-road-pursuit",
+  "subject": "math",
+  "theme": "teal",
+  "exam": {
+    "tag": "初中数学 · 行程问题",
+    "number": "22.",
+    "title": "弯道上的追及问题",
+    "stem": "如图，现有两条乡村公路 AB、BC，AB 长为 1200 米，BC 长为 1600 米，一个人骑摩托车从 A 处以 200 米/分的速度匀速沿公路 AB、BC 向 C 处行驶，另一人骑自行车从 B 处以 100 米/分的速度从 B 向 C 行驶，并且两人同时出发。",
+    "parts": [
+      {
+        "label": "（1）",
+        "text": "求经过多少分钟摩托车追上自行车？"
+      },
+      {
+        "label": "（2）",
+        "text": "求两人均在行驶途中时，经过多少分钟两人在行进路线上相距 150 米？"
+      }
+    ]
+  },
+  "paper": {
+    "org": "初中数学 · 行程问题",
+    "title": "弯道上的追及问题",
+    "bodyHtml": "<p><span class=\"q-no\">22.</span> 如图，现有两条乡村公路 AB、BC，AB 长为 1200 米，BC 长为 1600 米，一个人骑摩托车从 A 处以 200 米/分的速度匀速沿公路 AB、BC 向 C 处行驶，另一人骑自行车从 B 处以 100 米/分的速度从 B 向 C 行驶，并且两人同时出发。</p><div class=\"part\">（1）求经过多少分钟摩托车追上自行车？</div><div class=\"part\">（2）求两人均在行驶途中时，经过多少分钟两人在行进路线上相距 150 米？</div><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 211\">\n<g fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n <path d=\"M324 159H204L108 31\" stroke=\"#304650\" stroke-width=\"10\"/>\n <path d=\"M324 159H204L108 31\" stroke=\"#fff1cc\" stroke-width=\"1.7\" stroke-dasharray=\"7 6\"/>\n <path d=\"M277 148H245l8 -5M245 148l8 5M200 136l-25 -33l10 4M175 103l1 10\" stroke=\"#304650\" stroke-width=\"2.4\"/>\n <g transform=\"translate(310 125)\" stroke=\"#233941\">\n  <circle cx=\"-19\" cy=\"13\" r=\"10\" fill=\"#faefd4\" stroke-width=\"5\"/><circle cx=\"19\" cy=\"13\" r=\"10\" fill=\"#faefd4\" stroke-width=\"5\"/>\n  <path d=\"M-19 13l6 -22h7M19 13L2 10L-10 -1H17\" stroke-width=\"4\"/>\n  <path d=\"M-10 -1Q-7 -8 3 -3L18 -4L25 -8L17 5L-4 7Z\" fill=\"#087990\" stroke-width=\"2\"/>\n  <path d=\"M1 -15L9 -6L-1 1L4 11M1 -14L-6 -8H-12\" stroke-width=\"5\"/>\n  <circle cx=\"-3\" cy=\"-22\" r=\"6\" fill=\"#29444d\" stroke-width=\"2\"/>\n  <path d=\"M-10 -23Q-4 -32 3 -24\" stroke=\"#087990\" stroke-width=\"4\"/>\n </g>\n <g transform=\"translate(210 109) rotate(25)\" stroke=\"#233941\">\n  <circle cx=\"-19\" cy=\"13\" r=\"10.5\" fill=\"#faefd4\" stroke-width=\"2.6\"/><circle cx=\"19\" cy=\"13\" r=\"10.5\" fill=\"#faefd4\" stroke-width=\"2.6\"/>\n  <path d=\"M-19 13l6 -19h6M5 -6h9\" stroke-width=\"2.7\"/>\n  <path d=\"M-14 -1l15 14h18L10 -2H-14M1 13L10 -2\" stroke=\"#b84d20\" stroke-width=\"3.2\"/>\n  <path d=\"M9 -6L0 1L3 12M3 -15L-7 -7H-12\" stroke-width=\"4\"/>\n  <path d=\"M9 -7L1 -16\" stroke=\"#c65a25\" stroke-width=\"7.5\"/>\n  <circle cx=\"-4\" cy=\"-22\" r=\"5.5\" fill=\"#233941\"/>\n </g>\n</g>\n<g fill=\"#f8edd5\" stroke=\"#263b44\" stroke-width=\"2.5\"><circle cx=\"324\" cy=\"159\" r=\"5.5\"/><circle cx=\"204\" cy=\"159\" r=\"5.5\"/><circle cx=\"108\" cy=\"31\" r=\"5.5\"/></g>\n<g font-family=\"Times New Roman,serif\" font-size=\"30\" font-style=\"italic\" fill=\"#1c303b\">\n <text x=\"317\" y=\"194\">A</text><text x=\"187\" y=\"194\">B</text><text x=\"76\" y=\"35\">C</text>\n</g>\n<g font-family=\"SimSun,serif\" font-size=\"21\" text-anchor=\"middle\" fill=\"#334145\">\n <text x=\"264\" y=\"189\">1200 米</text><text x=\"91\" y=\"113\">1600 米</text>\n</g></svg></div>"
+  },
+  "scene": {
+    "type": "road-pursuit",
+    "camera": {
+      "position": [
+        0,
+        7.7,
+        7.45
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "params": {
+      "ab": 1200,
+      "bc": 1600,
+      "motorcycle": 200,
+      "bicycle": 100,
+      "gap": 150
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "catch",
+      "label": "（1）追上所需的时间",
+      "steps": [
+        {
+          "id": "difference",
+          "label": "找出速度差",
+          "duration": 16200,
+          "subtitle": "沿公路量距离，摩托车每分钟比自行车多走 100 米。",
+          "board": [
+            {
+              "type": "text",
+              "content": "沿公路把两段路拉直。"
+            },
+            {
+              "type": "text",
+              "content": "起初相距 $1200$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "$200-100=100$（米/分）",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "第一分钟后还相距"
+            },
+            {
+              "type": "text",
+              "content": "$1200-100=1100$（米）。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "departure"
+              ]
+            }
+          ],
+          "target": {
+            "point": "lead"
+          },
+          "narration": "第一问，先看两辆车的起点。把弯道拉直，沿公路量，两人起初相距一千二百米。让两辆车同时骑一分钟。蓝色的摩托车走了两百米，橙色的自行车走了一百米。两车的间距就从一千二百米缩短到一千一百米。也就是说，每分钟能追近一百米。",
+          "cues": [
+            {
+              "at": 1900,
+              "whenSaying": "把弯道拉直",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "unfold"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 6700,
+              "whenSaying": "让两辆车同时骑一分钟",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rideOne"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "meeting",
+          "label": "求追上时刻",
+          "duration": 19800,
+          "subtitle": "追上时两车沿路的位置相同，距 C 还有 400 米。",
+          "board": [
+            {
+              "type": "text",
+              "content": "设出发 $t$ 分钟后追上。"
+            },
+            {
+              "type": "text",
+              "content": "摩托车到 $B$ 用了"
+            },
+            {
+              "type": "text",
+              "content": "$1200\\div200=6$（分）。"
+            },
+            {
+              "type": "text",
+              "content": "此时还相距 $600$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "追上时，累计追近 $1200$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "$100t=1200$"
+            },
+            {
+              "type": "text",
+              "content": "$t=12$，即 $12$ 分钟。",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "自行车从 $B$ 骑了"
+            },
+            {
+              "type": "text",
+              "content": "$100\\times12=1200$（米），"
+            },
+            {
+              "type": "text",
+              "content": "距 $C$ 还有 $400$ 米。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "firstMinute"
+              ]
+            }
+          ],
+          "target": {
+            "point": "meeting"
+          },
+          "narration": "设从出发到追上用了 t 分钟。出发六分钟后，摩托车才到拐弯处，这时自行车已经向前骑了六百米。继续追下去，每分钟追近一百米。要追完一千二百米，用一千二百除以一百，总共需要十二分钟。看相遇点到终点的这段路。自行车骑了一千二百米，离终点还有四百米，所以确实能在途中追上。",
+          "cues": [
+            {
+              "at": 3000,
+              "whenSaying": "出发六分钟后",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "turnAtB"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 8950,
+              "whenSaying": "继续追下去",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "catchUp"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 15400,
+              "whenSaying": "看相遇点到终点的这段路",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "toFinish"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separation",
+      "label": "（2）相距 150 米的时刻",
+      "steps": [
+        {
+          "id": "before",
+          "label": "追上之前",
+          "duration": 13700,
+          "subtitle": "自行车在前时，距离追上还差 1.5 分钟。",
+          "board": [
+            {
+              "type": "text",
+              "content": "以追上的时刻为准。"
+            },
+            {
+              "type": "text",
+              "content": "相距 $150$ 米，离追上还差"
+            },
+            {
+              "type": "text",
+              "content": "$150\\div100=1.5$（分）。"
+            },
+            {
+              "type": "text",
+              "content": "自行车在前，往前推"
+            },
+            {
+              "type": "text",
+              "content": "$12-1.5=10.5$（分）。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "atMeeting"
+              ]
+            }
+          ],
+          "target": {
+            "point": "earlier"
+          },
+          "narration": "第二问，要分清谁在前面。先在时间轴上标出追上的时刻，也就是出发后十二分钟。每分钟追近一百米，要追完一百五十米，需要一分半钟。把时间往回拨一分半钟，就是出发后十点五分钟。这时自行车还领先一百五十米。",
+          "cues": [
+            {
+              "at": 1450,
+              "whenSaying": "先在时间轴上标出追上的时刻",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "markMeeting"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 9100,
+              "whenSaying": "把时间往回拨一分半钟",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rewind"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "label": "追上之后",
+          "duration": 11900,
+          "subtitle": "摩托车超过自行车后，再过 1.5 分钟也会相距 150 米。",
+          "board": [
+            {
+              "type": "text",
+              "content": "追上时，间距为 $0$。"
+            },
+            {
+              "type": "text",
+              "content": "超过后，每分钟拉开 $100$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "摩托车在前，往后推"
+            },
+            {
+              "type": "text",
+              "content": "$12+1.5=13.5$（分）。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "beforeMeeting"
+              ]
+            }
+          ],
+          "target": {
+            "point": "later"
+          },
+          "narration": "再看一次两辆车的先后顺序。回到第十二分钟，两辆车正好在同一位置。摩托车继续往前骑，每分钟就会多领先一百米。再过一分半钟，摩托车领先一百五十米。这是出发后的十三点五分钟。",
+          "cues": [
+            {
+              "at": 2300,
+              "whenSaying": "回到第十二分钟",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "pass"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 5250,
+              "whenSaying": "摩托车继续往前骑",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "lead"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "label": "核对行驶时间",
+          "duration": 15400,
+          "subtitle": "摩托车用 14 分钟到达 C，自行车用 16 分钟，两次相距 150 米都发生在途中。",
+          "board": [
+            {
+              "type": "text",
+              "content": "摩托车全程"
+            },
+            {
+              "type": "text",
+              "content": "$1200+1600=2800$（米）。"
+            },
+            {
+              "type": "text",
+              "content": "摩托车用时 $2800\\div200=14$ 分，"
+            },
+            {
+              "type": "text",
+              "content": "自行车用时 $1600\\div100=16$ 分。"
+            },
+            {
+              "type": "text",
+              "content": "$10.5<13.5<14<16$"
+            },
+            {
+              "type": "text",
+              "content": "两次都在行驶途中。"
+            },
+            {
+              "type": "text",
+              "content": "$10.5$ 分钟或 $13.5$ 分钟。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "afterMeeting"
+              ]
+            }
+          ],
+          "target": {
+            "point": "difference"
+          },
+          "narration": "最后核对两人是不是都还在路上。看摩托车前面剩下的路。摩托车全程两千八百米，骑完全程要十四分钟。自行车从拐弯处到终点，需要十六分钟。两个时刻都早于十四分钟，所以十点五分钟和十三点五分钟都符合题意。",
+          "cues": [
+            {
+              "at": 2700,
+              "whenSaying": "看摩托车前面剩下的路",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "finishCheck"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 10400,
+              "whenSaying": "两个时刻都早于十四分钟",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "bothTimes"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

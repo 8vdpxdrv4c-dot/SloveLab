@@ -1,0 +1,482 @@
+{
+  "id": "math-rod-depth",
+  "subject": "math",
+  "theme": "teal",
+  "exam": {
+    "number": "20.",
+    "tag": "小学数学 · 分数应用题",
+    "title": "木桶里的水有多深？",
+    "stem": "如图，两根铁棒直立于桶底水平的木桶中，在桶中加入水后，一根露出水面的长度是它的 $\\frac{1}{3}$，另一根露出水面的长度是它的 $\\frac{1}{4}$。两根铁棒长度之和为 $51\\,\\mathrm{cm}$，此时木桶中水的深度是多少厘米？",
+    "parts": []
+  },
+  "paper": {
+    "org": "小学数学 · 分数应用题",
+    "title": "木桶里的水有多深？",
+    "bodyHtml": "<p><span class=\"q-no\">20.</span> 如图，两根铁棒直立于桶底水平的木桶中，在桶中加入水后，一根露出水面的长度是它的 1/3，另一根露出水面的长度是它的 1/4。两根铁棒长度之和为 51 cm，此时木桶中水的深度是多少厘米？</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 234\">\n<defs>\n<linearGradient id=\"oak\"><stop stop-color=\"#b48b60\"/><stop offset=\".38\" stop-color=\"#f2ddb9\"/><stop offset=\".75\" stop-color=\"#e1c39b\"/><stop offset=\"1\" stop-color=\"#ad8357\"/></linearGradient>\n<linearGradient id=\"steel\"><stop stop-color=\"#77838a\"/><stop offset=\".35\" stop-color=\"#d6dcdd\"/><stop offset=\"1\" stop-color=\"#818a90\"/></linearGradient>\n</defs>\n<g stroke=\"#3c342b\" stroke-width=\"2.35\" stroke-linejoin=\"round\">\n<path d=\"M23 78V200C23 232 195 232 195 200V78Z\" fill=\"url(#oak)\"/>\n<path d=\"M37 91V213M65 98V221M104 101V224M143 98V222M178 93V214\" stroke=\"#8d6b46\" stroke-width=\"1.1\" fill=\"none\"/>\n<path d=\"M23 103C23 135 195 135 195 103V110C195 142 23 142 23 110ZM23 177C23 209 195 209 195 177V184C195 216 23 216 23 184Z\" fill=\"#897862\" stroke-width=\"1.4\"/>\n<ellipse cx=\"109\" cy=\"78\" rx=\"86\" ry=\"24\" fill=\"#ddbe95\"/>\n<ellipse cx=\"109\" cy=\"80\" rx=\"80\" ry=\"19\" fill=\"#c1e2e5\" stroke=\"#537579\" stroke-width=\"1.6\"/>\n<path d=\"M66 19V82C66 87 88 87 88 82V19Z\" fill=\"url(#steel)\"/>\n<ellipse cx=\"77\" cy=\"19\" rx=\"11\" ry=\"3.8\" fill=\"#dce3e4\"/>\n<path d=\"M130 40V82C130 87 152 87 152 82V40Z\" fill=\"url(#steel)\"/>\n<ellipse cx=\"141\" cy=\"40\" rx=\"11\" ry=\"3.8\" fill=\"#dce3e4\"/>\n</g></svg></div>"
+  },
+  "scene": {
+    "type": "rod-depth",
+    "camera": {
+      "position": [
+        0,
+        7.45,
+        6.65
+      ],
+      "target": [
+        0,
+        1.15,
+        0
+      ]
+    },
+    "params": {
+      "submerged": 6,
+      "exposed": [
+        3,
+        2
+      ],
+      "totalCm": 51
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "solve",
+      "label": "解答",
+      "steps": [
+        {
+          "id": "common-depth",
+          "label": "找相同量",
+          "subtitle": "两根铁棒都从桶底直立到同一水面，所以水下部分一样长。",
+          "duration": 9900,
+          "board": [
+            {
+              "type": "text",
+              "content": "两根铁棒都直立在桶底。"
+            },
+            {
+              "type": "text",
+              "content": "桶底水平，水面也水平。"
+            },
+            {
+              "type": "text",
+              "content": "两根铁棒的水下长度相等。",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "这段长度就是水深。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "hide",
+              "targets": [
+                "water",
+                "level",
+                "leftParts",
+                "rightParts",
+                "leftFraction",
+                "rightFraction",
+                "leftWet",
+                "rightWet",
+                "depthMark",
+                "commonCount",
+                "leftDry",
+                "rightDry",
+                "leftAbove",
+                "rightAbove",
+                "leftCount",
+                "rightCount",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "surface"
+          },
+          "narration": "两根铁棒一长一短，底端都立在水平的桶底。现在往桶里加水。沿着水面画一条线。从桶底到这条线，两根铁棒浸在水里的部分一样长，正好都是水深。",
+          "cues": [
+            {
+              "at": 2680,
+              "whenSaying": "现在往桶里加水",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "water"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 4980,
+              "whenSaying": "沿着水面画一条线",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "level"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fractions",
+          "label": "看水下部分",
+          "subtitle": "左棒水下占全长的三分之二，右棒水下占全长的四分之三。",
+          "duration": 14400,
+          "board": [
+            {
+              "type": "text",
+              "content": "左棒平均分成 $3$ 段，"
+            },
+            {
+              "type": "text",
+              "content": "水下占 $1-\\frac{1}{3}=\\frac{2}{3}$。"
+            },
+            {
+              "type": "text",
+              "content": "右棒平均分成 $4$ 段，"
+            },
+            {
+              "type": "text",
+              "content": "水下占 $1-\\frac{1}{4}=\\frac{3}{4}$。"
+            },
+            {
+              "type": "text",
+              "content": "两种分法中，每段长度不同。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "water",
+                "level"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "leftParts",
+                "rightParts",
+                "leftFraction",
+                "rightFraction",
+                "leftWet",
+                "rightWet",
+                "depthMark",
+                "commonCount",
+                "leftDry",
+                "rightDry",
+                "leftAbove",
+                "rightAbove",
+                "leftCount",
+                "rightCount",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "rightSurface"
+          },
+          "narration": "把左棒平均分成三段。露出水面的是一段，水下就有两段。再把右棒平均分成四段。露出水面的也是一段，水下却有三段。注意，两根铁棒各自的一段并不一样长。",
+          "cues": [
+            {
+              "at": 100,
+              "whenSaying": "把左棒平均分成三段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftParts"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 2460,
+              "whenSaying": "露出水面的是一段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftFraction"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 5580,
+              "whenSaying": "再把右棒平均分成四段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightParts"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 8030,
+              "whenSaying": "露出水面的也是一段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightFraction"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "equal-units",
+          "label": "统一份数",
+          "subtitle": "把水深平均分成 6 份，左棒露出 3 份，右棒露出 2 份。",
+          "duration": 16900,
+          "board": [
+            {
+              "type": "text",
+              "content": "水深既能分成 $2$ 段，"
+            },
+            {
+              "type": "text",
+              "content": "也能分成 $3$ 段。"
+            },
+            {
+              "type": "text",
+              "content": "把水深平均分成 $6$ 份。",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "左棒露出 $6\\div 2=3$ 份。"
+            },
+            {
+              "type": "text",
+              "content": "右棒露出 $6\\div 3=2$ 份。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "water",
+                "level",
+                "leftParts",
+                "rightParts"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "leftFraction",
+                "rightFraction",
+                "leftWet",
+                "rightWet",
+                "depthMark",
+                "commonCount",
+                "leftDry",
+                "rightDry",
+                "leftAbove",
+                "rightAbove",
+                "leftCount",
+                "rightCount",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "depth"
+          },
+          "narration": "同样的水深，左边是两大段，右边是三大段。六既能被二整除，又能被三整除。把两边的水下部分都平均分成六小份。左棒每一大段有三小份。所以左棒露出三份。右棒每一大段有两小份。所以右棒露出两份。",
+          "cues": [
+            {
+              "at": 3040,
+              "whenSaying": "六既能被二整除",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "depthMark"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 5720,
+              "whenSaying": "把两边的水下部分",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftWet",
+                    "rightWet"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 8800,
+              "whenSaying": "左棒每一大段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "commonCount",
+                    "leftDry"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 10900,
+              "whenSaying": "所以左棒露出三份",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftAbove"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 12800,
+              "whenSaying": "右棒每一大段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightDry"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 14900,
+              "whenSaying": "所以右棒露出两份",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightAbove"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "label": "求水深",
+          "subtitle": "共 17 份长 51 厘米，每份长 3 厘米，水深为 18 厘米。",
+          "duration": 13800,
+          "board": [
+            {
+              "type": "text",
+              "content": "左棒共有 $6+3=9$ 份。"
+            },
+            {
+              "type": "text",
+              "content": "右棒共有 $6+2=8$ 份。"
+            },
+            {
+              "type": "text",
+              "content": "两根共 $9+8=17$ 份。"
+            },
+            {
+              "type": "text",
+              "content": "每份长 $51\\div17=3$ 厘米。"
+            },
+            {
+              "type": "text",
+              "content": "水深为 $3\\times6=18$ 厘米。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "water",
+                "level",
+                "leftParts",
+                "rightParts",
+                "leftWet",
+                "rightWet",
+                "depthMark",
+                "commonCount",
+                "leftDry",
+                "rightDry"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "leftFraction",
+                "rightFraction",
+                "leftAbove",
+                "rightAbove",
+                "leftCount",
+                "rightCount",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "measure"
+          },
+          "narration": "左棒水下六份，水上三份，共九份。右棒水下六份，水上两份，共八份。两根合起来是十七份，一共长五十一厘米。五十一除以十七，每份长三厘米。水深有六份，所以水深是十八厘米。",
+          "cues": [
+            {
+              "at": 100,
+              "whenSaying": "左棒水下六份",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftCount"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 2720,
+              "whenSaying": "右棒水下六份",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightCount"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 11000,
+              "whenSaying": "水深有六份",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "result"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

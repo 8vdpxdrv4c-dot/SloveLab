@@ -1,0 +1,335 @@
+{
+  "id": "biology-flower-cross",
+  "subject": "biology",
+  "theme": "purple",
+  "exam": {
+    "title": "两对等位基因控制花色",
+    "number": "1.",
+    "tag": "高中生物 · 自由组合定律",
+    "stem": "某植物花色由两对独立遗传的等位基因 A/a、B/b 控制。A_B_ 为紫花，A_bb 为红花，aaB_、aabb 为白花。紫花植株甲自交，后代紫花∶红花∶白花＝9∶3∶4。甲与白花植株乙杂交，后代紫花∶红花∶白花＝1∶1∶2。求甲、乙的基因型。",
+    "parts": []
+  },
+  "paper": {
+    "org": "高中生物 · 自由组合定律",
+    "title": "两对等位基因控制花色",
+    "bodyHtml": "<p><span class=\"q-no\">1.</span> 某植物花色由两对独立遗传的等位基因 A/a、B/b 控制。A_B_ 为紫花，A_bb 为红花，aaB_、aabb 为白花。</p><p>紫花植株甲自交，后代紫花∶红花∶白花＝9∶3∶4。甲与白花植株乙杂交，后代紫花∶红花∶白花＝1∶1∶2。求甲、乙的基因型。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 154\">\n<g transform=\"translate(68 49)\">\n<path d=\"M0 29V69\" fill=\"none\" stroke=\"#346b46\" stroke-width=\"3.5\"/>\n<path d=\"M0 64Q-43 65 -42 38Q-8 38 0 64M0 56Q13 32 42 32Q34 55 0 56\" fill=\"#5e8b5e\" stroke=\"#355e40\" stroke-width=\"1.5\"/>\n<path d=\"M-35 43L0 63M4 54L34 37\" stroke=\"#d2e4a5\" stroke-width=\"1.5\" fill=\"none\"/>\n<g fill=\"#a770d8\" stroke=\"#612891\" stroke-width=\"1.8\"><path transform=\"rotate(8)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(68)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(128)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(188)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(248)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(308)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/></g>\n<circle r=\"12\" fill=\"#f6b837\" stroke=\"#9d601c\" stroke-width=\"2\"/><circle cx=\"-3\" cy=\"-4\" r=\"4.5\" fill=\"#ffdf74\"/>\n<text x=\"0\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-family=\"Times New Roman,serif\" font-style=\"italic\" fill=\"#342619\">A_B_</text></g>\n<g transform=\"translate(221 49)\">\n<path d=\"M0 29V69\" fill=\"none\" stroke=\"#346b46\" stroke-width=\"3.5\"/>\n<path d=\"M0 64Q-43 65 -42 38Q-8 38 0 64M0 56Q13 32 42 32Q34 55 0 56\" fill=\"#5e8b5e\" stroke=\"#355e40\" stroke-width=\"1.5\"/>\n<path d=\"M-35 43L0 63M4 54L34 37\" stroke=\"#d2e4a5\" stroke-width=\"1.5\" fill=\"none\"/>\n<g fill=\"#f26964\" stroke=\"#a73736\" stroke-width=\"1.8\"><path transform=\"rotate(8)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(68)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(128)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(188)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(248)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(308)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/></g>\n<circle r=\"12\" fill=\"#f6b837\" stroke=\"#9d601c\" stroke-width=\"2\"/><circle cx=\"-3\" cy=\"-4\" r=\"4.5\" fill=\"#ffdf74\"/>\n<text x=\"0\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-family=\"Times New Roman,serif\" font-style=\"italic\" fill=\"#342619\">A_bb</text></g>\n<g transform=\"translate(374 49)\">\n<path d=\"M0 29V69\" fill=\"none\" stroke=\"#346b46\" stroke-width=\"3.5\"/>\n<path d=\"M0 64Q-43 65 -42 38Q-8 38 0 64M0 56Q13 32 42 32Q34 55 0 56\" fill=\"#5e8b5e\" stroke=\"#355e40\" stroke-width=\"1.5\"/>\n<path d=\"M-35 43L0 63M4 54L34 37\" stroke=\"#d2e4a5\" stroke-width=\"1.5\" fill=\"none\"/>\n<g fill=\"#fffef9\" stroke=\"#66775c\" stroke-width=\"1.8\"><path transform=\"rotate(8)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(68)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(128)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(188)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(248)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/><path transform=\"rotate(308)\" d=\"M0 0C-13-9 -27-45 0-41C27-45 13-9 0 0Z\"/></g>\n<circle r=\"12\" fill=\"#f6b837\" stroke=\"#9d601c\" stroke-width=\"2\"/><circle cx=\"-3\" cy=\"-4\" r=\"4.5\" fill=\"#ffdf74\"/>\n<text x=\"0\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-family=\"Times New Roman,serif\" font-style=\"italic\" fill=\"#342619\">aaB_、aabb</text></g>\n</svg></div>"
+  },
+  "scene": {
+    "type": "flower-cross",
+    "camera": {
+      "position": [
+        0,
+        7.7,
+        7.5
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "params": {
+      "first": "AaBb",
+      "second": "aabb"
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "solve",
+      "label": "判断亲本基因型",
+      "steps": [
+        {
+          "id": "color-rule",
+          "label": "先分白花和有色花",
+          "subtitle": "第一对基因决定是否显色，第二对再区分紫花和红花。",
+          "frame": {
+            "page": 0
+          },
+          "target": "gate",
+          "beats": [
+            {
+              "say": "沿左边看。只要第一对是两个小写 a，无论第二对是什么，花都是白色的。",
+              "write": "aaB_ 和 aabb 都开白花。",
+              "to": {
+                "white": 1
+              },
+              "target": "whiteGate",
+              "drawMs": 1600
+            },
+            {
+              "say": "再看右边。只要有一个大写 A，花就有颜色。横线表示另一个基因可以是显性，也可以是隐性。",
+              "write": "A_ 表示 AA 或 Aa。",
+              "to": {
+                "color": 1
+              },
+              "target": "colorGate",
+              "drawMs": 1200
+            },
+            {
+              "say": "在有色花里，第二对只要有一个大写 B，就开紫花。",
+              "write": "A_B_ → 紫花",
+              "to": {
+                "purple": 1
+              },
+              "target": "purpleGate",
+              "drawMs": 1500
+            },
+            {
+              "say": "如果第二对是两个小写 b，就开红花。",
+              "write": "A_bb → 红花",
+              "to": {
+                "red": 1
+              },
+              "target": "redGate",
+              "drawMs": 1500
+            }
+          ]
+        },
+        {
+          "id": "parent",
+          "label": "从自交后代反推甲",
+          "subtitle": "甲是紫花。白花和红花分别暴露出甲携带的两个隐性基因。",
+          "frame": {
+            "page": 1
+          },
+          "target": "parent",
+          "beats": [
+            {
+              "say": "甲是紫花，一定有大写 A。自交却出现了白花，白花的两个小写 a 都来自甲，所以甲还带有小写 a。",
+              "write": [
+                "甲为紫花，必有 A 和 B。",
+                "自交出现 aa → 甲为 Aa。"
+              ],
+              "to": {
+                "geneA": 1
+              },
+              "target": "recessiveA",
+              "drawMs": 2300
+            },
+            {
+              "say": "同样，红花需要两个小写 b。甲能自交产生红花，说明它既有大写 B，也有小写 b。",
+              "write": "自交出现 bb → 甲为 Bb。",
+              "to": {
+                "geneB": 1
+              },
+              "target": "recessiveB",
+              "drawMs": 2100
+            },
+            {
+              "say": "把两对基因合起来，甲就是双杂合子。",
+              "write": {
+                "content": "甲的基因型为 AaBb。",
+                "mark": "yellow"
+              },
+              "to": {
+                "join": 1
+              },
+              "target": "parent",
+              "drawMs": 1100
+            }
+          ]
+        },
+        {
+          "id": "self",
+          "label": "在十六格里找出九、三、四",
+          "subtitle": "每个格子代表一种等概率的雌雄配子组合。",
+          "frame": {
+            "page": 2
+          },
+          "target": "grid",
+          "beats": [
+            {
+              "say": "来画一个四行四列的遗传方格，看看这个判断能不能解释自交比例。",
+              "write": "甲自交：$AaBb\\times AaBb$",
+              "to": {
+                "grid": 1
+              },
+              "target": "grid",
+              "drawMs": 1650
+            },
+            {
+              "say": "两对基因独立遗传。甲产生四种等可能的配子，横排和竖排各写一遍。每格的概率都是十六分之一。",
+              "write": [
+                "配子为 AB、Ab、aB、ab。",
+                "每种配子的概率为 $\\dfrac14$。"
+              ],
+              "to": {
+                "headers": 1
+              },
+              "target": "gamete",
+              "drawMs": 1700
+            },
+            {
+              "say": "先填紫花。两对基因都至少有一个大写字母，各自的概率是四分之三。相乘得到十六分之九。",
+              "write": "紫花 $\\dfrac34\\times\\dfrac34=\\dfrac9{16}$",
+              "to": {
+                "purple": 1
+              },
+              "target": "purpleCount",
+              "drawMs": 3300
+            },
+            {
+              "say": "再填红花。第一对有大写 A，第二对是两个小写 b，正好占三格。",
+              "write": "红花 $\\dfrac34\\times\\dfrac14=\\dfrac3{16}$",
+              "to": {
+                "red": 1
+              },
+              "target": "redCount",
+              "drawMs": 1750
+            },
+            {
+              "say": "剩下四格的第一对都是两个小写 a，所以全是白花。",
+              "write": "白花 $\\dfrac14=\\dfrac4{16}$",
+              "to": {
+                "white": 1
+              },
+              "target": "whiteCount",
+              "drawMs": 1950
+            },
+            {
+              "say": "看右下角。两对都是隐性的这一格，也要算进白花。这样就得到九比三比四。",
+              "write": [
+                "白花中，aaB_ 占三格，aabb 占一格。",
+                {
+                  "content": "紫∶红∶白＝9∶3∶4",
+                  "mark": "yellow"
+                }
+              ],
+              "to": {
+                "last": 1
+              },
+              "target": "double",
+              "drawMs": 1350
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "只看有色后代，确定乙",
+          "subtitle": "把三种可能分别换算成四朵有色花来比较。",
+          "frame": {
+            "page": 3
+          },
+          "target": "focus",
+          "beats": [
+            {
+              "say": "乙是白花，第一对一定是两个小写 a。它与甲杂交，后代一半白花，一半有色。两对基因独立，所以只看有色的这一半，就能判断第二对。",
+              "write": [
+                "乙为 aaBB、aaBb 或 aabb。",
+                "$Aa\\times aa$ → 一半白花。",
+                "有色后代中，紫∶红＝1∶1。"
+              ],
+              "to": {
+                "filter": 1
+              },
+              "target": "focus",
+              "drawMs": 1400
+            },
+            {
+              "say": "每行用四朵有色花来表示比例。如果乙是两个大写 B，它每次都会传下大写 B，有色花就全是紫花。",
+              "write": "$Bb\\times BB$ → 全紫",
+              "to": {
+                "rows": 1
+              },
+              "target": "allPurple",
+              "drawMs": 2050
+            },
+            {
+              "say": "如果乙是杂合子，双方都传下小写 b 的概率只有四分之一。四朵有色花中，按比例是三紫一红。",
+              "write": "$Bb\\times Bb$ → 三紫一红",
+              "to": {
+                "rows": 2
+              },
+              "target": "threeOne",
+              "drawMs": 2000
+            },
+            {
+              "say": "如果乙是两个小写 b，它只能传下小写 b。甲传大写 B 和小写 b 的机会相同，正好两紫两红。",
+              "write": "$Bb\\times bb$ → 两紫两红",
+              "to": {
+                "rows": 3
+              },
+              "target": "equal",
+              "drawMs": 2100
+            },
+            {
+              "say": "只有最后一行符合紫红一比一。结合乙是白花，乙的两对基因都是隐性纯合。",
+              "write": {
+                "content": "乙的基因型为 aabb。",
+                "mark": "yellow"
+              },
+              "to": {
+                "match": 1
+              },
+              "target": "match",
+              "drawMs": 980
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "label": "用四种配子组合核对答案",
+          "subtitle": "让甲的四种配子分别与乙唯一的配子结合。",
+          "frame": {
+            "page": 4
+          },
+          "target": "pair",
+          "beats": [
+            {
+              "say": "最后把甲和乙的配子配起来。甲的四种配子机会相等，乙只能提供一种配子，就是小写 a 和小写 b。",
+              "write": [
+                "$AaBb\\times aabb$",
+                "乙只产生 ab 配子。"
+              ],
+              "to": {
+                "pair": 1
+              },
+              "target": "pair",
+              "drawMs": 2200
+            },
+            {
+              "say": "看前两列。甲传下大写 A，花就有色。第一列还有大写 B，开紫花。第二列是两个小写 b，开红花。",
+              "write": [
+                "AB ＋ ab → AaBb，紫花",
+                "Ab ＋ ab → Aabb，红花"
+              ],
+              "to": {
+                "children": 2
+              },
+              "target": "coloredPair",
+              "drawMs": 2300
+            },
+            {
+              "say": "看后两列。甲和乙都传下小写 a。即使第三列有大写 B，也跟第四列一样开白花。",
+              "write": [
+                "aB ＋ ab → aaBb，白花",
+                "ab ＋ ab → aabb，白花"
+              ],
+              "to": {
+                "children": 4
+              },
+              "target": "whitePair",
+              "drawMs": 2200
+            },
+            {
+              "say": "四种组合等可能，一紫、一红、两白。两次比例都能解释，甲是双杂合子，乙是双隐性纯合子。",
+              "write": [
+                "紫∶红∶白＝1∶1∶2",
+                {
+                  "content": "甲为 AaBb，乙为 aabb。",
+                  "mark": "yellow"
+                }
+              ],
+              "to": {
+                "total": 1
+              },
+              "target": "total",
+              "drawMs": 1550
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

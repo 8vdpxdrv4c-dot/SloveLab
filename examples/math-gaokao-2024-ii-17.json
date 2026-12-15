@@ -1,0 +1,248 @@
+{
+  "id": "math-gaokao-2024-ii-17",
+  "subject": "math",
+  "theme": "gold",
+  "exam": {
+    "tag": "2024 · 新课标Ⅱ卷 · 第17题",
+    "number": "17.",
+    "title": "平面图形翻折与二面角",
+    "stem": "如图，平面四边形 $ABCD$ 中，$AB=8$，$CD=3$，$AD=5\\sqrt{3}$，$\\angle ADC=90^\\circ$，$\\angle BAD=30^\\circ$，点 $E,F$ 满足 $\\overrightarrow{AE}=\\frac25\\overrightarrow{AD}$，$\\overrightarrow{AF}=\\frac12\\overrightarrow{AB}$，将 $\\triangle AEF$ 沿 $EF$ 对折至 $\\triangle PEF$，使得 $PC=4\\sqrt3$。",
+    "parts": [
+      "证明 $EF\\perp PD$。",
+      "求面 $PCD$ 与面 $PBF$ 所成的二面角的正弦值。"
+    ]
+  },
+  "paper": {
+    "org": "2024 年普通高等学校招生全国统一考试 · 新课标Ⅱ卷",
+    "title": "平面图形翻折与二面角",
+    "bodyHtml": "<p><span class=\"q-no\">17.</span> 如图，平面四边形 $ABCD$ 中，$AB=8$，$CD=3$，$AD=5\\sqrt3$，$\\angle ADC=90^\\circ$，$\\angle BAD=30^\\circ$，点 $E,F$ 满足 $\\overrightarrow{AE}=\\frac25\\overrightarrow{AD}$，$\\overrightarrow{AF}=\\frac12\\overrightarrow{AB}$，将 $\\triangle AEF$ 沿 $EF$ 对折至 $\\triangle PEF$，使得 $PC=4\\sqrt3$。</p><p>（1）证明 $EF\\perp PD$。</p><p>（2）求面 $PCD$ 与面 $PBF$ 所成的二面角的正弦值。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 268\"><g fill=\"none\" stroke=\"#292927\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 170L208.34 250 294.43 230 360.43 170 168.17 38.36 124.09 210 M40 170H168.17 M168.17 38.36L208.34 250 M168.17 38.36L294.43 230\"/><path d=\"M168.17 38.36V170H360.43 M168.17 170L124.09 210\" stroke-width=\"1.5\" stroke-dasharray=\"5 5\"/></g><g fill=\"#252321\" font-family=\"Times New Roman,serif\" font-size=\"22\" font-style=\"italic\"><text x=\"21\" y=\"177\">A</text><text x=\"198\" y=\"265\">B</text><text x=\"294\" y=\"251\">C</text><text x=\"366\" y=\"176\">D</text><text x=\"147\" y=\"163\">E</text><text x=\"108\" y=\"230\">F</text><text x=\"155\" y=\"31\">P</text></g></svg></div>"
+  },
+  "scene": {
+    "type": "solid-geometry",
+    "view": "spatial",
+    "camera": { "position": [0, 4.5, 4.5], "target": [0, 0.5, 0] },
+    "params": {
+      "tubeRadius": 0.026,
+      "vertices": {
+        "A": [0, 0, 0],
+        "B": [3.186973485926734, -1.84, 0],
+        "C": [3.983716857408418, -1.38, 0],
+        "D": [3.983716857408418, 0, 0],
+        "E": [1.593486742963367, 0, 0],
+        "F": [1.593486742963367, -0.92, 0],
+        "P": [1.593486742963367, 0, 1.593486742963367]
+      },
+      "edges": [["E", "D"], ["D", "C"], ["C", "B"], ["B", "F"], ["F", "E"]],
+      "fold": { "hinge": ["E", "F"], "from": "A", "to": "P", "color": "#d59243" },
+      "points": {
+        "X": [4.46, 0, 0],
+        "Y": [1.593486742963367, -1.43, 0],
+        "Z": [1.593486742963367, 0, 2.13],
+        "N1": [2.153486742963367, 0, 2.433486742963367],
+        "N2": [2.053486742963367, 0.7967433714816835, 1.133486742963367]
+      },
+      "constructions": {
+        "angleAEF": { "rightAngle": { "at": "E", "from": "A", "to": "F", "size": 0.22 }, "color": "#126c9e", "radius": 0.014 },
+        "anglePEF": { "rightAngle": { "at": "E", "from": "P", "to": "F", "size": 0.22 }, "color": "#126c9e", "radius": 0.014 },
+        "pd": { "path": ["P", "D"], "color": "#b75118", "radius": 0.022 },
+        "ped": { "face": ["E", "D", "P"], "color": "#d98028", "opacity": 0.23 },
+        "pc": { "path": ["P", "C"], "color": "#097c92", "radius": 0.019 },
+        "anglePDC": { "rightAngle": { "at": "D", "from": "P", "to": "C", "size": 0.24 }, "color": "#097c92", "radius": 0.014 },
+        "anglePED": { "rightAngle": { "at": "E", "from": "D", "to": "P", "size": 0.29 }, "color": "#b75118", "radius": 0.014 },
+        "axisX": { "arrow": ["D", "X"], "label": "x", "color": "#536377" },
+        "axisY": { "arrow": ["F", "Y"], "label": "y", "color": "#536377", "offset": [-0.14, 0, 0.04] },
+        "axisZ": { "arrow": ["P", "Z"], "label": "z", "color": "#536377", "offset": [-0.21, 0, 0.1] },
+        "pcd": { "face": ["D", "C", "P"], "color": "#098ba5", "opacity": 0.26 },
+        "pb": { "path": ["P", "B"], "color": "#7042a1", "radius": 0.019 },
+        "pbf": { "face": ["B", "F", "P"], "color": "#7042a1", "opacity": 0.24 },
+        "normalPCD": { "arrow": ["P", "N1"], "label": "n₁", "color": "#097c92", "offset": [0.17, 0, 0.04] },
+        "normalPBF": { "arrow": ["P", "N2"], "label": "n₂", "color": "#7042a1", "offset": [0.16, 0.06, 0.02] }
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "perpendicular",
+      "label": "（1）证明垂直",
+      "steps": [
+        {
+          "id": "crease",
+          "label": "找出折痕的垂直关系",
+          "subtitle": "F 在 AD 上的垂足正好是 E。",
+          "target": { "edge": ["A", "F"] },
+          "frame": { "fold": 0 },
+          "keep": [],
+          "beats": [
+            {
+              "say": "先看翻折前的三角形。A F 长四，A E 长二倍根号三。",
+              "write": "$AF=\\tfrac12AB=4,\\quad AE=\\tfrac25AD=2\\sqrt3$"
+            },
+            {
+              "say": "从 F 向 A D 作垂线。垂足到 A 的距离是四乘三十度的余弦，正好等于 A E，所以垂足就是 E。",
+              "write": ["$AF\\cos30^\\circ=2\\sqrt3=AE$", "$\\therefore EF\\perp AD$"],
+              "show": "angleAEF",
+              "target": { "object": "angleAEF" }
+            }
+          ]
+        },
+        {
+          "id": "fold-and-prove",
+          "label": "沿 EF 翻折并证明线面垂直",
+          "subtitle": "折痕 EF 同时垂直于 ED 和 EP。",
+          "target": { "edge": ["E", "F"] },
+          "frame": { "fold": 0 },
+          "keep": ["angleAEF"],
+          "beats": [
+            {
+              "say": "绕折痕 E F 翻起三角形 A E F。E 和 F 固定，A 转到 P。",
+              "write": "$\\triangle AEF\\xrightarrow{\\text{沿 }EF\\text{ 翻折}}\\triangle PEF$",
+              "hide": "angleAEF",
+              "to": { "fold": 1 },
+              "drawMs": 1650,
+              "target": { "object": "folding-flap" }
+            },
+            {
+              "say": "翻折保留折痕处的直角，所以 E F 垂直于 E P。原来的 E D 仍垂直于 E F。",
+              "write": "$EF\\perp EP,\\quad EF\\perp ED$",
+              "show": "anglePEF",
+              "target": { "object": "anglePEF" }
+            },
+            {
+              "say": "连接 P D。E P 和 E D 在平面 P E D 内相交于 E。",
+              "write": "$EP\\cap ED=\\{E\\}$",
+              "show": "pd",
+              "target": { "edge": ["P", "D"] }
+            },
+            {
+              "say": "所以折痕垂直于平面 P E D，也就垂直于这个平面内的 P D。",
+              "write": ["$EF\\perp\\text{平面 }PED$", { "content": "$\\boxed{EF\\perp PD}$", "highlight": true }],
+              "show": "ped",
+              "target": { "face": ["P", "E", "D"] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dihedral-angle",
+      "label": "（2）求二面角的正弦",
+      "steps": [
+        {
+          "id": "height",
+          "label": "用 PC 确定翻折后的高度",
+          "subtitle": "先在直角三角形 PDC 中求 PD，再判定 PE 垂直于底面。",
+          "target": { "edge": ["C", "D"] },
+          "frame": { "fold": 1 },
+          "keep": ["pd", "ped", "anglePEF"],
+          "beats": [
+            {
+              "say": "底面的 C D 和折痕 E F 都垂直于 A D，所以它们平行。第一问已经证明 E F 垂直于平面 P E D，C D 也垂直于这个平面。",
+              "write": ["$CD\\parallel EF$", "$\\therefore CD\\perp\\text{平面 }PED\\implies CD\\perp PD$"],
+              "show": "anglePDC",
+              "target": { "object": "anglePDC" }
+            },
+            {
+              "say": "连接 P C。直角三角形 P D C 的斜边长四倍根号三，直角边 C D 长三，所以 P D 的平方等于三十九。",
+              "write": "$PD^2=PC^2-CD^2=48-9=39$",
+              "show": "pc",
+              "target": { "edge": ["P", "C"] }
+            },
+            {
+              "say": "再看三角形 P E D。P E 等于 A E，长二倍根号三，E D 长三倍根号三。两边的平方和也是三十九，因此 E 是直角顶点。",
+              "write": ["$PE=AE=2\\sqrt3,\\quad ED=AD-AE=3\\sqrt3$", "$PE^2+ED^2=12+27=PD^2\\implies PE\\perp ED$"],
+              "show": "anglePED",
+              "target": { "object": "anglePED" }
+            },
+            {
+              "say": "P E 同时垂直于底面内相交的 E D 和 E F，所以 P 的垂足就是 E。",
+              "write": "$PE\\perp\\text{平面 }ABCD$",
+              "target": { "edge": ["E", "P"] }
+            }
+          ]
+        },
+        {
+          "id": "coordinates",
+          "label": "沿三条互相垂直的线建系",
+          "subtitle": "以 E 为原点，沿 ED、EF、EP 取坐标轴。",
+          "target": { "point": "E", "offset": [0.08, 0.03, 0] },
+          "frame": { "fold": 1 },
+          "keep": ["pc", "pd"],
+          "beats": [
+            {
+              "say": "以 E 为原点，E D、E F、E P 的方向分别为横轴、纵轴和竖轴的正方向。",
+              "write": "$E\\text{ 为原点，}ED\\parallel x,\\ EF\\parallel y,\\ EP\\parallel z$",
+              "show": ["axisX", "axisY", "axisZ"]
+            },
+            {
+              "say": "在这三条轴上，E D 长三倍根号三，E F 长二，E P 长二倍根号三。",
+              "write": ["$EF=AF\\sin30^\\circ=2$", "$D(3\\sqrt3,0,0),\\ F(0,2,0)$", "$P(0,0,2\\sqrt3)$"]
+            },
+            {
+              "say": "D 到 C 沿纵轴正向走三。F 是 A B 的中点，由 A 和 F 的坐标就能写出 B 的坐标。",
+              "write": ["$C(3\\sqrt3,3,0)$", "$A(-2\\sqrt3,0,0),\\quad B(2\\sqrt3,4,0)$"],
+              "target": { "edge": ["F", "B"] }
+            }
+          ]
+        },
+        {
+          "id": "normals",
+          "label": "求两平面的法向量",
+          "subtitle": "每个法向量都与所在平面内两条相交直线的方向垂直。",
+          "target": { "face": ["P", "C", "D"] },
+          "frame": { "fold": 1 },
+          "keep": ["pc", "pd"],
+          "beats": [
+            {
+              "say": "先看蓝色的平面 P C D。沿 D C 的方向只有纵坐标，沿 P D 的方向用坐标相减。",
+              "write": ["$\\overrightarrow{DC}=(0,3,0)$", "$\\overrightarrow{PD}=(3\\sqrt3,0,-2\\sqrt3)$"],
+              "show": "pcd"
+            },
+            {
+              "say": "取向量二、零、三。它和刚才两个向量的点积都为零，因此它是平面 P C D 的法向量。",
+              "write": "$\\mathbf n_1=(2,0,3)$",
+              "show": "normalPCD",
+              "target": { "object": "normalPCD" }
+            },
+            {
+              "say": "连接 P B，来看紫色的平面 P B F。",
+              "write": "$\\text{平面 }PBF\\text{ 取方向 }\\overrightarrow{FB},\\overrightarrow{PF}$",
+              "show": "pb",
+              "target": { "edge": ["P", "B"] }
+            },
+            {
+              "say": "用坐标分别求 F B 和 P F 的方向向量。",
+              "write": ["$\\overrightarrow{FB}=(2\\sqrt3,2,0)$", "$\\overrightarrow{PF}=(0,2,-2\\sqrt3)$"],
+              "show": "pbf",
+              "target": { "face": ["P", "B", "F"] }
+            },
+            {
+              "say": "取向量一、负根号三、负一。它和这两个向量的点积也都为零。",
+              "write": "$\\mathbf n_2=(1,-\\sqrt3,-1)$",
+              "show": "normalPBF",
+              "target": { "object": "normalPBF" }
+            }
+          ]
+        },
+        {
+          "id": "sine",
+          "label": "由法向量的夹角求正弦",
+          "subtitle": "两法向量夹角的正弦就是所求二面角的正弦。",
+          "target": { "edge": ["P", "N1"] },
+          "frame": { "fold": 1 },
+          "keep": ["pc", "pd", "pcd", "pb", "pbf", "normalPCD", "normalPBF"],
+          "beats": [
+            {
+              "say": "从同一个点看这两个法向量。它们的点积是负一，长度分别是根号十三和根号五。",
+              "write": ["$\\mathbf n_1\\cdot\\mathbf n_2=2-3=-1$", "$|\\mathbf n_1|=\\sqrt{13},\\quad |\\mathbf n_2|=\\sqrt5$"]
+            },
+            {
+              "say": "二面角和法向量夹角相等或互补，正弦相同。用一减去余弦的平方，再开方，得到根号六十五分之八。",
+              "write": ["$|\\cos\\theta|=\\dfrac{1}{\\sqrt{65}}$", { "content": "$\\boxed{\\sin\\theta=\\sqrt{1-\\dfrac1{65}}=\\dfrac{8}{\\sqrt{65}}}$", "highlight": true }],
+              "target": { "edge": ["P", "N2"] }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

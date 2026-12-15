@@ -1,0 +1,520 @@
+{
+  "id": "math-road-pursuit-equation",
+  "subject": "math",
+  "theme": "teal",
+  "exam": {
+    "tag": "初中数学 · 一元一次方程",
+    "number": "22.",
+    "title": "弯道追及 · 方程法",
+    "stem": "如图，现有两条乡村公路 AB、BC，AB 长为 1200 米，BC 长为 1600 米，一个人骑摩托车从 A 处以 200 米/分的速度匀速沿公路 AB、BC 向 C 处行驶，另一人骑自行车从 B 处以 100 米/分的速度从 B 向 C 行驶，并且两人同时出发。",
+    "parts": [
+      {
+        "label": "（1）",
+        "text": "求经过多少分钟摩托车追上自行车？"
+      },
+      {
+        "label": "（2）",
+        "text": "求两人均在行驶途中时，经过多少分钟两人在行进路线上相距 150 米？"
+      }
+    ]
+  },
+  "paper": {
+    "org": "初中数学 · 一元一次方程",
+    "title": "弯道追及 · 方程法",
+    "bodyHtml": "<p><span class=\"q-no\">22.</span> 如图，现有两条乡村公路 AB、BC，AB 长为 1200 米，BC 长为 1600 米，一个人骑摩托车从 A 处以 200 米/分的速度匀速沿公路 AB、BC 向 C 处行驶，另一人骑自行车从 B 处以 100 米/分的速度从 B 向 C 行驶，并且两人同时出发。</p><div class=\"part\">（1）求经过多少分钟摩托车追上自行车？</div><div class=\"part\">（2）求两人均在行驶途中时，经过多少分钟两人在行进路线上相距 150 米？</div><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 211\">\n<g fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n <path d=\"M324 159H204L108 31\" stroke=\"#304650\" stroke-width=\"10\"/>\n <path d=\"M324 159H204L108 31\" stroke=\"#fff1cc\" stroke-width=\"1.7\" stroke-dasharray=\"7 6\"/>\n <path d=\"M277 148H245l8 -5M245 148l8 5M200 136l-25 -33l10 4M175 103l1 10\" stroke=\"#304650\" stroke-width=\"2.4\"/>\n <g transform=\"translate(310 125)\" stroke=\"#233941\">\n  <circle cx=\"-19\" cy=\"13\" r=\"10\" fill=\"#faefd4\" stroke-width=\"5\"/><circle cx=\"19\" cy=\"13\" r=\"10\" fill=\"#faefd4\" stroke-width=\"5\"/>\n  <path d=\"M-19 13l6 -22h7M19 13L2 10L-10 -1H17\" stroke-width=\"4\"/>\n  <path d=\"M-10 -1Q-7 -8 3 -3L18 -4L25 -8L17 5L-4 7Z\" fill=\"#087990\" stroke-width=\"2\"/>\n  <path d=\"M1 -15L9 -6L-1 1L4 11M1 -14L-6 -8H-12\" stroke-width=\"5\"/>\n  <circle cx=\"-3\" cy=\"-22\" r=\"6\" fill=\"#29444d\" stroke-width=\"2\"/>\n  <path d=\"M-10 -23Q-4 -32 3 -24\" stroke=\"#087990\" stroke-width=\"4\"/>\n </g>\n <g transform=\"translate(210 109) rotate(25)\" stroke=\"#233941\">\n  <circle cx=\"-19\" cy=\"13\" r=\"10.5\" fill=\"#faefd4\" stroke-width=\"2.6\"/><circle cx=\"19\" cy=\"13\" r=\"10.5\" fill=\"#faefd4\" stroke-width=\"2.6\"/>\n  <path d=\"M-19 13l6 -19h6M5 -6h9\" stroke-width=\"2.7\"/>\n  <path d=\"M-14 -1l15 14h18L10 -2H-14M1 13L10 -2\" stroke=\"#b84d20\" stroke-width=\"3.2\"/>\n  <path d=\"M9 -6L0 1L3 12M3 -15L-7 -7H-12\" stroke-width=\"4\"/>\n  <path d=\"M9 -7L1 -16\" stroke=\"#c65a25\" stroke-width=\"7.5\"/>\n  <circle cx=\"-4\" cy=\"-22\" r=\"5.5\" fill=\"#233941\"/>\n </g>\n</g>\n<g fill=\"#f8edd5\" stroke=\"#263b44\" stroke-width=\"2.5\"><circle cx=\"324\" cy=\"159\" r=\"5.5\"/><circle cx=\"204\" cy=\"159\" r=\"5.5\"/><circle cx=\"108\" cy=\"31\" r=\"5.5\"/></g>\n<g font-family=\"Times New Roman,serif\" font-size=\"30\" font-style=\"italic\" fill=\"#1c303b\">\n <text x=\"317\" y=\"194\">A</text><text x=\"187\" y=\"194\">B</text><text x=\"76\" y=\"35\">C</text>\n</g>\n<g font-family=\"SimSun,serif\" font-size=\"21\" text-anchor=\"middle\" fill=\"#334145\">\n <text x=\"264\" y=\"189\">1200 米</text><text x=\"91\" y=\"113\">1600 米</text>\n</g></svg></div>"
+  },
+  "scene": {
+    "type": "road-pursuit",
+    "camera": {
+      "position": [
+        0,
+        7.7,
+        7.45
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "params": {
+      "ab": 1200,
+      "bc": 1600,
+      "motorcycle": 200,
+      "bicycle": 100,
+      "gap": 150,
+      "positionBars": true
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "catch",
+      "label": "（1）什么时候追上",
+      "steps": [
+        {
+          "id": "positions",
+          "label": "从同一起点量",
+          "subtitle": "设出发后经过 x 分钟，把两车的位置都表示成沿公路到 A 的距离。",
+          "duration": 21600,
+          "board": [
+            {
+              "type": "text",
+              "content": "设两人出发后经过 $x$ 分钟。"
+            },
+            {
+              "type": "text",
+              "content": "沿公路从 $A$ 量起，单位为米。"
+            },
+            {
+              "type": "text",
+              "content": "摩托车从 $A$ 出发，"
+            },
+            {
+              "type": "text",
+              "content": "位置为 $200x$。"
+            },
+            {
+              "type": "text",
+              "content": "自行车从 $B$ 出发，"
+            },
+            {
+              "type": "text",
+              "content": "位置为 $1200+100x$。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "departure"
+              ]
+            }
+          ],
+          "target": {
+            "point": "initialLead"
+          },
+          "narration": "设两人同时出发，经过了 x 分钟。我们把弯道拉直，两辆车都从 A 点量位置。自行车一开始就在 B 点，所以橙条先有一千二百米。让两辆车一起往前骑，先停在第六分钟看一看。蓝条从 A 点开始，骑了几分钟，就用两百乘以几，所以蓝条长两百乘以 x 米。橙条还要加上自行车自己骑的路，也就是一百乘以 x 米。",
+          "cues": [
+            {
+              "at": 4000,
+              "whenSaying": "自行车一开始就在 B 点",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "unfold"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 8100,
+              "whenSaying": "让两辆车一起往前骑",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "turnAtB"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 11800,
+              "whenSaying": "蓝条从 A 点开始",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "motorTerm"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 17300,
+              "whenSaying": "橙条还要加上",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "bicycleTerm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "same-position",
+          "label": "追上时位置相等",
+          "subtitle": "两条色条一样长时，200x 等于 1200 加 100x。",
+          "duration": 18500,
+          "board": [
+            {
+              "type": "text",
+              "content": "追上时，两车位置相同。"
+            },
+            {
+              "type": "text",
+              "content": "$200x=1200+100x$",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "两边同时减去 $100x$，"
+            },
+            {
+              "type": "text",
+              "content": "$100x=1200$"
+            },
+            {
+              "type": "text",
+              "content": "$x=12$"
+            },
+            {
+              "type": "text",
+              "content": "追上点距 $B$ 有 $1200$ 米，"
+            },
+            {
+              "type": "text",
+              "content": "距 $C$ 还有 $400$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "答：出发 $12$ 分钟后追上。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "atBend"
+              ]
+            }
+          ],
+          "target": {
+            "point": "barEnds"
+          },
+          "narration": "什么时候能追上呢？两条色条的末端对齐，说明两辆车到了同一个位置。列方程，两百乘以 x，等于一千二百加上一百乘以 x。两边同时减去一百乘以 x，得到一百乘以 x 等于一千二百。解得 x 等于十二。看，两条色条正好一样长。再看前方的路，自行车从 B 点骑了一千二百米，离终点还剩四百米。",
+          "cues": [
+            {
+              "at": 11300,
+              "whenSaying": "解得 x 等于十二",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "catchUp"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 15500,
+              "whenSaying": "再看前方的路",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "toFinish"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separation",
+      "label": "（2）相距 150 米的两个时刻",
+      "steps": [
+        {
+          "id": "bicycle-first",
+          "label": "自行车在前",
+          "subtitle": "追上之前，给较短的蓝条加上 150 米，恰好等于橙条。",
+          "duration": 17700,
+          "board": [
+            {
+              "type": "text",
+              "content": "仍设出发后经过 $x$ 分钟。"
+            },
+            {
+              "type": "text",
+              "content": "自行车领先 $150$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "蓝条加上 $150$ 米等于橙条。"
+            },
+            {
+              "type": "text",
+              "content": "$200x+150=1200+100x$",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "$100x=1200-150$"
+            },
+            {
+              "type": "text",
+              "content": "$100x=1050$"
+            },
+            {
+              "type": "text",
+              "content": "$x=10.5$（分钟）"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "fromTie"
+              ]
+            }
+          ],
+          "target": {
+            "point": "barEnds"
+          },
+          "narration": "第二问，仍然用 x 表示从出发算起的分钟数。先把画面往回倒，看看追上以前。自行车在前，蓝条比橙条短一百五十米。给蓝条补上一百五十米，两条就一样长了。所以两百乘以 x 加上一百五十，等于一千二百加上一百乘以 x。两边减去一百乘以 x，再减去一百五十，得到一百乘以 x 等于一千零五十。解得 x 等于十点五，这就是第一次相距一百五十米。",
+          "cues": [
+            {
+              "at": 2600,
+              "whenSaying": "先把画面往回倒",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rewind"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 6300,
+              "whenSaying": "给蓝条补上一百五十米",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "completeBar"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 15200,
+              "whenSaying": "解得 x 等于十点五",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "revealTime"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "motorcycle-first",
+          "label": "摩托车在前",
+          "subtitle": "追上之后，给较短的橙条加上 150 米，恰好等于蓝条。",
+          "duration": 17000,
+          "board": [
+            {
+              "type": "text",
+              "content": "摩托车超过自行车后，"
+            },
+            {
+              "type": "text",
+              "content": "摩托车领先 $150$ 米。"
+            },
+            {
+              "type": "text",
+              "content": "橙条加上 $150$ 米等于蓝条。"
+            },
+            {
+              "type": "text",
+              "content": "$200x=1200+100x+150$",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "$100x=1200+150$"
+            },
+            {
+              "type": "text",
+              "content": "$100x=1350$"
+            },
+            {
+              "type": "text",
+              "content": "$x=13.5$（分钟）"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "fromEarlier"
+              ]
+            }
+          ],
+          "target": {
+            "point": "barEnds"
+          },
+          "narration": "还有另一种先后顺序。两辆车先骑到同一个位置。摩托车再向前骑，就会超过自行车。这次橙条短了。给橙条补上一百五十米，才和蓝条一样长。所以两百乘以 x，等于一千二百加上一百乘以 x，再加上一百五十。两边同时减去一百乘以 x，得到一百乘以 x 等于一千三百五十。解得 x 等于十三点五，这是第二次相距一百五十米。",
+          "cues": [
+            {
+              "at": 1350,
+              "whenSaying": "两辆车先骑到同一个位置",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "pass"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 3760,
+              "whenSaying": "摩托车再向前骑",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "lead"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 6720,
+              "whenSaying": "给橙条补上一百五十米",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "completeBar"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 14500,
+              "whenSaying": "解得 x 等于十三点五",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "revealTime"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bounds",
+          "label": "检验两个解",
+          "subtitle": "两车都在行驶要求 0 < x < 14，两个解都符合条件。",
+          "duration": 18500,
+          "board": [
+            {
+              "type": "text",
+              "content": "摩托车到 $C$ 的时间为"
+            },
+            {
+              "type": "text",
+              "content": "$2800\\div200=14$（分）。"
+            },
+            {
+              "type": "text",
+              "content": "自行车到 $C$ 的时间为"
+            },
+            {
+              "type": "text",
+              "content": "$1600\\div100=16$（分）。"
+            },
+            {
+              "type": "text",
+              "content": "两人都在途中，须有"
+            },
+            {
+              "type": "text",
+              "content": "$0<x<14$。"
+            },
+            {
+              "type": "text",
+              "content": "$0<10.5<13.5<14$"
+            },
+            {
+              "type": "text",
+              "content": "答：$10.5$ 分钟或 $13.5$ 分钟。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "checkTimes"
+              ]
+            }
+          ],
+          "target": {
+            "point": "difference"
+          },
+          "narration": "最后，题目要求两辆车都还在路上。看终点前的这段路。摩托车全程两千八百米，十四分钟到达终点。自行车要骑一千六百米，十六分钟到达终点。所以，两个答案都必须小于十四分钟。十点五分钟时，自行车领先一百五十米。十三点五分钟时，摩托车领先一百五十米。这两个解都符合题意。",
+          "cues": [
+            {
+              "at": 2100,
+              "whenSaying": "看终点前的这段路",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "finishCheck"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 11100,
+              "whenSaying": "十点五分钟时",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "reviewEarlier"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 14400,
+              "whenSaying": "十三点五分钟时",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "reviewLater"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

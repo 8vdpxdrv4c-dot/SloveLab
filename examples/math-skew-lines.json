@@ -1,0 +1,568 @@
+{
+  "id": "math-skew-lines",
+  "subject": "math",
+  "theme": "gold",
+  "exam": {
+    "tag": "高中数学 · 立体几何",
+    "number": "1.",
+    "title": "异面直线的距离",
+    "stem": "正方体 $ABCD-A_1B_1C_1D_1$ 的棱长为 $1$。求异面直线 $AC_1$ 与 $BB_1$ 之间的距离，并指出公垂线段的两个垂足分别在哪里。",
+    "parts": []
+  },
+  "paper": {
+    "org": "高中数学 · 立体几何",
+    "title": "异面直线的距离",
+    "bodyHtml": "<p><span class=\"q-no\">1.</span> 正方体 $ABCD-A_1B_1C_1D_1$ 的棱长为 $1$。求异面直线 $AC_1$ 与 $BB_1$ 之间的距离，并指出公垂线段的两个垂足分别在哪里。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 252\">\n<g fill=\"none\" stroke=\"#292927\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.1\">\n<path d=\"M55 218H195L263 163V30L195 85H55V218M55 85L123 30H263\"/>\n<path d=\"M55 218L123 163V30M123 163H263\" stroke-dasharray=\"6 5\" stroke-width=\"1.7\"/>\n<path d=\"M55 218L263 30\" stroke=\"#14679b\" stroke-width=\"2.6\" stroke-dasharray=\"7 5\"/>\n<path d=\"M195 218V85\" stroke=\"#03746f\" stroke-width=\"3.1\"/>\n</g><g fill=\"#1f2327\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-size=\"22\">\n<text x=\"34\" y=\"234\">A</text><text x=\"194\" y=\"241\">B</text><text x=\"270\" y=\"171\">C</text><text x=\"106\" y=\"155\">D</text>\n<text x=\"26\" y=\"88\">A₁</text><text x=\"180\" y=\"74\">B₁</text><text x=\"270\" y=\"32\">C₁</text><text x=\"102\" y=\"23\">D₁</text>\n<text x=\"121\" y=\"241\" font-style=\"normal\" font-size=\"19\">1</text></g></svg></div>"
+  },
+  "scene": {
+    "type": "solid-geometry",
+    "camera": {
+      "position": [
+        -1.42,
+        5.48,
+        -3.2
+      ],
+      "target": [
+        0,
+        1.98,
+        0
+      ]
+    },
+    "params": {
+      "edge": 1,
+      "tubeRadius": 0.012,
+      "points": {
+        "P": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "Q": [
+          1,
+          0,
+          0.5
+        ]
+      },
+      "highlightPoints": [],
+      "constructions": {
+        "diagonalAC1": {
+          "path": [
+            "A",
+            "C1"
+          ],
+          "color": "#096fbd",
+          "radius": 0.011,
+          "drawMs": 1280
+        },
+        "verticalBB1": {
+          "path": [
+            "B",
+            "B1"
+          ],
+          "color": "#00837e",
+          "radius": 0.016,
+          "drawMs": 920
+        },
+        "diagonalDB1": {
+          "path": [
+            "D",
+            "B1"
+          ],
+          "color": "#7453ad",
+          "radius": 0.008,
+          "drawMs": 1280,
+          "dashed": true
+        },
+        "centerP": {
+          "point": "P",
+          "offset": [
+            -0.11,
+            0.084,
+            0.096
+          ],
+          "radius": 0.034,
+          "color": "#bc3612",
+          "drawMs": 540
+        },
+        "middleQ": {
+          "point": "Q",
+          "offset": [
+            0.16,
+            -0.095,
+            0.048
+          ],
+          "radius": 0.034,
+          "color": "#bc3612",
+          "drawMs": 540
+        },
+        "baseDB": {
+          "path": [
+            "D",
+            "B"
+          ],
+          "color": "#7453ad",
+          "radius": 0.009,
+          "drawMs": 1030
+        },
+        "linkPQ": {
+          "path": [
+            "P",
+            "Q"
+          ],
+          "color": "#e34912",
+          "radius": 0.015,
+          "drawMs": 1370
+        },
+        "angleQ": {
+          "rightAngle": {
+            "at": "Q",
+            "from": "P",
+            "to": "B1",
+            "size": 0.105
+          },
+          "color": "#ba3813",
+          "radius": 0.006,
+          "drawMs": 670
+        },
+        "baseAC": {
+          "path": [
+            "A",
+            "C"
+          ],
+          "color": "#096fbd",
+          "radius": 0.008,
+          "drawMs": 1030
+        },
+        "topCA": {
+          "path": [
+            "C1",
+            "A1"
+          ],
+          "color": "#096fbd",
+          "radius": 0.008,
+          "drawMs": 1030
+        },
+        "crossPlane": {
+          "face": [
+            "A",
+            "C",
+            "C1",
+            "A1"
+          ],
+          "color": "#148abc",
+          "opacity": 0.21,
+          "drawMs": 1080
+        },
+        "angleP": {
+          "rightAngle": {
+            "at": "P",
+            "from": "Q",
+            "to": "C1",
+            "size": 0.105
+          },
+          "color": "#ba3813",
+          "radius": 0.006,
+          "drawMs": 670
+        }
+      }
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "solve",
+      "label": "解答",
+      "steps": [
+        {
+          "id": "midpoints",
+          "label": "找中点",
+          "subtitle": "正方体中心 P 是两条体对角线的中点，Q 是棱 BB₁ 的中点。",
+          "duration": 12500,
+          "board": [
+            {
+              "type": "text",
+              "content": "连接 $DB_1$，与 $AC_1$ 交于 $P$。"
+            },
+            {
+              "type": "text",
+              "content": "正方体的体对角线互相平分。"
+            },
+            {
+              "type": "text",
+              "content": "$AP=PC_1,\\quad DP=PB_1$",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "取 $Q$ 为 $BB_1$ 的中点。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "hide",
+              "targets": [
+                "diagonalAC1",
+                "verticalBB1",
+                "diagonalDB1",
+                "centerP",
+                "middleQ",
+                "baseDB",
+                "linkPQ",
+                "angleQ",
+                "baseAC",
+                "topCA",
+                "crossPlane",
+                "angleP"
+              ]
+            }
+          ],
+          "target": {
+            "point": "P"
+          },
+          "narration": "先看体对角线 A C 一。再看竖直的棱 B B 一。从 D 连到 B 一。把两条体对角线的交点记为 P。它是正方体的中心，平分这两条对角线。再取棱 B B 一的中点 Q。",
+          "cues": [
+            {
+              "at": 120,
+              "whenSaying": "先看体对角线 A C 一",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "diagonalAC1"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 1910,
+              "whenSaying": "再看竖直的棱 B B 一",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "verticalBB1"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 3910,
+              "whenSaying": "从 D 连到 B 一",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "diagonalDB1"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 5740,
+              "whenSaying": "把两条体对角线的交点记为 P",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "centerP"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 10150,
+              "whenSaying": "再取棱 B B 一的中点 Q",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "middleQ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "midline",
+          "label": "作中位线",
+          "subtitle": "由三角形中位线定理，PQ 平行于 DB，长度为 DB 的一半。",
+          "duration": 12800,
+          "board": [
+            {
+              "type": "text",
+              "content": "连接 $DB$，看 $\\triangle DBB_1$。"
+            },
+            {
+              "type": "text",
+              "content": "连接两中点得中位线 $PQ$。"
+            },
+            {
+              "type": "text",
+              "content": "$PQ\\parallel DB,\\quad PQ=\\frac{1}{2}DB$",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "$BB_1\\perp$ 底面，故 $BB_1\\perp DB$。"
+            },
+            {
+              "type": "text",
+              "content": "因此 $PQ\\perp BB_1$。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "diagonalAC1",
+                "verticalBB1",
+                "diagonalDB1",
+                "centerP",
+                "middleQ"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "baseDB",
+                "linkPQ",
+                "angleQ",
+                "baseAC",
+                "topCA",
+                "crossPlane",
+                "angleP"
+              ]
+            }
+          ],
+          "target": {
+            "edge": [
+              "P",
+              "Q"
+            ]
+          },
+          "narration": "连接底面的 D 和 B。看三角形 D B B 一，P 和 Q 是两边的中点。从 P 连到 Q，就得到中位线。它平行于 D B，长是 D B 的一半。因为 B B 一垂直于底面，所以它也垂直于 P Q。",
+          "cues": [
+            {
+              "at": 90,
+              "whenSaying": "连接底面的 D 和 B",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "baseDB"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 4610,
+              "whenSaying": "从 P 连到 Q",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "linkPQ"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 9480,
+              "whenSaying": "因为 B B 一垂直于底面",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "angleQ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "normal",
+          "label": "验证垂直",
+          "subtitle": "证明 DB 垂直于对角面 ACC₁A₁，从而 PQ 垂直于 AC₁。",
+          "duration": 13700,
+          "board": [
+            {
+              "type": "text",
+              "content": "底面为正方形，$DB\\perp AC$。"
+            },
+            {
+              "type": "text",
+              "content": "$CC_1\\parallel BB_1$，故 $DB\\perp CC_1$。"
+            },
+            {
+              "type": "text",
+              "content": "$AC$ 与 $CC_1$ 相交于 $C$，故"
+            },
+            {
+              "type": "text",
+              "content": "$DB\\perp$ 平面 $ACC_1A_1$。"
+            },
+            {
+              "type": "text",
+              "content": "$AC_1$ 在面内，$PQ\\parallel DB$，"
+            },
+            {
+              "type": "text",
+              "content": "所以 $PQ\\perp AC_1$。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "diagonalAC1",
+                "verticalBB1",
+                "centerP",
+                "middleQ",
+                "baseDB",
+                "linkPQ",
+                "angleQ"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "diagonalDB1",
+                "baseAC",
+                "topCA",
+                "crossPlane",
+                "angleP"
+              ]
+            }
+          ],
+          "target": {
+            "face": [
+              "A",
+              "C",
+              "C1",
+              "A1"
+            ]
+          },
+          "narration": "连接 A 和 C。正方形的两条对角线互相垂直。竖棱 C C 一也垂直于 D B。从 C 一连到 A 一。看这个蓝色平面。D B 垂直于面内两条相交直线，所以也垂直于面内的 A C 一。因此，和 D B 平行的 P Q 也垂直于 A C 一。",
+          "cues": [
+            {
+              "at": 100,
+              "whenSaying": "连接 A 和 C",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "baseAC"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 5410,
+              "whenSaying": "从 C 一连到 A 一",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "topCA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 7410,
+              "whenSaying": "看这个蓝色平面",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "crossPlane"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 11120,
+              "whenSaying": "因此，和 D B 平行的 P Q",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "angleP"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "distance",
+          "label": "求距离",
+          "subtitle": "公垂线段 PQ 的长度为 √2/2，垂足是 AC₁ 和 BB₁ 各自的中点。",
+          "duration": 9400,
+          "board": [
+            {
+              "type": "text",
+              "content": "$PQ$ 是两直线的公垂线段。"
+            },
+            {
+              "type": "text",
+              "content": "$DB=\\sqrt{1^2+1^2}=\\sqrt{2}$"
+            },
+            {
+              "type": "text",
+              "content": "$d=PQ=\\dfrac{DB}{2}=\\dfrac{\\sqrt{2}}{2}$",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "垂足 $P$ 为 $AC_1$ 中点，即体心。"
+            },
+            {
+              "type": "text",
+              "content": "垂足 $Q$ 为 $BB_1$ 中点。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "diagonalAC1",
+                "verticalBB1",
+                "centerP",
+                "middleQ",
+                "linkPQ",
+                "angleQ",
+                "angleP"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "diagonalDB1",
+                "baseDB",
+                "baseAC",
+                "topCA",
+                "crossPlane"
+              ]
+            }
+          ],
+          "target": {
+            "edge": [
+              "P",
+              "Q"
+            ]
+          },
+          "narration": "两个直角说明，P Q 就是公垂线段。底面对角线长根号二，取一半，距离就是二分之根号二。垂足 P 是正方体的中心，垂足 Q 是棱 B B 一的中点。",
+          "cues": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+.solve-page { padding-top: clamp(14px, 3vw, 44px); }
+.solve-page .catalog-sheet { width: min(100%, 1120px); padding-block: clamp(24px, 4vw, 46px); }
+.solve-page .catalog-heading { padding-block: clamp(20px, 3vw, 32px); }
+.solve-page h1 { font-size: clamp(34px, 4vw, 50px); }
+.solve-page h2 { font: 700 clamp(21px, 2vw, 25px)/1.4 var(--catalog-serif); margin: 0; color: var(--catalog-accent); }
+.solve-page h3 { font-size: 16px; margin: 22px 0 8px; }
+.solve-page a { color: var(--catalog-accent); text-underline-offset: 4px; }
+.back, .jump { font-size: 14px; font-weight: 600; text-decoration: none; }
+.back:hover, .jump:hover { text-decoration: underline; }
+.jump { display: none; margin-top: 10px; }
+.solve-layout { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(230px, 1fr); gap: clamp(24px, 4vw, 52px); }
+#solve {
+  background: #fffeFB;
+  color: #292b27;
+  border: 1px solid #d8cfbd;
+  border-radius: 17px;
+  padding: clamp(16px, 2.35vw, 30px);
+  box-shadow: 0 5px 14px #69461f0b;
+}
+.solve-page button, .solve-page input, .solve-page textarea { font: inherit; }
+.solve-page button {
+  color: #555c55;
+  font-weight: 600;
+  border: 0;
+  background: none;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.solve-page :is(button, input, textarea, summary):focus-visible { outline: 2px solid var(--catalog-accent); outline-offset: 3px; }
+.solve-page button:enabled:hover { color: #883f00; }
+.solve-page button:disabled { opacity: .62; cursor: default; }
+.section-head, .actions, .field, .download, #shoot { display: flex; align-items: center; gap: 10px; }
+.section-head, .field { justify-content: space-between; }
+#quota {
+  white-space: nowrap;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 40px;
+  background: #f2efe8;
+  color: #605c53;
+}
+#left { color: #a44e07; font-size: 15px; }
+.upload {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px;
+  margin: 21px 0;
+  padding: 14px 18px;
+  background: #fcf8f1;
+  border: 1px dashed #c58747;
+  border-radius: 13px;
+}
+#solve.dragging .upload, .upload:focus-within { background: #fff1d7; border-color: #985100; }
+#shoot { padding: 0; gap: 12px; font-size: 17px; color: #292b27; }
+#shoot svg {
+  box-sizing: content-box;
+  color: #af5a08;
+  padding: 8px;
+  background: #fff;
+  border-radius: 11px;
+  box-shadow: 0 1px 2px #79542b44;
+}
+#choose { color: #964700; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.upload span { grid-column: 1/-1; margin-left: 54px; }
+.upload span, #count, .shortcut { color: #666960; font-size: 13px; line-height: 1.65; }
+#preview { text-align: center; margin: -9px 0 10px; }
+#preview img { display: block; max-width: 100%; max-height: 240px; margin: auto; border-radius: 5px; }
+#remove { font-size: 14px; }
+.field { margin-bottom: 9px; }
+.field label { font-weight: 650; font-size: 15px; }
+#question, #link {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid #cfcfc7;
+  background: white;
+  color: #282e29;
+  line-height: 1.75;
+}
+#question { min-height: 118px; }
+#question::placeholder { color: #777971; }
+#publish-note { margin: 10px 0 0; color: #75400c; font-size: 14px; line-height: 1.6; }
+.actions { margin-top: 18px; }
+#generate {
+  padding: 11px 22px;
+  border-radius: 32px;
+  color: white;
+  background: #a95707;
+  border: 1px solid #934804;
+  box-shadow: inset 0 1px #ffdfac55, 0 2px 4px #71320022;
+}
+#generate:enabled:hover { background: #874005; }
+.shortcut { margin-left: auto; }
+kbd { padding: 2px 5px; background: #f5f3ed; border: 1px solid #dedbd2; border-radius: 4px; }
+#status { font-size: 14px; color: #2b6048; line-height: 1.7; }
+#status:empty, #solve [hidden] { display: none; }
+#status.error { color: #a93221; }
+#result { margin-top: 14px; padding: 16px; border-left: 3px solid #396b53; background: #eef4ed; overflow-wrap: anywhere; }
+#result h3 { margin: 0 0 8px; }
+#result details, #link { font-size: 14px; }
+#result summary { cursor: pointer; }
+#stem { white-space: pre-line; }
+#open { font-weight: 700; }
+#copy { font-size: 14px; }
+.notes { font-size: 13px; line-height: 1.75; color: #706a60; border-top: 1px solid #e9e3d9; margin-top: 20px; padding-top: 11px; }
+.notes p { margin: 3px 0; }
+.model-note { display: inline-block; font-size: 14px; font-weight: 400; letter-spacing: normal; color: #706a60; vertical-align: middle; }
+#install { font-size: 15px; line-height: 1.8; color: #554d40; padding: 10px 0; scroll-margin-top: 18px; }
+#install h2 { display: flex; align-items: center; gap: 14px; }
+#install h2::after { content: ''; height: 1px; flex: 1; background: #baaa90; }
+#install strong, #install h3 { color: var(--catalog-accent); }
+.download {
+  display: inline-flex;
+  border: 1px solid #7f9483;
+  border-radius: 6px;
+  padding: 8px 15px;
+  font-weight: 650;
+  text-decoration: none;
+  background: #26463809;
+}
+.download:enabled:hover { background: #264638; color: white; }
+.download:disabled { cursor: not-allowed; opacity: .55; }
+#skill-status { margin: 8px 0 16px; color: #75400c; }
+.download small { font: 12px Georgia, serif; opacity: .83; }
+#install ol { padding-left: 1.4em; margin: 0; }
+#install li { padding: 3px 0 4px 4px; }
+#install li::marker { font-weight: bold; color: #9a4c0b; }
+#install code { font-size: .94em; overflow-wrap: anywhere; color: #294b3c; }
+#install blockquote { margin: 12px 0; padding: 9px 14px; background: #ab753c10; border-left: 2px solid #ac8457; }
+@media (max-width: 840px) {
+  .solve-layout { display: block; }
+  .jump { display: inline-block; }
+  #install { margin-top: 20px; }
+}
+@media (max-width: 540px) {
+  .solve-page { padding-inline: 8px; }
+  .solve-page .catalog-sheet { padding-inline: 19px; }
+  .solve-page .catalog-sheet::before { left: 7px; }
+  .shortcut { display: none; }
+  #solve { padding: 16px 13px; }
+  #quota { font-size: 12px; padding: 5px 8px; }
+  .upload { padding: 11px 9px; margin: 16px 0; }
+  .upload span { margin: 4px 0 0; font-size: 12px; }
+  #shoot { gap: 7px; font-size: 16px; }
+  #shoot svg { width: 21px; height: 21px; }
+  #choose { padding-inline: 3px; }
+}

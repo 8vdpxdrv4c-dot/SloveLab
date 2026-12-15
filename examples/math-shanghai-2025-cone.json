@@ -1,0 +1,234 @@
+{
+  "id": "math-shanghai-2025-cone",
+  "subject": "math",
+  "theme": "gold",
+  "exam": {
+    "tag": "2025 · 上海高考真题",
+    "number": "1.",
+    "title": "圆锥侧面积与线面平行",
+    "stem": "如图，$P$ 是圆锥的顶点，$O$ 是底面圆心，$AB$ 是底面直径，且 $AB=2$。",
+    "parts": [
+      "若直线 $PA$ 与圆锥底面所成的角为 $\\frac{\\pi}{3}$，求圆锥的侧面积。",
+      "已知 $Q$ 是母线 $PA$ 的中点，点 $C$、$D$ 在底面圆周上，且弧 $AC$ 的长为 $\\frac{\\pi}{3}$，$CD\\parallel AB$。设点 $M$ 在线段 $OC$ 上，证明：直线 $QM\\parallel$ 平面 $PBD$。"
+    ]
+  },
+  "paper": {
+    "org": "2025 · 上海高考真题",
+    "title": "圆锥侧面积与线面平行",
+    "bodyHtml": "<p><span class=\"q-no\">1.</span> 如图，$P$ 是圆锥的顶点，$O$ 是底面圆心，$AB$ 是底面直径，且 $AB=2$。</p><p>（1）若直线 $PA$ 与圆锥底面所成的角为 $\\frac{\\pi}{3}$，求圆锥的侧面积。</p><p>（2）已知 $Q$ 是母线 $PA$ 的中点，点 $C$、$D$ 在底面圆周上，且弧 $AC$ 的长为 $\\frac{\\pi}{3}$，$CD\\parallel AB$。设点 $M$ 在线段 $OC$ 上，证明：直线 $QM\\parallel$ 平面 $PBD$。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 272\"><g fill=\"none\" stroke=\"#292927\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M56 218L160 35 264 218M56 218a104 29 0 0 0 208 0\"/><path d=\"M56 218a104 29 0 0 1 208 0M56 218h208\" stroke-width=\"1.65\" stroke-dasharray=\"5 5\"/></g><circle cx=\"160\" cy=\"218\" r=\"3\" fill=\"#292927\"/><g fill=\"#252321\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-size=\"23\"><text x=\"153\" y=\"27\">P</text><text x=\"36\" y=\"231\">A</text><text x=\"271\" y=\"231\">B</text><text x=\"168\" y=\"213\">O</text></g></svg></div>"
+  },
+  "scene": {
+    "type": "solid-geometry",
+    "view": "spatial",
+    "camera": { "position": [0, 4.6, 4.1], "target": [0, 0.65, 0] },
+    "params": {
+      "tubeRadius": 0.026,
+      "cone": { "apex": "P", "center": "O", "rim": "A" },
+      "vertices": {
+        "A": [-1.4, 0, 0],
+        "B": [1.4, 0, 0],
+        "O": [0, 0, 0],
+        "P": [0, 0, 2.424871130596428]
+      },
+      "edges": [["P", "A"], ["P", "B"]],
+      "points": {
+        "C": [-0.7, -1.212435565298214, 0],
+        "D": [0.7, -1.212435565298214, 0],
+        "Q": [-0.7, 0, 1.212435565298214],
+        "M": [-0.168, -0.290984535671571, 0]
+      },
+      "constructions": {
+        "diameter": { "path": ["A", "B"], "dashed": true, "color": "#78634e", "radius": 0.009 },
+        "axis": { "path": ["P", "O"], "dashed": true, "color": "#0c7583", "radius": 0.013 },
+        "rightO": { "rightAngle": { "at": "O", "from": "A", "to": "P", "size": 0.16 }, "color": "#0c7583", "radius": 0.011 },
+        "anglePAO": { "arc": { "at": "A", "from": "O", "to": "P", "size": 0.30 }, "color": "#a95220", "radius": 0.012 },
+        "pointC": { "point": "C", "offset": [-0.12, -0.19, 0.05], "color": "#0c7583", "drawMs": 360 },
+        "pointD": { "point": "D", "offset": [0.12, -0.19, 0.05], "color": "#0c7583", "drawMs": 360 },
+        "arcAC": { "arc": { "at": "O", "from": "A", "to": "C", "size": 1.443 }, "color": "#a95220", "radius": 0.011, "drawMs": 1050 },
+        "oc": { "path": ["O", "C"], "color": "#0c7583", "radius": 0.014 },
+        "od": { "path": ["O", "D"], "color": "#0c7583", "radius": 0.011 },
+        "cd": { "path": ["C", "D"], "color": "#82643e", "radius": 0.013 },
+        "angleAOC": { "arc": { "at": "O", "from": "A", "to": "C", "size": 0.29 }, "color": "#a95220", "radius": 0.011 },
+        "angleOCD": { "arc": { "at": "C", "from": "O", "to": "D", "size": 0.29 }, "color": "#a95220", "radius": 0.011 },
+        "bd": { "path": ["B", "D"], "color": "#0c7583", "radius": 0.014 },
+        "pointQ": { "point": "Q", "offset": [-0.16, 0, 0.12], "color": "#a95220", "drawMs": 380 },
+        "qo": { "path": ["Q", "O"], "color": "#a95220", "radius": 0.016 },
+        "pd": { "path": ["P", "D"], "color": "#a95220", "radius": 0.012 },
+        "qc": { "path": ["Q", "C"], "color": "#0c7583", "radius": 0.010 },
+        "planePBD": { "face": ["B", "D", "P"], "color": "#d7843d", "opacity": 0.30, "drawMs": 1050 },
+        "planeQOC": { "face": ["O", "C", "Q"], "color": "#28a9ae", "opacity": 0.31, "drawMs": 1050 },
+        "movingQM": {
+          "sweep": { "from": "Q", "along": ["O", "C"], "point": "M", "range": [0.24, 0.76] },
+          "offset": [0.06, -0.15, 0.03], "color": "#9e2e5e", "radius": 0.016, "pointRadius": 0.035, "drawMs": 3350
+        }
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "lateral-area",
+      "label": "（1）求侧面积",
+      "steps": [
+        {
+          "id": "projection",
+          "label": "找到母线在底面上的投影",
+          "subtitle": "圆锥的轴垂直于底面，母线 PA 在底面上的正投影是 AO。",
+          "target": { "edge": ["A", "O"] },
+          "keep": ["diameter"],
+          "beats": [
+            {
+              "say": "先连顶点 P 和底面圆心 O。圆锥的轴 P O 垂直于底面，底面半径 O A 等于直径的一半，也就是一。",
+              "write": ["$PO\\perp\\text{底面}$", "$r=OA=\\dfrac{AB}{2}=1$"],
+              "show": "axis",
+              "target": { "edge": ["P", "O"] }
+            },
+            {
+              "say": "P 的垂足是 O，A 本身就在底面上，所以母线 P A 在底面上的正投影是 A O。",
+              "write": "$PA\\text{ 在底面上的正投影是 }AO$",
+              "show": "rightO",
+              "target": { "edge": ["A", "O"] }
+            },
+            {
+              "say": "母线和底面的夹角，就是 P A 和 A O 在 A 点所成的角，等于三分之派。",
+              "write": "$\\angle PAO=\\dfrac{\\pi}{3}$",
+              "show": "anglePAO",
+              "target": { "object": "anglePAO" }
+            }
+          ]
+        },
+        {
+          "id": "area",
+          "label": "求母线长并计算侧面积",
+          "subtitle": "用直角三角形的余弦求母线长，再用圆锥侧面积公式。",
+          "target": { "edge": ["P", "A"] },
+          "keep": ["diameter", "axis", "rightO", "anglePAO"],
+          "beats": [
+            {
+              "say": "在直角三角形 P O A 中，角 P A O 的邻边是 O A，斜边是母线 P A。用一除以三分之派的余弦，得到母线长为二。",
+              "write": ["$\\cos\\angle PAO=\\dfrac{OA}{PA}$", "$l=PA=\\dfrac{1}{\\cos(\\pi/3)}=2$"]
+            },
+            {
+              "say": "圆锥的侧面积等于派乘底面半径再乘母线长，所以侧面积等于二派。",
+              "write": { "content": "$\\boxed{S_{\\text{侧}}=\\pi rl=2\\pi}$", "highlight": true },
+              "target": { "book": [0.46, -0.67, 1.02] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "line-plane",
+      "label": "（2）证明线面平行",
+      "steps": [
+        {
+          "id": "base-arc",
+          "label": "由弧长确定圆心角",
+          "subtitle": "底面半径为 1，弧 AC 的长度就是它对应的圆心角弧度数。",
+          "target": "C",
+          "keep": ["diameter"],
+          "beats": [
+            {
+              "say": "在底面圆周上标出 C。沿圆周从 A 到 C 的这段弧长是三分之派。",
+              "write": "$\\text{弧 }AC\\text{ 的长为 }\\dfrac{\\pi}{3}$",
+              "show": ["pointC", "arcAC"],
+              "target": { "book": [-1.25, -0.72, 0] }
+            },
+            {
+              "say": "连接 O C。底面半径是一，弧长除以半径，圆心角 A O C 就是三分之派。",
+              "write": "$\\angle AOC=\\dfrac{\\pi/3}{1}=\\dfrac{\\pi}{3}$",
+              "show": ["oc", "angleAOC"],
+              "target": { "object": "angleAOC" }
+            },
+            {
+              "say": "过 C 画一条与直径 A B 平行的弦，另一端就是 D。",
+              "write": "$CD\\parallel AB$",
+              "show": ["pointD", "cd"],
+              "target": { "edge": ["C", "D"] }
+            }
+          ]
+        },
+        {
+          "id": "base-parallel",
+          "label": "在底面找出 OC 与 BD 平行",
+          "subtitle": "等边三角形给出 CD 的长，再判定 OBDC 是平行四边形。",
+          "target": { "edge": ["C", "D"] },
+          "keep": ["diameter", "pointC", "pointD", "oc", "cd", "angleAOC"],
+          "beats": [
+            {
+              "say": "由于 C D 和 A B 平行，图上的两个橙色角是内错角，所以角 O C D 也是三分之派。",
+              "write": "$\\angle OCD=\\angle AOC=\\dfrac{\\pi}{3}$",
+              "show": "angleOCD",
+              "target": { "object": "angleOCD" }
+            },
+            {
+              "say": "连 O D。O C 和 O D 都是半径，三角形 O C D 是等腰三角形，其中一个底角是六十度，所以三边都等于一。",
+              "write": ["$OC=OD=1$", "$\\triangle OCD\\text{ 为等边三角形}\\quad CD=1$"],
+              "show": "od",
+              "target": { "face": ["O", "C", "D"] }
+            },
+            {
+              "say": "连 B D。四边形 O B D C 的一组对边 O B 和 C D 平行且等长，它是平行四边形。因此另一组对边 O C 和 B D 也平行。",
+              "write": ["$OB\\parallel CD,\\quad OB=CD=1$", "$OBDC\\text{ 为平行四边形}\\implies OC\\parallel BD$"],
+              "show": "bd",
+              "target": { "edge": ["B", "D"] }
+            }
+          ]
+        },
+        {
+          "id": "midsegment",
+          "label": "用三角形中位线找出 QO 与 PB 平行",
+          "subtitle": "Q、O 分别是三角形 PAB 两条边的中点。",
+          "target": { "edge": ["P", "A"] },
+          "keep": ["diameter", "pointC", "pointD", "oc", "bd"],
+          "beats": [
+            {
+              "say": "把 Q 标在母线 P A 的中点。圆心 O 也恰好是直径 A B 的中点。",
+              "write": ["$Q\\text{ 是 }PA\\text{ 的中点}$", "$O\\text{ 是 }AB\\text{ 的中点}$"],
+              "show": "pointQ",
+              "target": "Q"
+            },
+            {
+              "say": "连接 Q O。它是三角形 P A B 的中位线，所以 Q O 平行于第三边 P B。",
+              "write": "$QO\\text{ 为 }\\triangle PAB\\text{ 的中位线}\\implies QO\\parallel PB$",
+              "show": "qo",
+              "target": { "edge": ["Q", "O"] }
+            }
+          ]
+        },
+        {
+          "id": "planes-and-m",
+          "label": "证明两平面平行，再移动 M",
+          "subtitle": "M 在线段 OC 上任取，直线 QM 都留在平面 QOC 内。",
+          "target": { "edge": ["B", "D"] },
+          "keep": ["diameter", "pointC", "pointD", "oc", "bd", "pointQ", "qo"],
+          "beats": [
+            {
+              "say": "连接 P D。平面 P B D 和底面交于 B D。圆心 O 在底面内，且不在 B D 上，因此它不在平面 P B D 内。",
+              "write": ["$\\text{平面 }PBD\\cap\\text{底面}=BD$", "$O\\notin BD\\implies O\\notin\\text{平面 }PBD$"],
+              "show": "pd",
+              "target": { "edge": ["B", "D"] }
+            },
+            {
+              "say": "连接 Q C。Q O 和 O C 相交于 O，确定平面 Q O C。另一平面里的 P B 和 B D 相交于 B。",
+              "write": "$QO\\cap OC=\\{O\\},\\quad PB\\cap BD=\\{B\\}$",
+              "show": "qc",
+              "target": { "edge": ["Q", "C"] }
+            },
+            {
+              "say": "两组相交直线分别平行，刚才又已确定两个平面不重合，所以平面 Q O C 平行于平面 P B D。",
+              "write": ["$QO\\parallel PB,\\quad OC\\parallel BD$", "$\\text{平面 }QOC\\parallel\\text{平面 }PBD$"],
+              "show": ["planePBD", "planeQOC"],
+              "target": { "face": ["Q", "O", "C"] }
+            },
+            {
+              "say": "在线段 O C 上取一个 M，连接 Q M。移动 M，直线 Q M 始终在平面 Q O C 内，因此无论 M 在线段上何处，Q M 都平行于平面 P B D。",
+              "write": ["$M\\in OC\\implies QM\\subset\\text{平面 }QOC$", { "content": "$\\boxed{QM\\parallel\\text{平面 }PBD}$", "highlight": true }],
+              "show": "movingQM",
+              "target": { "edge": ["Q", "M"] }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

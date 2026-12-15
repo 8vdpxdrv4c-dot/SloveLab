@@ -1,0 +1,358 @@
+{
+  "id": "math-rod-depth-equation",
+  "subject": "math",
+  "theme": "teal",
+  "exam": {
+    "number": "20.",
+    "tag": "小学数学 · 列方程解应用题",
+    "title": "木桶水深 · 方程法",
+    "stem": "如图，两根铁棒直立于桶底水平的木桶中，在桶中加入水后，一根露出水面的长度是它的 $\\frac{1}{3}$，另一根露出水面的长度是它的 $\\frac{1}{4}$。两根铁棒长度之和为 $51\\,\\mathrm{cm}$，此时木桶中水的深度是多少厘米？",
+    "parts": []
+  },
+  "paper": {
+    "org": "小学数学 · 列方程解应用题",
+    "title": "木桶水深 · 方程法",
+    "bodyHtml": "<p><span class=\"q-no\">20.</span> 如图，两根铁棒直立于桶底水平的木桶中，在桶中加入水后，一根露出水面的长度是它的 1/3，另一根露出水面的长度是它的 1/4。两根铁棒长度之和为 51 cm，此时木桶中水的深度是多少厘米？</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 234\">\n<defs>\n<linearGradient id=\"oak\"><stop stop-color=\"#b48b60\"/><stop offset=\".38\" stop-color=\"#f2ddb9\"/><stop offset=\".75\" stop-color=\"#e1c39b\"/><stop offset=\"1\" stop-color=\"#ad8357\"/></linearGradient>\n<linearGradient id=\"steel\"><stop stop-color=\"#77838a\"/><stop offset=\".35\" stop-color=\"#d6dcdd\"/><stop offset=\"1\" stop-color=\"#818a90\"/></linearGradient>\n</defs>\n<g stroke=\"#3c342b\" stroke-width=\"2.35\" stroke-linejoin=\"round\">\n<path d=\"M23 78V200C23 232 195 232 195 200V78Z\" fill=\"url(#oak)\"/>\n<path d=\"M37 91V213M65 98V221M104 101V224M143 98V222M178 93V214\" stroke=\"#8d6b46\" stroke-width=\"1.1\" fill=\"none\"/>\n<path d=\"M23 103C23 135 195 135 195 103V110C195 142 23 142 23 110ZM23 177C23 209 195 209 195 177V184C195 216 23 216 23 184Z\" fill=\"#897862\" stroke-width=\"1.4\"/>\n<ellipse cx=\"109\" cy=\"78\" rx=\"86\" ry=\"24\" fill=\"#ddbe95\"/>\n<ellipse cx=\"109\" cy=\"80\" rx=\"80\" ry=\"19\" fill=\"#c1e2e5\" stroke=\"#537579\" stroke-width=\"1.6\"/>\n<path d=\"M66 19V82C66 87 88 87 88 82V19Z\" fill=\"url(#steel)\"/>\n<ellipse cx=\"77\" cy=\"19\" rx=\"11\" ry=\"3.8\" fill=\"#dce3e4\"/>\n<path d=\"M130 40V82C130 87 152 87 152 82V40Z\" fill=\"url(#steel)\"/>\n<ellipse cx=\"141\" cy=\"40\" rx=\"11\" ry=\"3.8\" fill=\"#dce3e4\"/>\n</g></svg></div>"
+  },
+  "scene": {
+    "type": "rod-depth",
+    "camera": {
+      "position": [
+        0,
+        7.45,
+        6.65
+      ],
+      "target": [
+        0,
+        1.15,
+        0
+      ]
+    },
+    "params": {
+      "depthLabel": "x",
+      "submerged": 6,
+      "exposed": [
+        3,
+        2
+      ],
+      "totalCm": 51
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "equation",
+      "label": "方程法",
+      "steps": [
+        {
+          "id": "depth-x",
+          "label": "设未知数",
+          "subtitle": "设水深为 x 厘米，两根铁棒浸在水里的长度都是 x 厘米。",
+          "duration": 10200,
+          "board": [
+            {
+              "type": "text",
+              "content": "两根铁棒直立在水平桶底。"
+            },
+            {
+              "type": "text",
+              "content": "水面到桶底的距离就是水深。"
+            },
+            {
+              "type": "text",
+              "content": "设水深为 $x$ 厘米。",
+              "highlight": true,
+              "mark": "yellow"
+            },
+            {
+              "type": "text",
+              "content": "两根棒的水下长度都是 $x$ 厘米。"
+            }
+          ],
+          "actions": [
+            {
+              "op": "hide",
+              "targets": [
+                "water",
+                "level",
+                "depthMark",
+                "leftParts",
+                "leftFraction",
+                "rightParts",
+                "rightFraction",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "depth"
+          },
+          "narration": "两根铁棒虽然一长一短，但底端都在同一水平面上。往木桶里加水。沿水面画一条水平线。设水深为 x 厘米，两根铁棒浸在水里的长度就都是 x 厘米。",
+          "cues": [
+            {
+              "at": 2500,
+              "whenSaying": "往木桶里加水",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "water"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 4850,
+              "whenSaying": "沿水面画一条水平线",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "level"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 6550,
+              "whenSaying": "设水深为 x 厘米",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "depthMark"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "left-length",
+          "label": "表示左棒全长",
+          "subtitle": "水深占左棒全长的三分之二，左棒全长是水深的二分之三。",
+          "duration": 11200,
+          "board": [
+            {
+              "type": "text",
+              "content": "左棒露出全长的 $\\frac{1}{3}$。"
+            },
+            {
+              "type": "text",
+              "content": "水下占 $1-\\frac{1}{3}=\\frac{2}{3}$。"
+            },
+            {
+              "type": "text",
+              "content": "$x$ 厘米是左棒全长的 $\\frac{2}{3}$。"
+            },
+            {
+              "type": "text",
+              "content": "左棒长 $x\\div\\frac{2}{3}=\\frac{3}{2}x$ 厘米。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "water",
+                "level",
+                "depthMark"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "leftParts",
+                "leftFraction",
+                "rightParts",
+                "rightFraction",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "leftSurface"
+          },
+          "narration": "把左棒平均分成三段。橙色的一段露在水面上，蓝色的两段浸在水里。也就是说，左棒全长的三分之二是 x 厘米。要求全长，就用 x 除以三分之二，得到二分之三乘 x。",
+          "cues": [
+            {
+              "at": 100,
+              "whenSaying": "把左棒平均分成三段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftParts"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 2380,
+              "whenSaying": "橙色的一段露在水面上",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "leftFraction"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "right-length",
+          "label": "表示右棒全长",
+          "subtitle": "水深占右棒全长的四分之三，右棒全长是水深的三分之四。",
+          "duration": 10800,
+          "board": [
+            {
+              "type": "text",
+              "content": "右棒露出全长的 $\\frac{1}{4}$。"
+            },
+            {
+              "type": "text",
+              "content": "水下占 $1-\\frac{1}{4}=\\frac{3}{4}$。"
+            },
+            {
+              "type": "text",
+              "content": "$x$ 厘米是右棒全长的 $\\frac{3}{4}$。"
+            },
+            {
+              "type": "text",
+              "content": "右棒长 $x\\div\\frac{3}{4}=\\frac{4}{3}x$ 厘米。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "water",
+                "level",
+                "depthMark",
+                "leftParts",
+                "leftFraction"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "rightParts",
+                "rightFraction",
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "rightSurface"
+          },
+          "narration": "再把右棒平均分成四段。露在水面上的是一段，水里还有三段。这三段合起来也是 x 厘米，占右棒全长的四分之三。所以右棒全长是 x 除以四分之三，等于三分之四乘 x。",
+          "cues": [
+            {
+              "at": 100,
+              "whenSaying": "再把右棒平均分成四段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightParts"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 2260,
+              "whenSaying": "露在水面上的是一段",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rightFraction"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "solve",
+          "label": "列方程求解",
+          "subtitle": "两根棒的全长之和为 51 厘米，解方程得水深为 18 厘米。",
+          "duration": 14800,
+          "board": [
+            {
+              "type": "text",
+              "content": "左棒长＋右棒长＝总长"
+            },
+            {
+              "type": "text",
+              "content": "$\\dfrac{3}{2}x+\\dfrac{4}{3}x=51$"
+            },
+            {
+              "type": "text",
+              "content": "两边同乘 $6$，得"
+            },
+            {
+              "type": "text",
+              "content": "$9x+8x=306$"
+            },
+            {
+              "type": "text",
+              "content": "$17x=306,\\quad x=18$"
+            },
+            {
+              "type": "text",
+              "content": "答：水深为 $18$ 厘米。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "water",
+                "level",
+                "depthMark",
+                "leftParts",
+                "leftFraction",
+                "rightParts",
+                "rightFraction"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "result"
+              ]
+            }
+          ],
+          "target": {
+            "point": "measure"
+          },
+          "narration": "题目告诉我们，两根铁棒一共长五十一厘米。所以，二分之三乘 x，加上三分之四乘 x，等于五十一。等号两边同时乘六，得到九个 x 加八个 x，等于三百零六。十七个 x 等于三百零六，两边再除以十七。算出 x 等于十八，所以水深是十八厘米。",
+          "cues": [
+            {
+              "at": 12500,
+              "whenSaying": "算出 x 等于十八",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "result"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "木桶里的水有多深？（方程法）"
+}

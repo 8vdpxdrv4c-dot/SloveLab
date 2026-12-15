@@ -1,0 +1,176 @@
+{
+  "id": "cs-binary-search-first",
+  "subject": "computer_science",
+  "exam": {
+    "tag": "编程与算法 · 二分查找",
+    "title": "二分找首个匹配",
+    "stem": "给定非降序数组 a = [1, 3, 3, 3, 5, 7]，目标值 x = 3。下标从 0 开始。补全下方 Python 代码中的条件，使函数返回首个等于 x 的下标，找不到时返回 −1。写出样例的查找过程、返回值以及时间和额外空间复杂度。\n\ndef first_match(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if ______:\n            lo = mid + 1\n        else:\n            hi = mid\n    if lo < len(a) and a[lo] == x:\n        return lo\n    return -1"
+  },
+  "paper": {
+    "bodyHtml": "<p>给定非降序数组 a = [1, 3, 3, 3, 5, 7]，目标值 x = 3。下标从 0 开始。</p><p>补全下方 Python 代码中的条件，使函数返回首个等于 x 的下标，找不到时返回 −1。写出样例的查找过程、返回值以及时间和额外空间复杂度。</p><pre><code>def first_match(a, x):\n    lo, hi = 0, len(a)\n    while lo &lt; hi:\n        mid = lo + (hi - lo) // 2\n        if ______:\n            lo = mid + 1\n        else:\n            hi = mid\n    if lo &lt; len(a) and a[lo] == x:\n        return lo\n    return -1</code></pre>"
+  },
+  "scene": {
+    "type": "algorithm-trace",
+    "params": {
+      "columns": ["0", "1", "2", "3", "4", "5"],
+      "rows": ["a[i]", "待判"],
+      "instructions": [
+        "lo = 0，hi = len(a)",
+        "当 lo < hi 时重复",
+        "mid = lo + (hi - lo) // 2",
+        "比较 a[mid] 与 x",
+        "a[mid] < x：lo = mid + 1",
+        "a[mid] ≥ x：hi = mid",
+        "检查边界和相等条件，返回结果"
+      ],
+      "states": [
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], ["●", "●", "●", "●", "●", "●"]],
+          "activeLine": 0,
+          "note": "x = 3，待判区间 [0, 6)"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], ["●", "●", "●", "●", "●", "●"]],
+          "activeLine": 3,
+          "marks": [{"row": 0, "column": 3, "label": "mid"}],
+          "note": "mid = 3，a[3] = 3"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], ["●", "●", "●", null, null, null]],
+          "activeLine": 5,
+          "marks": [{"row": 0, "column": 3, "label": "hi"}],
+          "note": "hi = 3，待判区间 [0, 3)"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], ["●", "●", "●", null, null, null]],
+          "activeLine": 3,
+          "marks": [{"row": 0, "column": 1, "label": "mid"}],
+          "note": "mid = 1，a[1] = 3"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], ["●", null, null, null, null, null]],
+          "activeLine": 5,
+          "marks": [{"row": 0, "column": 1, "label": "hi"}],
+          "note": "hi = 1，待判区间 [0, 1)"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], ["●", null, null, null, null, null]],
+          "activeLine": 3,
+          "marks": [{"row": 0, "column": 0, "label": "mid"}],
+          "note": "mid = 0，a[0] = 1 < 3"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], [null, null, null, null, null, null]],
+          "activeLine": 4,
+          "marks": [{"row": 0, "column": 1, "label": "lo=hi"}],
+          "note": "lo = hi = 1，待判区间为空"
+        },
+        {
+          "cells": [[1, 3, 3, 3, 5, 7], [null, null, null, null, null, null]],
+          "activeLine": 6,
+          "marks": [{"row": 0, "column": 1, "label": "返回"}],
+          "note": "a[1] = 3，返回下标 1"
+        }
+      ]
+    }
+  },
+  "parts": [
+    {
+      "id": "first-match",
+      "label": "补全条件并跟踪查找",
+      "steps": [
+        {
+          "id": "tighten-right",
+          "label": "相等仍要检查左侧",
+          "subtitle": "右侧已经不小于目标，先收缩右边界。",
+          "target": "table",
+          "frame": {"cursor": 0},
+          "beats": [
+            {
+              "say": "圆点标出尚未判定的下标。从左边界零开始，到右边界六之前。我们要找最早出现的三。",
+              "write": "保持两个条件：lo 左边的值都小于 x，从 hi 开始的值都不小于 x。"
+            },
+            {
+              "say": "第一次取下标三。这里的值等于三，左边还可能有另一个三。",
+              "write": "mid = 3，a[3] = 3。左侧仍需查找。",
+              "to": {"cursor": 1},
+              "target": "cell-0-3"
+            },
+            {
+              "say": "因为数组非降序，从下标三往后都不小于三。把右边界放在三，保留它作为已知边界，继续判断更靠左的值。",
+              "write": "a[mid] ≥ x 时，hi = mid。待判区间缩为 [0, 3)。",
+              "to": {"cursor": 2},
+              "target": "line-5"
+            }
+          ]
+        },
+        {
+          "id": "repeat-right",
+          "label": "再次收缩右边界",
+          "subtitle": "下标 1 也等于目标，继续检查下标 0。",
+          "target": "note",
+          "frame": {"cursor": 2},
+          "beats": [
+            {
+              "say": "在零到三的左闭右开区间里，新中点的下标是一。这里也等于三。",
+              "write": "mid = 1，a[1] = 3。",
+              "to": {"cursor": 3},
+              "target": "cell-0-1"
+            },
+            {
+              "say": "把右边界从三收到一。现在只有下标零还没有判定。",
+              "write": "hi = 1，待判区间为 [0, 1)。",
+              "to": {"cursor": 4},
+              "target": "line-5"
+            }
+          ]
+        },
+        {
+          "id": "raise-left",
+          "label": "值偏小就越过中点",
+          "subtitle": "补全判断条件，并看清循环为何停止。",
+          "target": "note",
+          "frame": {"cursor": 4},
+          "beats": [
+            {
+              "say": "只剩下标零。这里的值是一，小于要找的三。",
+              "write": "mid = 0，a[0] = 1 < 3。",
+              "to": {"cursor": 5},
+              "target": "cell-0-0"
+            },
+            {
+              "say": "中点及它左边的值都偏小，因此左边界移到中点后一格。填空应判断中点的值是否小于目标。",
+              "write": ["填空：a[mid] < x。", "lo = mid + 1 = 1，此时 lo = hi，停止循环。"],
+              "to": {"cursor": 6},
+              "target": "line-4"
+            }
+          ]
+        },
+        {
+          "id": "verify",
+          "label": "检查下标并给出复杂度",
+          "subtitle": "首个匹配的下标是 1。",
+          "target": "note",
+          "frame": {"cursor": 6},
+          "beats": [
+            {
+              "say": "边界合拢时，更左边的值都偏小。下标一在数组内，值恰好是三，所以返回一。",
+              "write": {"content": "a[1] = 3，返回下标 1。", "highlight": true},
+              "to": {"cursor": 7},
+              "target": "cell-0-1"
+            },
+            {
+              "say": "空数组或目标大于所有元素时，左边界落在数组长度处，先检查边界。落在数组内也要检查值是否相等。",
+              "write": "lo 越界或 a[lo] ≠ x 时返回 −1。",
+              "target": "line-6"
+            },
+            {
+              "say": "每轮把待判区间缩到至多原来的一半。只维护几个变量，额外空间是常数。",
+              "write": "时间 $O(\\log n)$，额外空间 $O(1)$。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

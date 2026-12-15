@@ -1,0 +1,534 @@
+{
+  "id": "math-soymilk-parts",
+  "subject": "math",
+  "theme": "teal",
+  "exam": {
+    "tag": "初中数学 · 一元一次方程",
+    "number": "21.",
+    "title": "豆浆机零件的生产安排",
+    "stem": "某工厂计划生产一种新型豆浆机，每台豆浆机需 3 个 A 种零件和 5 个 B 种零件正好配套。已知车间每天能生产 A 种零件 450 个或 B 种零件 300 个，现在要使在 21 天中所生产的零件全部配套，那么应安排多少天生产 A 种零件，多少天生产 B 种零件？",
+    "parts": []
+  },
+  "paper": {
+    "org": "初中数学 · 一元一次方程",
+    "title": "豆浆机零件的生产安排",
+    "bodyHtml": "<p><span class=\"q-no\">21.</span> 某工厂计划生产一种新型豆浆机，每台豆浆机需 3 个 A 种零件和 5 个 B 种零件正好配套。已知车间每天能生产 A 种零件 450 个或 B 种零件 300 个，现在要使在 21 天中所生产的零件全部配套，那么应安排多少天生产 A 种零件，多少天生产 B 种零件？</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 143\">\n<g stroke=\"#213e43\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n<path d=\"M48 43Q13 36 15 61L20 89Q22 103 52 95\" stroke-width=\"9\" fill=\"none\"/>\n<path d=\"M37 32H121L115 113Q114 126 103 127H55Q43 127 42 113Z\" fill=\"#f9ecd0\"/>\n<path d=\"M41 103H116L115 118Q114 129 103 129H55Q43 129 42 118Z\" fill=\"#25736d\"/>\n<path d=\"M35 24Q77 11 121 24L123 36Q79 42 35 36Z\" fill=\"#337e78\"/>\n<path d=\"M61 20Q61 6 70 6H90Q98 6 98 20\" stroke-width=\"6\" fill=\"none\"/>\n<circle cx=\"79\" cy=\"66\" r=\"13\" fill=\"#307875\"/><circle cx=\"79\" cy=\"66\" r=\"7\" fill=\"#e4f2eb\"/>\n</g>\n<g fill=\"#292a29\" font-family=\"Times New Roman, serif\" font-size=\"28\" font-style=\"italic\">\n<text x=\"147\" y=\"49\">A</text><text x=\"147\" y=\"109\">B</text>\n</g><g stroke-width=\"1.8\" stroke-linejoin=\"round\"><polygon points=\"226.00,40.00 229.78,42.82 229.12,45.56 224.47,46.36 223.33,48.23 224.73,52.73 222.58,54.56 218.36,52.47 216.33,53.31 214.82,57.78 212.00,58.00 209.81,53.83 207.67,53.31 203.83,56.04 201.42,54.56 202.10,49.90 200.67,48.23 195.96,48.17 194.88,45.56 198.17,42.19 198.00,40.00 194.22,37.18 194.88,34.44 199.53,33.64 200.67,31.77 199.27,27.27 201.42,25.44 205.64,27.53 207.67,26.69 209.18,22.22 212.00,22.00 214.19,26.17 216.33,26.69 220.17,23.96 222.58,25.44 221.90,30.10 223.33,31.77 228.04,31.83 229.12,34.44 225.83,37.81\" fill=\"#5eafbe\" stroke=\"#125674\"/><circle cx=\"212\" cy=\"40\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#125674\"/><polygon points=\"277.00,40.00 280.78,42.82 280.12,45.56 275.47,46.36 274.33,48.23 275.73,52.73 273.58,54.56 269.36,52.47 267.33,53.31 265.82,57.78 263.00,58.00 260.81,53.83 258.67,53.31 254.83,56.04 252.42,54.56 253.10,49.90 251.67,48.23 246.96,48.17 245.88,45.56 249.17,42.19 249.00,40.00 245.22,37.18 245.88,34.44 250.53,33.64 251.67,31.77 250.27,27.27 252.42,25.44 256.64,27.53 258.67,26.69 260.18,22.22 263.00,22.00 265.19,26.17 267.33,26.69 271.17,23.96 273.58,25.44 272.90,30.10 274.33,31.77 279.04,31.83 280.12,34.44 276.83,37.81\" fill=\"#5eafbe\" stroke=\"#125674\"/><circle cx=\"263\" cy=\"40\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#125674\"/><polygon points=\"328.00,40.00 331.78,42.82 331.12,45.56 326.47,46.36 325.33,48.23 326.73,52.73 324.58,54.56 320.36,52.47 318.33,53.31 316.82,57.78 314.00,58.00 311.81,53.83 309.67,53.31 305.83,56.04 303.42,54.56 304.10,49.90 302.67,48.23 297.96,48.17 296.88,45.56 300.17,42.19 300.00,40.00 296.22,37.18 296.88,34.44 301.53,33.64 302.67,31.77 301.27,27.27 303.42,25.44 307.64,27.53 309.67,26.69 311.18,22.22 314.00,22.00 316.19,26.17 318.33,26.69 322.17,23.96 324.58,25.44 323.90,30.10 325.33,31.77 330.04,31.83 331.12,34.44 327.83,37.81\" fill=\"#5eafbe\" stroke=\"#125674\"/><circle cx=\"314\" cy=\"40\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#125674\"/><polygon points=\"205.00,100.00 198.00,112.12 184.00,112.12 177.00,100.00 184.00,87.88 198.00,87.88\" fill=\"#edb367\" stroke=\"#94501d\"/><circle cx=\"191\" cy=\"100\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#94501d\"/><polygon points=\"241.00,100.00 234.00,112.12 220.00,112.12 213.00,100.00 220.00,87.88 234.00,87.88\" fill=\"#edb367\" stroke=\"#94501d\"/><circle cx=\"227\" cy=\"100\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#94501d\"/><polygon points=\"277.00,100.00 270.00,112.12 256.00,112.12 249.00,100.00 256.00,87.88 270.00,87.88\" fill=\"#edb367\" stroke=\"#94501d\"/><circle cx=\"263\" cy=\"100\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#94501d\"/><polygon points=\"313.00,100.00 306.00,112.12 292.00,112.12 285.00,100.00 292.00,87.88 306.00,87.88\" fill=\"#edb367\" stroke=\"#94501d\"/><circle cx=\"299\" cy=\"100\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#94501d\"/><polygon points=\"349.00,100.00 342.00,112.12 328.00,112.12 321.00,100.00 328.00,87.88 342.00,87.88\" fill=\"#edb367\" stroke=\"#94501d\"/><circle cx=\"335\" cy=\"100\" r=\"5.8\" fill=\"#faf5ea\" stroke=\"#94501d\"/></g></svg></div>"
+  },
+  "scene": {
+    "type": "parts-schedule",
+    "camera": {
+      "position": [
+        0,
+        7.25,
+        6.8
+      ],
+      "target": [
+        0,
+        0.42,
+        0
+      ]
+    },
+    "params": {
+      "perMachine": [
+        3,
+        5
+      ],
+      "perDay": [
+        450,
+        300
+      ],
+      "days": 21
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "solve",
+      "label": "方程法",
+      "steps": [
+        {
+          "id": "match",
+          "label": "理解配套",
+          "subtitle": "同一台豆浆机要同时用到 3 个 A 和 5 个 B。",
+          "duration": 9700,
+          "board": [
+            {
+              "type": "text",
+              "content": "每台豆浆机需要"
+            },
+            {
+              "type": "text",
+              "content": "蓝色 $A$ 零件 $3$ 个，"
+            },
+            {
+              "type": "text",
+              "content": "橙色 $B$ 零件 $5$ 个。"
+            },
+            {
+              "type": "text",
+              "content": "两种零件能供的台数相等。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "hide",
+              "targets": [
+                "kitA",
+                "kitB",
+                "oneA",
+                "oneB",
+                "rateA",
+                "rateB",
+                "expressionA",
+                "expressionB",
+                "restA",
+                "restB",
+                "daysA",
+                "daysB",
+                "totalA",
+                "totalB",
+                "sameTotal"
+              ]
+            }
+          ],
+          "target": {
+            "point": "kit"
+          },
+          "narration": "先看装配一台豆浆机需要什么。蓝色代表 A 种零件，每台需要三个。橙色代表 B 种零件，每台需要五个。要让两种零件都用完，它们能供的豆浆机台数就要相等。",
+          "cues": [
+            {
+              "at": 2020,
+              "whenSaying": "蓝色代表 A 种零件",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "kitA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 4360,
+              "whenSaying": "橙色代表 B 种零件",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "kitB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rate",
+          "label": "换算成台数",
+          "subtitle": "生产一天，A 能供 150 台，B 能供 60 台。",
+          "duration": 13100,
+          "board": [
+            {
+              "type": "text",
+              "content": "每天只生产一种零件。"
+            },
+            {
+              "type": "text",
+              "content": "$A$ 每天生产 $450$ 个，"
+            },
+            {
+              "type": "text",
+              "content": "可供 $450\\div3=150$ 台。"
+            },
+            {
+              "type": "text",
+              "content": "$B$ 每天生产 $300$ 个，"
+            },
+            {
+              "type": "text",
+              "content": "可供 $300\\div5=60$ 台。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "kitA",
+                "kitB"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "oneA",
+                "oneB",
+                "rateA",
+                "rateB",
+                "expressionA",
+                "expressionB",
+                "restA",
+                "restB",
+                "daysA",
+                "daysB",
+                "totalA",
+                "totalB",
+                "sameTotal"
+              ]
+            }
+          ],
+          "target": {
+            "point": "daily"
+          },
+          "narration": "我们把每天的产量换算成能供多少台豆浆机使用。一天能生产四百五十个 A 种零件。每台用三个，四百五十除以三，够一百五十台用。如果这一天生产 B 种零件，就能生产三百个。每台用五个，三百除以五，够六十台用。",
+          "cues": [
+            {
+              "at": 2250,
+              "whenSaying": "一天能生产四百五十个 A 种零件",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "oneA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 4620,
+              "whenSaying": "每台用三个",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rateA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 7900,
+              "whenSaying": "如果这一天生产 B 种零件",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "oneB"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 10400,
+              "whenSaying": "每台用五个",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "rateB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "equation",
+          "label": "列方程",
+          "subtitle": "用 21 减去生产 A 的天数，就得到生产 B 的天数。",
+          "duration": 14100,
+          "board": [
+            {
+              "type": "text",
+              "content": "设生产 $A$ 用 $x$ 天，"
+            },
+            {
+              "type": "text",
+              "content": "则生产 $B$ 用 $(21-x)$ 天。"
+            },
+            {
+              "type": "text",
+              "content": "$A$ 可供 $150x$ 台，"
+            },
+            {
+              "type": "text",
+              "content": "$B$ 可供 $60(21-x)$ 台。"
+            },
+            {
+              "type": "text",
+              "content": "$150x=60(21-x)$",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "kitA",
+                "kitB",
+                "oneA",
+                "oneB"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "rateA",
+                "rateB",
+                "expressionA",
+                "expressionB",
+                "restA",
+                "restB",
+                "daysA",
+                "daysB",
+                "totalA",
+                "totalB",
+                "sameTotal"
+              ]
+            }
+          ],
+          "target": {
+            "point": "equation"
+          },
+          "narration": "设生产 A 种零件用 x 天。总共二十一天，剩下的二十一减 x 天就用来生产 B 种零件。生产 A 的这些天，一共能供一百五十乘 x 台。生产 B 的这些天，一共能供六十乘以括号里的二十一减 x 台。两边的台数相等，我们就得到了方程。",
+          "cues": [
+            {
+              "at": 5300,
+              "whenSaying": "生产 A 的这些天",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "expressionA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 8240,
+              "whenSaying": "生产 B 的这些天",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "expressionB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "solve",
+          "label": "解方程",
+          "subtitle": "解得 x 等于 6，所以生产 B 的时间是 15 天。",
+          "duration": 15900,
+          "board": [
+            {
+              "type": "text",
+              "content": "$150x=60(21-x)$"
+            },
+            {
+              "type": "text",
+              "content": "两边同除以 $30$，得"
+            },
+            {
+              "type": "text",
+              "content": "$5x=2(21-x)=42-2x$"
+            },
+            {
+              "type": "text",
+              "content": "$7x=42$，所以 $x=6$。"
+            },
+            {
+              "type": "text",
+              "content": "$B$ 用 $21-6=15$ 天。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "kitA",
+                "kitB",
+                "oneA",
+                "oneB"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "rateA",
+                "rateB",
+                "expressionA",
+                "expressionB",
+                "restA",
+                "restB",
+                "daysA",
+                "daysB",
+                "totalA",
+                "totalB",
+                "sameTotal"
+              ]
+            }
+          ],
+          "target": {
+            "point": "days"
+          },
+          "narration": "等号两边同时除以三十，得到五 x 等于二乘以括号里的二十一减 x。去掉括号，右边是四十二减二 x。两边同时加上二 x，就得到七 x 等于四十二。解得 x 等于六。蓝色一格代表一天，生产 A 共用六天。用二十一天减去六天。生产 B 就用十五天。",
+          "cues": [
+            {
+              "at": 8350,
+              "whenSaying": "解得 x 等于六",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "restA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 10050,
+              "whenSaying": "蓝色一格代表一天",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "daysA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 12200,
+              "whenSaying": "用二十一天减去六天",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "restB"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 14400,
+              "whenSaying": "生产 B 就用十五天",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "daysB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "totals",
+          "label": "核对安排",
+          "subtitle": "6 天加 15 天正好 21 天，两种零件都恰好够 900 台使用。",
+          "duration": 12500,
+          "board": [
+            {
+              "type": "text",
+              "content": "$A$ 可供 $150\\times6=900$ 台。"
+            },
+            {
+              "type": "text",
+              "content": "$B$ 可供 $60\\times15=900$ 台。"
+            },
+            {
+              "type": "text",
+              "content": "共用 $6+15=21$ 天。"
+            },
+            {
+              "type": "text",
+              "content": "答：$A$ 用 $6$ 天，$B$ 用 $15$ 天。",
+              "highlight": true,
+              "mark": "yellow"
+            }
+          ],
+          "actions": [
+            {
+              "op": "show",
+              "targets": [
+                "kitA",
+                "kitB",
+                "oneA",
+                "oneB",
+                "restA",
+                "restB"
+              ]
+            },
+            {
+              "op": "hide",
+              "targets": [
+                "rateA",
+                "rateB",
+                "expressionA",
+                "expressionB",
+                "daysA",
+                "daysB",
+                "totalA",
+                "totalB",
+                "sameTotal"
+              ]
+            }
+          ],
+          "target": {
+            "point": "equality"
+          },
+          "narration": "六天生产的 A 种零件，够九百台豆浆机用。十五天生产的 B 种零件，也够九百台用。两条色带的右端对齐，说明两种零件恰好全部配套。所以安排六天生产 A，十五天生产 B，正好用完二十一天。",
+          "cues": [
+            {
+              "at": 240,
+              "whenSaying": "六天生产的 A 种零件",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "totalA"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 3490,
+              "whenSaying": "十五天生产的 B 种零件",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "totalB"
+                  ]
+                }
+              ]
+            },
+            {
+              "at": 6920,
+              "whenSaying": "两条色带的右端对齐",
+              "actions": [
+                {
+                  "op": "show",
+                  "targets": [
+                    "sameTotal"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

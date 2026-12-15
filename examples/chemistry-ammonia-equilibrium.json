@@ -1,0 +1,249 @@
+{
+  "id": "chemistry-ammonia-equilibrium",
+  "subject": "chemistry",
+  "theme": "green",
+  "exam": {
+    "title": "合成氨的平衡常数",
+    "number": "1.",
+    "tag": "高中化学 · 化学平衡",
+    "stem": "恒温恒容下发生反应 $\\mathrm{N_2(g)}+3\\mathrm{H_2(g)}\\rightleftharpoons 2\\mathrm{NH_3(g)}$。起始加入 $1\\,\\mathrm{mol}$ 氮气和 $3\\,\\mathrm{mol}$ 氢气，平衡时生成 $1.2\\,\\mathrm{mol}$ 氨。容器体积为 $V$，求平衡常数 $K_c$。",
+    "parts": []
+  },
+  "paper": {
+    "org": "高中化学 · 化学平衡",
+    "title": "合成氨的平衡常数",
+    "bodyHtml": "<p><span class=\"q-no\">1.</span> 恒温恒容下发生反应</p><p style=\"text-align:center\">$\\mathrm{N_2(g)}+3\\mathrm{H_2(g)}\\rightleftharpoons 2\\mathrm{NH_3(g)}$</p><p>起始加入 $1\\,\\mathrm{mol}$ 氮气和 $3\\,\\mathrm{mol}$ 氢气，平衡时生成 $1.2\\,\\mathrm{mol}$ 氨。容器体积为 $V$，求平衡常数 $K_c$。</p><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 454 155\">\n<defs><radialGradient id=\"gasN\" cx=\".34\" cy=\".27\" r=\".76\"><stop stop-color=\"#ccf2ff\"/><stop offset=\".52\" stop-color=\"#5793c9\"/><stop offset=\"1\" stop-color=\"#1d427a\"/></radialGradient>\n<radialGradient id=\"gasH\" cx=\".34\" cy=\".27\" r=\".76\"><stop stop-color=\"#fff\"/><stop offset=\".56\" stop-color=\"#ffedbf\"/><stop offset=\"1\" stop-color=\"#dd9e47\"/></radialGradient></defs>\n<g fill=\"none\" stroke=\"#47564f\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M39 48H93M39 55H93M39 62H93M130 55H152M141 44V66M275 49H325L315 40M325 61H275L285 70\"/>\n<path d=\"M205 22H239M205 55H239M205 88H239\"/>\n<path d=\"M357 23V54L335 81M357 54L379 81\"/><path d=\"M420 23V54L398 81M420 54L442 81\"/>\n</g>\n<circle cx=\"39\" cy=\"55\" r=\"21\" fill=\"url(#gasN)\" stroke=\"#183965\" stroke-width=\"1.2\"/><circle cx=\"93\" cy=\"55\" r=\"21\" fill=\"url(#gasN)\" stroke=\"#183965\" stroke-width=\"1.2\"/>\n<circle cx=\"205\" cy=\"22\" r=\"11\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"239\" cy=\"22\" r=\"11\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"205\" cy=\"55\" r=\"11\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"239\" cy=\"55\" r=\"11\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"205\" cy=\"88\" r=\"11\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"239\" cy=\"88\" r=\"11\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/>\n<circle cx=\"357\" cy=\"54\" r=\"16\" fill=\"url(#gasN)\" stroke=\"#183965\" stroke-width=\"1.2\"/><circle cx=\"357\" cy=\"23\" r=\"9\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"335\" cy=\"81\" r=\"9\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"379\" cy=\"81\" r=\"9\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"420\" cy=\"54\" r=\"16\" fill=\"url(#gasN)\" stroke=\"#183965\" stroke-width=\"1.2\"/><circle cx=\"420\" cy=\"23\" r=\"9\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"398\" cy=\"81\" r=\"9\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/><circle cx=\"442\" cy=\"81\" r=\"9\" fill=\"url(#gasH)\" stroke=\"#945a29\" stroke-width=\"1.2\"/>\n<g font-size=\"24\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#332e22\">\n<text x=\"66\" y=\"137\">N₂</text><text x=\"222\" y=\"137\">3H₂</text><text x=\"389\" y=\"137\">2NH₃</text></g></svg></div>"
+  },
+  "scene": {
+    "type": "ammonia-equilibrium",
+    "camera": {
+      "position": [
+        0,
+        7.7,
+        7.5
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "params": {
+      "nitrogen": 1,
+      "hydrogen": 3,
+      "ammonia": 1.2
+    }
+  },
+  "controls": [],
+  "parts": [
+    {
+      "id": "solve",
+      "label": "求平衡常数",
+      "steps": [
+        {
+          "id": "ratio",
+          "label": "由氨的生成量反推消耗量",
+          "subtitle": "反应系数给出的是变化量之比。每一小段代表相同的物质的量。",
+          "frame": {
+            "page": 0
+          },
+          "target": "ratio",
+          "beats": [
+            {
+              "say": "从左到右看，消耗一份氮气和三份氢气，会生成两份氨。这个比例描述的是反应中各物质改变了多少。",
+              "write": [
+                "消耗氮气∶消耗氢气∶生成氨",
+                "$=1:3:2$"
+              ],
+              "to": {
+                "ratio": 1
+              },
+              "target": "ratio",
+              "drawMs": 1550
+            },
+            {
+              "say": "先看右边。生成的一点二摩尔氨对应两份，把它分成两段，每份就是零点六摩尔。",
+              "write": "每份 $1.2\\div2=0.6\\,\\mathrm{mol}$",
+              "to": {
+                "product": 1
+              },
+              "target": "product",
+              "drawMs": 1600
+            },
+            {
+              "say": "左边的氮气消耗一份，所以减少零点六摩尔。",
+              "write": "$\\Delta n(\\mathrm{N_2})=-0.6\\,\\mathrm{mol}$",
+              "to": {
+                "single": 1
+              },
+              "target": "single",
+              "drawMs": 1250
+            },
+            {
+              "say": "中间的氢气消耗三份，三乘零点六，也就是减少一点八摩尔。",
+              "write": "$\\Delta n(\\mathrm{H_2})=-1.8\\,\\mathrm{mol}$",
+              "to": {
+                "triple": 1
+              },
+              "target": "triple",
+              "drawMs": 1450
+            }
+          ]
+        },
+        {
+          "id": "amounts",
+          "label": "读出平衡时还剩多少",
+          "subtitle": "用同一刻度表示三种气体的物质的量，斜线标出消耗的部分。",
+          "frame": {
+            "page": 1
+          },
+          "target": "change",
+          "beats": [
+            {
+              "say": "三根柱子共用同一把尺子。开始时有一摩尔氮气、三摩尔氢气，氨从零开始。",
+              "write": "起始量为 $1,\\ 3,\\ 0$，单位为 $\\mathrm{mol}$。",
+              "to": {
+                "start": 1
+              },
+              "target": "initial",
+              "drawMs": 1600
+            },
+            {
+              "say": "看三根柱子一起变化。氮气和氢气减去斜线标出的部分，氨从零增加到一点二摩尔。",
+              "write": [
+                "氮气 $1-0.6=0.4\\,\\mathrm{mol}$",
+                "氢气 $3-1.8=1.2\\,\\mathrm{mol}$",
+                "氨 $0+1.2=1.2\\,\\mathrm{mol}$"
+              ],
+              "to": {
+                "extent": 1
+              },
+              "target": "change",
+              "drawMs": 2600
+            },
+            {
+              "say": "连接右边两根柱子的顶端。氢气和氨恰好一样多，这一点能让最后的计算更简单。",
+              "write": {
+                "content": "$n(\\mathrm{H_2})=n(\\mathrm{NH_3})$",
+                "mark": "yellow"
+              },
+              "to": {
+                "equal": 1
+              },
+              "target": "equal",
+              "drawMs": 850
+            }
+          ]
+        },
+        {
+          "id": "concentrations",
+          "label": "把平衡量换成浓度",
+          "subtitle": "三种气体都充满同一个容器，计算浓度时都除以容器体积。",
+          "frame": {
+            "page": 1,
+            "start": 1,
+            "extent": 1,
+            "equal": 1
+          },
+          "target": "volume",
+          "beats": [
+            {
+              "say": "平衡常数用的是平衡浓度。三种气体都充满整个容器，所以各自的物质的量都除以同一个体积。",
+              "write": [
+                "$c=\\dfrac nV$，$V$ 以升计。"
+              ],
+              "to": {
+                "compress": 1
+              },
+              "target": "volume",
+              "drawMs": 1000
+            },
+            {
+              "say": "先看氮气。用零点四除以容器体积，就是氮气的平衡浓度。",
+              "write": "$c(\\mathrm{N_2})=\\dfrac{0.4}{V}$",
+              "to": {
+                "fractions": 1
+              },
+              "target": "nConc",
+              "drawMs": 900
+            },
+            {
+              "say": "再看氢气和氨。物质的量相同，体积也相同，所以浓度都等于一点二除以体积。",
+              "write": [
+                "$c(\\mathrm{H_2})=c(\\mathrm{NH_3})=\\dfrac{1.2}{V}$",
+                "浓度单位为 $\\mathrm{mol/L}$。"
+              ],
+              "to": {
+                "fractions": 3
+              },
+              "target": "pairConc",
+              "drawMs": 1600
+            }
+          ]
+        },
+        {
+          "id": "constant",
+          "label": "展开浓度的幂，约去相同因子",
+          "subtitle": "生成物在分子，反应物在分母，各浓度的指数等于相应反应系数。",
+          "frame": {
+            "page": 2
+          },
+          "target": "cancel",
+          "beats": [
+            {
+              "say": "先写分子。生成物氨的系数是二，氨的浓度就要乘两次。",
+              "write": "分子为 $c(\\mathrm{NH_3})^2$。",
+              "to": {
+                "numer": 1
+              },
+              "target": "numerator",
+              "drawMs": 1500
+            },
+            {
+              "say": "再写分母。氮气的浓度写一次，氢气的浓度连乘三次。",
+              "write": [
+                "$K_c=\\dfrac{c(\\mathrm{NH_3})^2}{c(\\mathrm{N_2})\\,c(\\mathrm{H_2})^3}$",
+                "$=\\dfrac{(1.2/V)^2}{(0.4/V)(1.2/V)^3}$"
+              ],
+              "to": {
+                "denom": 1
+              },
+              "target": "denominator",
+              "drawMs": 2300
+            },
+            {
+              "say": "看中间两列。氨和氢气的浓度相等，上下各约去两个相同的因子。分母里还剩一个氮气浓度和一个氢气浓度。",
+              "write": "$K_c=\\dfrac{1}{(0.4/V)(1.2/V)}$",
+              "to": {
+                "cancel": 1
+              },
+              "target": "cancel",
+              "drawMs": 1650
+            },
+            {
+              "say": "剩下的两个浓度都除以体积。整个乘积取倒数，体积的平方就到了分子上。",
+              "write": "$K_c=\\dfrac{V^2}{0.4\\times1.2}$",
+              "to": {
+                "invert": 1
+              },
+              "target": "invert",
+              "drawMs": 1350
+            },
+            {
+              "say": "零点四乘一点二等于零点四八。化成分数，平衡常数就是十二分之二十五乘以体积的平方。",
+              "write": {
+                "content": "$K_c=\\dfrac{25}{12}V^2$",
+                "mark": "yellow"
+              },
+              "to": {
+                "finish": 1
+              },
+              "target": "answer",
+              "drawMs": 750
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
