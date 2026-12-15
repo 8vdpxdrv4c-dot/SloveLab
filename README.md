@@ -2,6 +2,51 @@
 
 开题直接看到教室木桌上的试卷，移入鼠标可用扫描镜阅读。点击同一张试卷后展开 3D 模型和分步讲解。浏览器后退回到只展示桌上试卷的开场。
 
+## 安装 SolveLab
+
+把下面这句话发给 Codex 即可安装。
+
+> 帮我安装这个万能解题SKILL [https://github.com/8vdpxdrv4c-dot/SloveLab](https://github.com/8vdpxdrv4c-dot/SloveLab)
+
+## Demo 题库
+
+**[打开 SolveLab 在线题库](https://8vdpxdrv4c-dot.github.io/SloveLab/)**
+
+题库收录 18 道示例题。可以按学科浏览试卷，也可以点击下方题目直达动画讲解。
+
+### 数学
+
+- [平面图形翻折与二面角](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-gaokao-2024-ii-17&view=demo)
+- [笔记本电脑连续打折](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-laptop-successive-discounts&view=demo)
+- [弯道追及 · 方程法](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-road-pursuit-equation&view=demo)
+- [弯道上的追及问题](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-road-pursuit&view=demo)
+- [木桶里的水有多深？（方程法）](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-rod-depth-equation&view=demo)
+- [木桶里的水有多深？](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-rod-depth&view=demo)
+- [圆锥侧面积与线面平行](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-shanghai-2025-cone&view=demo)
+- [异面直线的距离](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-skew-lines&view=demo)
+- [公垂线段 · 投影法](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-skew-projection&view=demo)
+- [豆浆机零件的生产安排](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=math-soymilk-parts&view=demo)
+
+### 物理
+
+- [磁场中的滑动导体棒](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=physics-induction-rail&view=demo)
+- [竖直圆轨道的临界高度](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=physics-vertical-loop&view=demo)
+
+### 化学
+
+- [镁铝合金与盐酸](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=chemistry-alloy-hydrogen&view=demo)
+- [合成氨的平衡常数](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=chemistry-ammonia-equilibrium&view=demo)
+- [弹性玩具的成分与检验](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=chemistry-sebs-paraffin-toy&view=demo)
+
+### 生物
+
+- [两对等位基因控制花色](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=biology-flower-cross&view=demo)
+- [叶片每小时净积累多少葡萄糖](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=biology-leaf-glucose&view=demo)
+
+### 编程与算法
+
+- [二分找首个匹配](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=cs-binary-search-first&view=demo)
+
 ## 题库站点
 
 ```bash
