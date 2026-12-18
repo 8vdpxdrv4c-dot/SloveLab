@@ -2612,9 +2612,9 @@ window.__JIETI_PROBLEMS__ = {"biology-flower-cross": {"id": "biology-flower-cros
      * @return {Quaternion} A reference to this quaternion.
      */
     setFromRotationMatrix(m) {
-      const te = m.elements, m11 = te[0], m12 = te[4], m13 = te[8], m21 = te[1], m22 = te[5], m23 = te[9], m31 = te[2], m32 = te[6], m33 = te[10], trace = m11 + m22 + m33;
-      if (trace > 0) {
-        const s = 0.5 / Math.sqrt(trace + 1);
+      const te = m.elements, m11 = te[0], m12 = te[4], m13 = te[8], m21 = te[1], m22 = te[5], m23 = te[9], m31 = te[2], m32 = te[6], m33 = te[10], trace2 = m11 + m22 + m33;
+      if (trace2 > 0) {
+        const s = 0.5 / Math.sqrt(trace2 + 1);
         this._w = 0.25 / s;
         this._x = (m32 - m23) * s;
         this._y = (m13 - m31) * s;
@@ -10437,13 +10437,13 @@ window.__JIETI_PROBLEMS__ = {"biology-flower-cross": {"id": "biology-flower-cros
       const max = Math.max(r, g, b);
       const min = Math.min(r, g, b);
       let hue, saturation;
-      const lightness = (min + max) / 2;
+      const lightness2 = (min + max) / 2;
       if (min === max) {
         hue = 0;
         saturation = 0;
       } else {
         const delta = max - min;
-        saturation = lightness <= 0.5 ? delta / (max + min) : delta / (2 - max - min);
+        saturation = lightness2 <= 0.5 ? delta / (max + min) : delta / (2 - max - min);
         switch (max) {
           case r:
             hue = (g - b) / delta + (g < b ? 6 : 0);
@@ -10459,7 +10459,7 @@ window.__JIETI_PROBLEMS__ = {"biology-flower-cross": {"id": "biology-flower-cros
       }
       target.h = hue;
       target.s = saturation;
-      target.l = lightness;
+      target.l = lightness2;
       return target;
     }
     /**
@@ -32510,11 +32510,11 @@ void main() {
       emissiveIntensity: opts.emissiveIntensity ?? 0.12
     });
   }
-  function glassPlane(color = 15778123, opacity = 0.28) {
+  function glassPlane(color = 15778123, opacity2 = 0.28) {
     return new MeshPhysicalMaterial({
       color,
       transparent: true,
-      opacity,
+      opacity: opacity2,
       side: DoubleSide,
       roughness: 0.28,
       metalness: 0.18,
@@ -32524,10 +32524,10 @@ void main() {
       depthWrite: false
     });
   }
-  function glowingSolid({ color, opacity, glow, faceEdges = 0, side = DoubleSide, roughness = 0.36 }) {
+  function glowingSolid({ color, opacity: opacity2, glow, faceEdges = 0, side = DoubleSide, roughness = 0.36 }) {
     const material = new MeshPhysicalMaterial({
       color,
-      opacity,
+      opacity: opacity2,
       side,
       roughness,
       clearcoat: 0.48,
@@ -34297,10 +34297,10 @@ void main() {
       hole.absarc(x, 0, r, 0, Math.PI * 2, true);
       pool.holes.push(hole);
     }
-    const liquid = (opacity) => new MeshBasicMaterial({
+    const liquid = (opacity2) => new MeshBasicMaterial({
       color: 1685215,
       transparent: true,
-      opacity,
+      opacity: opacity2,
       depthWrite: false
     });
     const surface = mesh(
@@ -34403,9 +34403,9 @@ void main() {
     if (depthLabel) {
       const brace = model.getObjectByName("depthMark");
       const label = placeLabel(brace, depthLabel, v(0.035, depth / 2, front), { scale: 0.208, size: 128 });
-      const full = label.scale.clone(), trace = brace.userData.setDrawProgress;
+      const full = label.scale.clone(), trace2 = brace.userData.setDrawProgress;
       brace.userData.setDrawProgress = (t) => {
-        trace(t);
+        trace2(t);
         label.scale.copy(full).multiplyScalar(limit(t * 3 - 2));
       };
     }
@@ -34590,6 +34590,167 @@ void main() {
     return root;
   }
 
+  // engine/js/components/acrylic-lines.js
+  var ACRYLIC_LINE_STYLE = Object.freeze({
+    hues: Object.freeze({
+      teal: 170,
+      blue: 255,
+      amber: 65,
+      red: 24,
+      green: 145,
+      violet: 305
+    }),
+    lightness: 0.68,
+    chroma: 0.13,
+    opacity: 0.92
+  });
+  var { hues, lightness, chroma, opacity } = ACRYLIC_LINE_STYLE;
+  var profile = [
+    [0, 0.49, 0.085, 0.9],
+    [0.1, 0.64, 0.115, 0.92],
+    [0.23, 0.88, 0.06, 0.88],
+    [0.34, 0.74, 0.115, 0.92],
+    [0.48, lightness, chroma, opacity],
+    [0.72, lightness, chroma, opacity],
+    [0.83, 0.53, 0.09, 0.92],
+    [0.92, 0.79, 0.09, 0.89],
+    [1, 0.49, 0.085, 0.92]
+  ];
+  function hueOf(color) {
+    return typeof color === "number" ? color : hues[color] ?? hues.blue;
+  }
+  function tone(hue, l, c, alpha = 1) {
+    return `oklch(${l} ${c} ${hue} / ${alpha})`;
+  }
+  function crossSection(ctx, a, b, width, hue) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const length = Math.hypot(dx, dy);
+    let nx = -dy / length, ny = dx / length;
+    if (nx + ny < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const half = width / 2;
+    const gradient = ctx.createLinearGradient(
+      a[0] - nx * half,
+      a[1] - ny * half,
+      a[0] + nx * half,
+      a[1] + ny * half
+    );
+    for (const [offset, l, c, alpha] of profile) {
+      gradient.addColorStop(offset, tone(hue, l, c, alpha));
+    }
+    return gradient;
+  }
+  function visiblePath(vertices, progress) {
+    if (vertices.length < 2 || progress <= 0) return [];
+    const lengths = vertices.slice(1).map(([x, y], i) => Math.hypot(x - vertices[i][0], y - vertices[i][1]));
+    let remaining = lengths.reduce((sum, length) => sum + length, 0) * Math.min(1, progress);
+    const visible = [vertices[0]];
+    for (let i = 0; i < lengths.length && remaining > 0; i++) {
+      const length = lengths[i];
+      if (length < 1e-6) continue;
+      const a = vertices[i], b = vertices[i + 1];
+      const fraction = Math.min(1, remaining / length);
+      visible.push([a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction]);
+      remaining -= length;
+    }
+    return visible;
+  }
+  function trace(ctx, vertices) {
+    ctx.beginPath();
+    ctx.moveTo(...vertices[0]);
+    for (const point2 of vertices.slice(1)) ctx.lineTo(...point2);
+  }
+  function contactShadow(ctx, weight) {
+    ctx.shadowColor = "rgba(28, 48, 64, 0.24)";
+    ctx.shadowBlur = weight * 0.26;
+    ctx.shadowOffsetX = weight * 0.1;
+    ctx.shadowOffsetY = weight * 0.17;
+  }
+  function createAcrylicPen(ctx) {
+    function path(vertices, color, weight = 12, progress = 1, dash = []) {
+      const drawn = visiblePath(vertices, progress);
+      if (drawn.length < 2 || weight <= 0) return;
+      const hue = hueOf(color);
+      ctx.save();
+      ctx.lineWidth = weight;
+      ctx.lineJoin = "round";
+      ctx.lineCap = dash.length ? "butt" : "round";
+      ctx.setLineDash(dash);
+      ctx.lineDashOffset = 0;
+      contactShadow(ctx, weight);
+      ctx.strokeStyle = tone(hue, 0.49, 0.085, 0.38);
+      trace(ctx, drawn);
+      ctx.stroke();
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = ctx.shadowOffsetX = ctx.shadowOffsetY = 0;
+      let distance = 0;
+      for (let i = 1; i < drawn.length; i++) {
+        const a = drawn[i - 1], b = drawn[i];
+        const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (length < 1e-6) continue;
+        ctx.lineCap = "butt";
+        ctx.lineDashOffset = distance;
+        ctx.strokeStyle = crossSection(ctx, a, b, weight, hue);
+        trace(ctx, [a, b]);
+        ctx.stroke();
+        distance += length;
+      }
+      ctx.restore();
+    }
+    function arrow(a, b, color, progress = 1, weight = 12) {
+      const t = Math.min(1, Math.max(0, progress));
+      const dx = (b[0] - a[0]) * t, dy = (b[1] - a[1]) * t;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 0.5 || weight <= 0) return;
+      const ux = dx / distance, uy = dy / distance;
+      const tip = [a[0] + dx, a[1] + dy];
+      const head = Math.min(weight * 3.2, distance * 0.44);
+      const base = [tip[0] - ux * head, tip[1] - uy * head];
+      const half = head * 0.47;
+      const shaftEnd = [tip[0] - ux * head * 0.82, tip[1] - uy * head * 0.82];
+      path([a, shaftEnd], color, weight);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(...tip);
+      ctx.lineTo(base[0] - uy * half, base[1] + ux * half);
+      ctx.lineTo(base[0] + uy * half, base[1] - ux * half);
+      ctx.closePath();
+      contactShadow(ctx, weight);
+      ctx.fillStyle = crossSection(ctx, base, tip, half * 2, hueOf(color));
+      ctx.fill();
+      ctx.restore();
+    }
+    function dot2(x, y, radius, color, progress = 1) {
+      const r = radius * Math.max(0, Math.min(1, progress));
+      if (r < 0.5) return;
+      const hue = hueOf(color);
+      const gradient = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, 0, x, y, r);
+      gradient.addColorStop(0, tone(hue, 0.89, 0.04, 0.92));
+      gradient.addColorStop(0.58, tone(hue, lightness, chroma, opacity));
+      gradient.addColorStop(0.9, tone(hue, 0.55, 0.09, 0.93));
+      gradient.addColorStop(1, tone(hue, 0.49, 0.085, 0.93));
+      ctx.save();
+      contactShadow(ctx, r * 1.4);
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    function circle(x, y, radius, color, weight = 12, progress = 1, dash = []) {
+      if (radius <= 0) return;
+      const samples2 = 80;
+      const vertices = Array.from({ length: samples2 + 1 }, (_, i) => {
+        const angle = i / samples2 * Math.PI * 2;
+        return [x + radius * Math.cos(angle), y + radius * Math.sin(angle)];
+      });
+      path(vertices, color, weight, progress, dash);
+    }
+    return { path, arrow, dot: dot2, circle };
+  }
+
   // engine/js/components/paper-stage.js
   var clamp01 = (x) => Math.min(1, Math.max(0, x));
   var mix = (a, b, t) => a + (b - a) * t;
@@ -34680,7 +34841,7 @@ void main() {
       ctx.fill();
       ctx.restore();
     }
-    const pen = { ctx, tag, path, dot: dot2, arrow, anchor(id, x, y) {
+    const pen = { ctx, tag, path, dot: dot2, arrow, acrylic: createAcrylicPen(ctx), anchor(id, x, y) {
       (table[id] ||= new Vector3()).copy(point2(x, y));
     } };
     let state = { ...initial };
@@ -34988,27 +35149,27 @@ void main() {
       diagram.userData.threePos.initialLead = point((flat(0) + flat(ab)) / 2, 945);
       diagram.userData.threePos.barEnds = point(flat(motorcycle * meet), 850);
     }
-    function drawPositions({ t, trace, terms, bridge, unknown }) {
+    function drawPositions({ t, trace: trace2, terms, bridge, unknown }) {
       const a = flat(0), b = flat(ab), c = flat(ab + bc);
       const m = flat(motorcycle * t), v2 = flat(ab + bicycle * t);
       const top = 795, bottom = 906;
       show2(bars.x, unknown);
-      show2(bars.origin, trace * 5);
-      show2(bars.finish, (trace - 0.8) * 5);
-      show2(bars.start, (trace - 0.45) * 2);
+      show2(bars.origin, trace2 * 5);
+      show2(bars.finish, (trace2 - 0.8) * 5);
+      show2(bars.start, (trace2 - 0.45) * 2);
       show2(bars.motor, terms);
       show2(bars.cycle, terms - 1);
       show2(bars.plus, terms - 1);
       bars.motor.position.x = point((a + m) / 2, top).x;
       bars.cycle.position.x = point((b + v2) / 2, bottom).x;
       diagram.userData.threePos.barEnds.copy(point((m + v2) / 2, 850));
-      if (!trace) return;
+      if (!trace2) return;
       function strip(x0, x1, y, color) {
         ctx.fillStyle = color;
         ctx.fillRect(x0, y - 38, x1 - x0, 76);
       }
-      for (const y of [top, bottom]) strip(a, lerp2(a, c, trace), y, "#79553424");
-      const base = lerp2(a, b, trace);
+      for (const y of [top, bottom]) strip(a, lerp2(a, c, trace2), y, "#79553424");
+      const base = lerp2(a, b, trace2);
       strip(a, base, bottom, "#d48b4e");
       ctx.save();
       ctx.beginPath();
@@ -35020,7 +35181,7 @@ void main() {
       ctx.restore();
       strip(a, m, top, motor);
       strip(b, v2, bottom, cycle);
-      line(ctx, [[a, top - 38], [a, top - 38 + 187 * trace]], ink, 5);
+      line(ctx, [[a, top - 38], [a, top - 38 + 187 * trace2]], ink, 5);
       if (t <= 0) return;
       const near = Math.max(m, v2), far = Math.min(m, v2);
       if (bridge) strip(near, lerp2(near, far, bridge), m > v2 ? top : bottom, gold);
@@ -35057,11 +35218,11 @@ void main() {
       }
       if (mark && Math.abs(s1 - s2) > 0.01) {
         const end = lerp2(s1, s2, mark);
-        const trace = [p1];
-        if (s1 < ab && end > ab) trace.push(B);
-        trace.push(onRoad(end));
-        line(ctx, trace, "#9b5416", 19);
-        line(ctx, trace, gold, 12);
+        const trace2 = [p1];
+        if (s1 < ab && end > ab) trace2.push(B);
+        trace2.push(onRoad(end));
+        line(ctx, trace2, "#9b5416", 19);
+        line(ctx, trace2, gold, 12);
       }
       if (remaining > 0) {
         line(ctx, [p1, onRoad(lerp2(s1, ab + bc, remaining))], "#7ce6d0", 13);
@@ -35078,20 +35239,20 @@ void main() {
         loop(ctx, ...p1, 39, gold, 6, close);
       }
     }
-    function straightRoad(t, trace) {
+    function straightRoad(t, trace2) {
       const y = 836;
-      const tip = lerp2(920, 80, trace);
-      if (trace > 0) line(ctx, [[920, y], [tip, y]], "#687473", 10);
+      const tip = lerp2(920, 80, trace2);
+      if (trace2 > 0) line(ctx, [[920, y], [tip, y]], "#687473", 10);
       for (const [i, x] of [920, flat(ab), 80].entries()) {
-        const amount = clamp5((x - tip + 40) / 40) * clamp5(trace * 10);
+        const amount = clamp5((x - tip + 40) / 40) * clamp5(trace2 * 10);
         show2(roads[i], amount);
         if (amount) line(ctx, [[x, y - 18 * amount], [x, y + 18 * amount]], ink, 7);
       }
       const m = flat(motorcycle * t), b = flat(ab + bicycle * t);
-      if (trace > 0) {
+      if (trace2 > 0) {
         line(ctx, [[m, y], [Math.max(tip, b), y]], gold, 15);
         for (const [x, color, offset] of [[m, motor, -18], [b, cycle, 18]]) {
-          const k = clamp5((x - tip + 44) / 44) * clamp5(trace * 10);
+          const k = clamp5((x - tip + 44) / 44) * clamp5(trace2 * 10);
           dot(ctx, x, y + offset, 22 * k, cream);
           dot(ctx, x, y + offset, 17 * k, color);
         }
@@ -35164,9 +35325,9 @@ void main() {
     };
     let state = { ...start }, motion = null;
     function paint2() {
-      const { t, trace, rest, left, right, check } = state;
+      const { t, trace: trace2, rest, left, right, check } = state;
       ctx.clearRect(0, 0, W, H);
-      drawMap(t, trace, rest);
+      drawMap(t, trace2, rest);
       line(ctx, [[34, 616], [966, 616]], "#85694777", 3);
       loop(ctx, 54, 682, 30, ink, 6);
       const angle = Math.PI * t / 30;
@@ -35184,7 +35345,7 @@ void main() {
       roads.forEach((label) => show2(label, 0));
       if (bars) drawPositions(state);
       else if (state.axis) timeAxis(t, left, right, check, state.pivot);
-      else straightRoad(t, trace);
+      else straightRoad(t, trace2);
       texture.needsUpdate = true;
     }
     function advance(u) {
@@ -36367,13 +36528,13 @@ void main() {
     ink5.forEach(([, x, y], i) => {
       anchors["p" + i] = [grid(x), grid(y)];
     });
-    function draw({ ctx, arrow, tag, dot: dot2, path, anchor }, { count, step, progress }) {
-      const teal5 = "#097a80", ochre3 = "#bb5218", navy = "#24435b";
+    function draw({ acrylic, tag, anchor }, { count, step, progress }) {
+      const { path, arrow, dot: dot2, circle } = acrylic;
       function caption(n, y, amount) {
         const value = focuses[n];
         const size = Math.min(59, 766 / Math.max(1, value.length));
         tag("focus" + n, value, 505, y, size, clamp01(amount * 2));
-        path([[130, y + 50], [880, y + 50]], n === step ? ochre3 : teal5, 6, amount);
+        path([[130, y + 50], [880, y + 50]], n === step ? "amber" : "teal", 9, amount);
         if (n === step) anchor("focus", 117, y + 50);
       }
       if (!ink5.length) {
@@ -36381,33 +36542,31 @@ void main() {
         for (let i = start; i <= step; ++i) {
           const y = 140 + (i - start) * 215;
           const t = i === step ? progress : 1;
-          if (i > start) arrow([505, y - 133], [505, y - 62], teal5, clamp01(t * 2), 9);
+          if (i > start) arrow([505, y - 133], [505, y - 62], "teal", clamp01(t * 2), 12);
           caption(i, y, t);
         }
         return;
       }
+      const pointMarks = [];
       ink5.forEach(([kind, x, y, a, b], i) => {
         const t = clamp01(count - i);
         if (!t) return;
         const from = [grid(x), grid(y)];
-        const color = kind === "dash" ? ochre3 : navy;
+        const color = kind === "dash" ? "amber" : "blue";
         if (kind === "text") {
           tag("name" + i, a, ...from, Math.min(48, 560 / a.length), t);
           anchor("p" + i, from[0], from[1] + 32);
         } else if (kind === "circle") {
-          ctx.beginPath();
-          ctx.strokeStyle = teal5;
-          ctx.lineWidth = 7;
-          ctx.arc(...from, a * 8, 0, Math.PI * 2 * t);
-          ctx.stroke();
-        } else if (kind === "dot") dot2(...from, 12, ochre3, t);
+          circle(...from, a * 8, "teal", 12, t);
+        } else if (kind === "dot") pointMarks.push([from, t]);
         else {
           const to = [grid(a), grid(b)];
-          if (kind === "arrow") arrow(from, to, teal5, t, 9);
-          else path([from, to], color, 7, t, kind === "dash" ? [20, 14] : []);
+          if (kind === "arrow") arrow(from, to, "teal", t, 12);
+          else path([from, to], color, 12, t, kind === "dash" ? [26, 16] : []);
           anchor("p" + i, from[0] + (to[0] - from[0]) * t * 0.65, from[1] + (to[1] - from[1]) * t * 0.65);
         }
       });
+      for (const [position, amount] of pointMarks) dot2(...position, 12, "amber", amount);
       caption(step, 993, progress);
     }
     return paperStage({

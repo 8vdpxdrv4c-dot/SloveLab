@@ -56,11 +56,11 @@ export function buildRatio({ total, part }) {
     name: 'ratio',
     initial: { progress: 0 },
     anchors: { base: [90, 420] },
-    draw({ path, dot, tag, anchor }, { progress }) {
+    draw({ path, acrylic, tag, anchor }, { progress }) {
       const x = 90 + 820 * part / total * progress;
       path([[90,420],[910,420]], '#9b9886', 14);
-      path([[90,420],[x,420]], '#007e75', 18, progress ? 1 : 0);
-      dot(x,420,18,'#c3421a',Math.min(1,progress*5));
+      acrylic.path([[90,420],[x,420]], 'teal', 18, progress ? 1 : 0);
+      acrylic.dot(x,420,18,'amber',Math.min(1,progress*5));
       tag('quantity',String(part),x,338,58,Math.max(0,progress*5-4));
       anchor('tip',x,420);
     }
@@ -68,7 +68,7 @@ export function buildRatio({ total, part }) {
 }
 ```
 
-`path(点列, 颜色, 线宽, 进度, 虚线间隔)` 按路径长度绘制，`arrow(起点, 终点, 颜色, 进度, 线宽)` 让箭头随笔端移动。用 `tag` 放纸面文字，`anchor` 每帧更新讲解目标。直接使用 `ctx` 可画渐变、纹理和面积。重绘只读取当前状态，禁止依赖上一步留下的像素或未取消的定时器。
+二维演示的主要线条默认用 `acrylic.path(点列, 色名或色相角, 线宽, 进度, 虚线间隔)` 按路径长度绘制，`acrylic.arrow(起点, 终点, 色名或色相角, 进度, 线宽)` 让同材质箭头随笔端移动。使用 `acrylic.circle` 和 `acrylic.dot` 绘制圆形和点。色彩、截面高光及接触阴影由共享线样控制，见[二维透明亚克力线样](schema.md#二维透明亚克力线样)。普通 `path` 用于需要普通绘制笔触的细节。用 `tag` 放纸面文字，`anchor` 每帧更新讲解目标。直接使用 `ctx` 可画纹理和面积。重绘只读取当前状态，禁止依赖上一步留下的像素或未取消的定时器。
 
 ## 体验复查
 

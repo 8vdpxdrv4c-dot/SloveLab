@@ -2,6 +2,18 @@
 
 开题直接看到教室木桌上的试卷，移入鼠标可用扫描镜阅读。点击同一张试卷后展开 3D 模型和分步讲解。浏览器后退回到只展示桌上试卷的开场。
 
+## 演示截图
+
+**试卷预览**
+
+![木桌上的音乐喷泉试卷，原题与电路及电压图并排显示](demos/screenshots/paper-preview.jpg)
+
+| 木桶里的水有多深（分数应用） | 豆浆机零件的生产安排（列方程） |
+| :---: | :---: |
+| ![木桶截面、水位与分段铁棒立体模型](demos/screenshots/rod-depth.png) | ![豆浆机、零件模型与生产数量方程的同步讲解](demos/screenshots/soymilk-parts.png) |
+| **音乐喷泉何时喷水（二维亚克力图线）** | **公垂线段 · 投影法（立体几何）** |
+| ![透明亚克力条电压图与逐步计算喷水时间](demos/screenshots/musical-fountain.jpg) | ![火柴棱边、空间辅助线和公垂线段的几何讲解](demos/screenshots/skew-projection.jpg) |
+
 ## 安装 SolveLab
 
 把下面这句话发给 Codex 即可安装。
@@ -12,7 +24,7 @@
 
 **[打开 SolveLab 在线题库](https://8vdpxdrv4c-dot.github.io/SloveLab/)**
 
-题库收录 18 道示例题。可以按学科浏览试卷，也可以点击下方题目直达动画讲解。
+题库收录 19 道示例题。可以按学科浏览试卷，也可以点击下方题目直达动画讲解。
 
 ### 数学
 
@@ -30,6 +42,7 @@
 ### 物理
 
 - [磁场中的滑动导体棒](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=physics-induction-rail&view=demo)
+- [音乐喷泉何时喷水？](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=physics-musical-fountain&view=demo)
 - [竖直圆轨道的临界高度](https://8vdpxdrv4c-dot.github.io/SloveLab/engine/index.html?data=physics-vertical-loop&view=demo)
 
 ### 化学

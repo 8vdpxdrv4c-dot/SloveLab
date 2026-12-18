@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { addDeskAndPaper } from './desk.js';
 import { placeTag } from './labels.js';
+import { createAcrylicPen } from './acrylic-lines.js';
 
 export const clamp01 = x => Math.min(1, Math.max(0, x));
 const mix = (a,b,t) => a + (b-a)*t;
@@ -87,7 +88,7 @@ export function paperStage({ name, initial, anchors, draw, width = 1000, height 
     ctx.lineTo(distance-head,head*.54);ctx.closePath();ctx.fill();
     ctx.restore();
   }
-  const pen = { ctx, tag, path, dot, arrow, anchor(id,x,y) {
+  const pen = { ctx, tag, path, dot, arrow, acrylic: createAcrylicPen(ctx), anchor(id,x,y) {
     (table[id] ||= new THREE.Vector3()).copy(point(x,y));
   } };
   let state = { ...initial };

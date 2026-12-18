@@ -73,9 +73,18 @@
 
 原题棱边使用 `edges` 或 `polygon` 表达。构造线写入 `auxLines`。现有的 `["A", "C"]` 渲染为蓝色实线发光线。使用 `{"from":"A","to":"C","dashed":true}` 表示橙红色虚线发光线，可选 `color` 覆盖颜色，支持十六进制字符串或整数。
 
+### 二维透明亚克力线样
+
+`paperStage` 的 `draw` 回调提供 `acrylic` 绘制器，用于白纸上的二维坐标图、函数、平面几何及示意图的主要数据线和辅助构造。统一线样由 [`acrylic-lines.js`](../engine/js/components/acrylic-lines.js) 中的 `ACRYLIC_LINE_STYLE` 定义。
+
+- `acrylic.path(vertices, color, weight, progress, dash)` 按实际路径长度绘制实线或虚线。`vertices` 是画布坐标点列，`progress` 从 0 到 1，`dash` 可设为 `[26,16]`。
+- `acrylic.arrow(a, b, color, progress, weight)` 逐渐延伸同材质的箭杆和箭头。`acrylic.circle(x,y,radius,color,weight,progress,dash)` 和 `acrylic.dot(x,y,radius,color,progress)` 用于圆形构造和交点标记。
+- `color` 取 `teal`（170°）、`blue`（255°）、`amber`（65°）、`red`（24°）、`green`（145°）、`violet`（305°），也可直接给出色相角度。所有色相共用 OKLCH 主体明度 0.68、色度 0.13、不透明度 0.92 和固定截面透光渐变，参考线宽 12 个逻辑画布像素（画布宽 1000）。
+- 新的二维演示统一选用 `acrylic`。普通 `path`、`arrow`、`dot` 仍适合表格格线、实验装置真实轮廓以及其他需要普通绘制笔触的细节。通用 `guided-sketch` 示例见 [音乐喷泉题](../examples/physics-musical-fountain.json)。
+
 ### 几何线样
 
-`plane-geometry` 和 `solid-geometry` 共用 [`GEOMETRY_LINE_STYLE`](../engine/js/components/geometry-lines.js) 中的默认值。单题可在 `scene.params.lineStyle` 中覆盖需要的字段。多图题也可在 `scene.params.figures.<图名>.lineStyle` 中覆盖单张图，圆锥底圈和翻折棱边沿用所属图形的木杆样式。
+`solid-geometry` 与旧版 `plane-geometry` 的木色火柴构件使用 [`GEOMETRY_LINE_STYLE`](../engine/js/components/geometry-lines.js) 中的默认值。单题可在 `scene.params.lineStyle` 中覆盖需要的字段。多图题也可在 `scene.params.figures.<图名>.lineStyle` 中覆盖单张图，圆锥底圈和翻折棱边沿用所属图形的木杆样式。新平面图按上方的二维透明亚克力线样绘制。
 
 ```json
 {
