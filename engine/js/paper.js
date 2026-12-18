@@ -87,6 +87,7 @@ export async function readPrintedQuestion(data) {
   try {
     await image.decode();
     print.figure = image;
+    if (data.paper?.figureSize === 'large') print.figureSize = 'large';
   } catch {
     delete print.diagram;
   } finally {

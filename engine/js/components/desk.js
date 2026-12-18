@@ -120,10 +120,18 @@ export function makeExamPaperTexture(opts = {}) {
   ctx.save();
   if (opts.figure) {
     const { naturalWidth, naturalHeight } = opts.figure;
-    const areaTop = intro ? .11*h : Math.min(bodyBottom + h * .027, bodyTop + (wrapped.length-1) * lineHeight + h * .052);
-    const areaHeight = intro ? .68*h : h * 0.935 - areaTop;
+    const largeFigure = opts.figureSize === 'large';
+    const textEnd = bodyTop + (wrapped.length - 1) * lineHeight;
+    let areaTop = .11 * h;
+    let areaHeight = .68 * h;
+    let areaWidth = (largeFigure ? .50 : .435) * w;
+    if (!intro) {
+      areaTop = largeFigure ? textEnd + .032 * h : Math.min(bodyBottom + .027 * h, textEnd + .052 * h);
+      areaHeight = (largeFigure ? .968 : .935) * h - areaTop;
+      areaWidth = largeFigure ? .408 * w : textWidth;
+    }
     const centerX = intro ? MODEL_U*w : diagramMidX;
-    const scale = Math.min((intro ? .435*w : textWidth) / naturalWidth, areaHeight / naturalHeight);
+    const scale = Math.min(areaWidth / naturalWidth, areaHeight / naturalHeight);
     const width = naturalWidth * scale, height = naturalHeight * scale;
     ctx.drawImage(opts.figure, centerX - width / 2, areaTop + (areaHeight - height) / 2, width, height);
     if (intro) {

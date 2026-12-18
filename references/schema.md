@@ -16,6 +16,10 @@
 | `parts` | array | 各小问的步骤脚本 |
 | `statusBar` | object | 可选，生物等状态条 |
 
+## paper
+
+新题有 SVG 原图时，在 `paper` 内设置 `"figureSize": "large"`，并在 `bodyHtml` 的 `.fig` 内提供原图 SVG。预览页最大绘图区宽为试卷的 50%、高为 68%，讲解页原图最大宽度为试卷的 40.8%，可用高度随原题文字排版确定。引擎保留 SVG 比例并在绘图区内居中放大。省略 `figureSize` 时兼容已有题目的常规版式。印刷文字及原图标签字号遵循 [视觉标准](../SKILL.md#视觉标准)，参考 [音乐喷泉题](../examples/physics-musical-fountain.json)。
+
 ## scene.type
 
 可选 `scene.view` 取 `"paper"` 或 `"spatial"`。省略时 `paperStage`、平面几何、解析几何、函数图与追及题自动采用纸面视角。自定义的纸上构件可以像 `paperStage` 一样声明 `root.userData.paperView = true`。全题共用取景基准。

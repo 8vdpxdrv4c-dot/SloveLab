@@ -1,0 +1,256 @@
+{
+  "id": "physics-musical-fountain",
+  "subject": "physics",
+  "theme": "teal",
+  "exam": {
+    "title": "音乐喷泉何时喷水？",
+    "number": "12.",
+    "tag": "初中物理 · 欧姆定律与电功率"
+  },
+  "paper": {
+    "figureSize": "large",
+    "bodyHtml": "<p><span class=\"q-no\">12.</span>（4分）（多选）某音乐喷泉的工作原理是通过电脑将音乐频率特征转化为电路控制信号，控制水泵有节奏地喷出水柱，从而形成喷泉。如图甲为控制喷泉的模拟电路，控制电路的电源电压 $U_{AB}$ 呈现如图乙所示的周期性变化，定值电阻 $R=2\\,\\Omega$，D 为特殊元件。当 $U_{AB}<6\\,\\mathrm V$ 时，D 两端的电压 $U_D=U_{AB}$；$U_{AB}\\ge 6\\,\\mathrm V$ 时，$U_D$ 保持 $6\\,\\mathrm V$ 不变；当通过 R 的电流 $I\\ge 2\\,\\mathrm A$ 时，水泵启动喷水。下列说法中正确的是（　）</p><div class=\"part\">A. 当 $t=1\\,\\mathrm s$ 时，喷泉不会喷水</div><div class=\"part\">B. 当 $t=2\\,\\mathrm s$ 时，模拟电路中电阻 R 的电功率为 $12\\,\\mathrm W$</div><div class=\"part\">C. 该模拟电路工作 $20\\,\\mathrm{min}$，喷水时间共为 $400\\,\\mathrm s$</div><div class=\"part\">D. 将 R 换成阻值更大的电阻，可以减少喷泉喷水时间</div><div class=\"fig\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 226\" role=\"img\" aria-label=\"图甲为电路，A 经电阻 R 与特殊元件 D 接至 B，电阻两端接被控制电路。图乙为电压时间图，折线依次经过（0，0）、（3，15）、（6，0）、（9，15）、（12，0）。\">\n<g fill=\"none\" stroke=\"#23363c\" stroke-width=\"3.3\" stroke-linejoin=\"round\">\n  <path d=\"M68 174H27V37M27 67H66M106 67H151M151 37V97M151 135V174H110\"/>\n  <path d=\"M66 57h40v20H66zM140 97h22v38h-22z\"/>\n  <path d=\"M210 188V30l-5 10m5-10 5 10M210 174h272l-11-5m11 5-11 5\"/>\n  <path d=\"M210 67h245M271 67v107M393 67v107\" stroke-width=\"2.7\" stroke-dasharray=\"8 6\"/>\n  <path d=\"M210 174l61-107 61 107 61-107 61 107\"/>\n</g>\n<g fill=\"#23363c\">\n  <circle cx=\"27\" cy=\"37\" r=\"4.6\"/><circle cx=\"151\" cy=\"37\" r=\"4.6\"/>\n  <circle cx=\"68\" cy=\"174\" r=\"4.6\"/><circle cx=\"110\" cy=\"174\" r=\"4.6\"/>\n  <g font-family=\"sans-serif\" font-size=\"20\">\n    <text x=\"89\" y=\"22\" text-anchor=\"middle\">接被控制电路</text>\n    <text x=\"86\" y=\"99\" text-anchor=\"middle\">R = 2 Ω</text>\n    <text x=\"130\" y=\"123\" text-anchor=\"end\">D</text>\n    <text x=\"68\" y=\"199\" text-anchor=\"middle\">A</text>\n    <text x=\"110\" y=\"199\" text-anchor=\"middle\">B</text>\n    <text x=\"89\" y=\"223\" text-anchor=\"middle\">甲</text>\n    <text x=\"185\" y=\"17\">U<tspan baseline-shift=\"sub\" font-size=\"14\">AB</tspan> / V</text>\n    <text x=\"483\" y=\"147\" text-anchor=\"end\">t / s</text>\n    <text x=\"199\" y=\"74\" text-anchor=\"end\">15</text>\n    <text x=\"199\" y=\"192\" text-anchor=\"end\">0</text>\n    <text x=\"271\" y=\"199\" text-anchor=\"middle\">3</text>\n    <text x=\"332\" y=\"199\" text-anchor=\"middle\">6</text>\n    <text x=\"393\" y=\"199\" text-anchor=\"middle\">9</text>\n    <text x=\"454\" y=\"199\" text-anchor=\"middle\">12</text>\n    <text x=\"332\" y=\"223\" text-anchor=\"middle\">乙</text>\n  </g>\n</g>\n</svg></div>"
+  },
+  "scene": {
+    "type": "guided-sketch",
+    "params": {
+      "focuses": [
+        "喷水门槛为 10 V",
+        "第 1 秒时没有喷水",
+        "第 2 秒时电阻功率为 8 W",
+        "每 6 秒喷水 2 秒",
+        "电阻越大，喷水时间越短",
+        "回顾电路计算与图像读数"
+      ],
+      "ink": [
+        ["arrow", 14, 78, 100, 78],
+        ["arrow", 14, 78, 14, 12],
+        ["text", 100, 86, "t / s"],
+        ["text", 20, 6, "U_AB / V"],
+        ["text", 8, 82, "0"],
+        ["dash", 14, 24, 50, 24],
+        ["text", 8, 24, "15"],
+        ["line", 14, 78, 50, 24],
+        ["line", 50, 24, 86, 78],
+        ["dash", 50, 24, 50, 78],
+        ["text", 50, 85, "3"],
+        ["text", 86, 85, "6"],
+        ["dash", 14, 42, 86, 42],
+        ["text", 8, 42, "10"],
+        ["dot", 26, 60],
+        ["dash", 26, 60, 26, 78],
+        ["text", 26, 85, "1"],
+        ["dot", 38, 42],
+        ["dash", 38, 42, 38, 78],
+        ["text", 38, 85, "2"],
+        ["dot", 62, 42],
+        ["dash", 62, 42, 62, 78],
+        ["text", 62, 85, "4"],
+        ["arrow", 38, 94, 62, 94],
+        ["text", 75, 94, "2 s"],
+        ["dash", 14, 34.8, 86, 34.8],
+        ["text", 8, 34.8, "12"],
+        ["dot", 42.8, 34.8],
+        ["dot", 57.2, 34.8],
+        ["arrow", 42.8, 103, 57.2, 103],
+        ["text", 75, 103, "1.2 s"]
+      ]
+    }
+  },
+  "parts": [
+    {
+      "id": "fountain",
+      "label": "判断选项",
+      "steps": [
+        {
+          "id": "threshold",
+          "label": "求启动所需的电源电压",
+          "subtitle": "先求电阻要求的最低电压，再加上 D 两端的电压。",
+          "target": "p5",
+          "frame": {"count": 12, "step": 0, "progress": 0},
+          "beats": [
+            {
+              "say": "沿图甲从 A 经过电阻和特殊元件走到 B。电源电压等于这两个元件的电压之和。电源小于六伏时，电阻两端没有电压，所以电流为零。",
+              "write": [
+                "$U_{AB}=U_R+U_D$",
+                "$U_{AB}<6\\,\\mathrm V$ 时，$U_R=0$，水泵停喷。"
+              ]
+            },
+            {
+              "say": "水泵要求电阻中的电流至少为两安。两安乘以两欧，得到电阻至少需要四伏。这时 D 两端保持六伏，所以电源至少要到十伏。现在在右侧的一个周期图上画出十伏线。",
+              "write": [
+                "$U_R\\ge 2\\,\\mathrm A\\times 2\\,\\Omega=4\\,\\mathrm V$",
+                "$U_{AB}\\ge 6\\,\\mathrm V+4\\,\\mathrm V=10\\,\\mathrm V$"
+              ],
+              "to": {"count": 14, "progress": 1},
+              "target": "p12",
+              "drawMs": 1300
+            }
+          ]
+        },
+        {
+          "id": "at-one",
+          "label": "读取 t = 1 s 的电压",
+          "subtitle": "图乙的上升段每秒增加 5 V。",
+          "target": "p7",
+          "frame": {"count": 14, "step": 1, "progress": 0},
+          "beats": [
+            {
+              "say": "前三秒，电源电压从零均匀升到十五伏，每秒升高五伏。在时间轴上标出一秒，对应的电源电压是五伏。",
+              "write": [
+                "$15\\,\\mathrm V\\div 3\\,\\mathrm s=5\\,\\mathrm{V/s}$",
+                "$t=1\\,\\mathrm s$ 时，$U_{AB}=5\\,\\mathrm V$。"
+              ],
+              "to": {"count": 17},
+              "target": "p14",
+              "drawMs": 1100
+            },
+            {
+              "say": "这个点在十伏线下方。此时 D 两端的电压等于电源电压，电阻两端的电压为零。水泵没有启动，A 正确。",
+              "write": "A 正确。$I=0$，喷泉不喷水。",
+              "to": {"progress": 1},
+              "target": "p14"
+            }
+          ]
+        },
+        {
+          "id": "at-two",
+          "label": "计算 t = 2 s 时的功率",
+          "subtitle": "先从电源电压中减去 D 两端的 6 V。",
+          "target": "p7",
+          "frame": {"count": 17, "step": 2, "progress": 0},
+          "beats": [
+            {
+              "say": "沿同一条上升直线读到两秒，电源电压刚好是十伏。从十伏里减去 D 两端的六伏，才得到电阻两端的四伏。",
+              "write": [
+                "$t=2\\,\\mathrm s$ 时，$U_{AB}=10\\,\\mathrm V$。",
+                "$U_R=10\\,\\mathrm V-6\\,\\mathrm V=4\\,\\mathrm V$"
+              ],
+              "to": {"count": 20},
+              "target": "p17",
+              "drawMs": 1100
+            },
+            {
+              "say": "用电阻两端的电压平方除以电阻，四的平方除以二等于八瓦。所以 B 错误。此刻电流刚好等于两安，开始喷水。",
+              "write": [
+                "$P_R=\\dfrac{U_R^2}{R}=\\dfrac{(4\\,\\mathrm V)^2}{2\\,\\Omega}=8\\,\\mathrm W$",
+                "B 错误。"
+              ],
+              "to": {"progress": 1},
+              "target": "p17"
+            }
+          ]
+        },
+        {
+          "id": "spray-duration",
+          "label": "算每周期和 20 分钟的喷水时间",
+          "subtitle": "从上升穿过 10 V 到下降回到 10 V，一共 2 s。",
+          "target": "p12",
+          "frame": {"count": 20, "step": 3, "progress": 0},
+          "beats": [
+            {
+              "say": "看十伏线的两个交点。上升段在两秒到十伏。下降段从三秒起每秒降五伏，一秒后回到十伏，此时是第四秒。",
+              "write": [
+                "$t_{\\text{开始}}=2\\,\\mathrm s$",
+                "$t_{\\text{结束}}=3\\,\\mathrm s+\\dfrac{15\\,\\mathrm V-10\\,\\mathrm V}{5\\,\\mathrm{V/s}}=4\\,\\mathrm s$"
+              ],
+              "to": {"count": 23},
+              "target": "p20",
+              "drawMs": 1100
+            },
+            {
+              "say": "把两个交点分别投影到时间轴。从两秒到四秒，电压都达到十伏。每六秒重复一次，所以每个周期喷水两秒。",
+              "write": "$T=6\\,\\mathrm s$，$\\Delta t=4\\,\\mathrm s-2\\,\\mathrm s=2\\,\\mathrm s$。",
+              "to": {"count": 25, "progress": 1},
+              "target": "p23",
+              "drawMs": 950
+            },
+            {
+              "say": "二十分钟等于一千二百秒，恰好是两百个周期。每周期喷水两秒，一共喷水四百秒，C 正确。",
+              "write": [
+                "$20\\,\\mathrm{min}=1200\\,\\mathrm s$",
+                "$t_{\\text{总喷水}}=\\dfrac{1200}{6}\\times 2\\,\\mathrm s=400\\,\\mathrm s$",
+                "C 正确。"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "larger-resistance",
+          "label": "比较换大电阻后的喷水区间",
+          "subtitle": "同样需要 2 A，阻值越大，电源门槛越高。",
+          "target": "p12",
+          "frame": {"count": 25, "step": 4, "progress": 0},
+          "beats": [
+            {
+              "say": "换大电阻后，启动电流仍然是两安。电阻需要的电压等于两安乘以新阻值，因此电源门槛升高。比如换成三欧时，门槛就是十二伏。",
+              "write": [
+                "$U_{AB,\\text{门槛}}=6\\,\\mathrm V+(2\\,\\mathrm A)R$",
+                "若换成 $3\\,\\Omega$，则电源门槛为 $12\\,\\mathrm V$。"
+              ],
+              "to": {"count": 27},
+              "target": "p25",
+              "drawMs": 1000
+            },
+            {
+              "say": "看十二伏线的两个交点。交点向峰顶靠拢，水泵启动更晚、停喷更早。这个例子里，每周期的喷水时间从两秒缩短到一点二秒，所以 D 正确。选 A、C、D。",
+              "write": [
+                "$3\\,\\Omega$ 时，喷水区间为 $2.4\\,\\mathrm s$ 至 $3.6\\,\\mathrm s$。",
+                "每周期喷水 $1.2\\,\\mathrm s$，D 正确。",
+                {"content": "答案　A、C、D", "highlight": true}
+              ],
+              "to": {"count": 31, "progress": 1},
+              "target": "p29",
+              "drawMs": 1550
+            }
+          ]
+        },
+        {
+          "id": "knowledge-review",
+          "label": "知识点回顾",
+          "subtitle": "用电路求门槛，用图像确定持续时间。",
+          "target": "p12",
+          "frame": {"count": 31, "step": 5, "progress": 0},
+          "beats": [
+            {
+              "say": "先按串联电路电压规律计算。电阻只分到电源电压减去特殊元件电压的那一部分。",
+              "write": [
+                "串联电路的电压规律",
+                "教材要点　串联部分的总电压等于各部分电压之和。",
+                "本题应用　沿 A 到 B 的通路列出 $U_R=U_{AB}-U_D$。"
+              ],
+              "to": {"progress": 1}
+            },
+            {
+              "say": "用欧姆定律把两安的电流门槛换成电阻两端四伏的电压，再得到电源十伏的门槛。",
+              "write": [
+                "欧姆定律",
+                "教材要点　对阻值一定的导体，有 $I=U/R$。",
+                "本题应用　$2\\,\\mathrm A$ 对应电阻两端 $4\\,\\mathrm V$，此时电源电压为 $10\\,\\mathrm V$。"
+              ],
+              "target": "p17"
+            },
+            {
+              "say": "计算电阻的功率时，要代入电阻本身的电压和电流。",
+              "write": [
+                "电功率",
+                "教材定义　电流在单位时间内所做的功。电功率可用 $P=UI$ 计算。",
+                "本题应用　两秒时，电阻的功率为 $4\\,\\mathrm V\\times 2\\,\\mathrm A=8\\,\\mathrm W$。"
+              ],
+              "target": "p17"
+            },
+            {
+              "say": "图乙的波形每六秒重复一次。找出一个周期内电压达到十伏的时间段，再乘以周期数。",
+              "write": [
+                "周期图像的读数",
+                "教材要点　周期是图像完整重复一次所需的时间。",
+                "本题应用　每 $6\\,\\mathrm s$ 重复一次，喷水区间占 $2/6$，故 20 分钟共喷水 $400\\,\\mathrm s$。"
+              ],
+              "target": "p23"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

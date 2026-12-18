@@ -128,6 +128,7 @@
     try {
       await image.decode();
       print.figure = image;
+      if (data.paper?.figureSize === "large") print.figureSize = "large";
     } catch {
       delete print.diagram;
     } finally {
@@ -32152,10 +32153,18 @@ void main() {
     ctx.save();
     if (opts.figure) {
       const { naturalWidth, naturalHeight } = opts.figure;
-      const areaTop = intro ? 0.11 * h : Math.min(bodyBottom + h * 0.027, bodyTop + (wrapped.length - 1) * lineHeight + h * 0.052);
-      const areaHeight = intro ? 0.68 * h : h * 0.935 - areaTop;
+      const largeFigure = opts.figureSize === "large";
+      const textEnd = bodyTop + (wrapped.length - 1) * lineHeight;
+      let areaTop = 0.11 * h;
+      let areaHeight = 0.68 * h;
+      let areaWidth = (largeFigure ? 0.5 : 0.435) * w;
+      if (!intro) {
+        areaTop = largeFigure ? textEnd + 0.032 * h : Math.min(bodyBottom + 0.027 * h, textEnd + 0.052 * h);
+        areaHeight = (largeFigure ? 0.968 : 0.935) * h - areaTop;
+        areaWidth = largeFigure ? 0.408 * w : textWidth;
+      }
       const centerX = intro ? MODEL_U * w : diagramMidX;
-      const scale = Math.min((intro ? 0.435 * w : textWidth) / naturalWidth, areaHeight / naturalHeight);
+      const scale = Math.min(areaWidth / naturalWidth, areaHeight / naturalHeight);
       const width = naturalWidth * scale, height = naturalHeight * scale;
       ctx.drawImage(opts.figure, centerX - width / 2, areaTop + (areaHeight - height) / 2, width, height);
       if (intro) {
